@@ -47,3 +47,6 @@ body.lg-open{overflow:hidden}
 .lg-card.shake{animation:lgShake .4s}
 @keyframes lgShake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 @media(max-width:520px){.lg-ov{padding:16px}.lg-card{border-radius:18px;padding:28px 20px 22px}}
+
+/* нет горизонтальной прокрутки на узких экранах (чинит и центрирование #login-modal) */
+html,body{overflow-x:clip;max-width:100%}
