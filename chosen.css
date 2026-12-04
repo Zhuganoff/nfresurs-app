@@ -25,7 +25,7 @@ a.button{display:inline-flex;align-items:center;justify-content:center;text-deco
 .lg-ov{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(38,31,26,.42);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .lg-ov[hidden]{display:none}
 body.lg-open{overflow:hidden}
-.lg-card{position:relative;width:100%;max-width:420px;background:#fff;border-radius:22px;padding:34px 30px 26px;box-shadow:0 30px 80px rgba(40,30,20,.28);display:flex;flex-direction:column;gap:14px;color:#252B2B}
+.lg-card{position:relative;width:100%;max-width:min(420px, calc(100vw - 32px));background:#fff;border-radius:22px;padding:34px 30px 26px;box-shadow:0 30px 80px rgba(40,30,20,.28);display:flex;flex-direction:column;gap:14px;color:#252B2B;box-sizing:border-box}
 .lg-x{position:absolute;top:14px;right:16px;width:34px;height:34px;border:none;background:transparent;font-size:26px;line-height:1;color:#8B847C;cursor:pointer;border-radius:10px}
 .lg-x:hover{background:#F2EEE9;color:#252B2B}
 .lg-title{font-size:23px;font-weight:700;letter-spacing:-.02em}
@@ -46,4 +46,4 @@ body.lg-open{overflow:hidden}
 .lg-consent a{color:#A64225}
 .lg-card.shake{animation:lgShake .4s}
 @keyframes lgShake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
-@media(max-width:520px){.lg-card{max-width:none;border-radius:18px;padding:28px 20px 22px}}
+@media(max-width:520px){.lg-ov{padding:16px}.lg-card{border-radius:18px;padding:28px 20px 22px}}
