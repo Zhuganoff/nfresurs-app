@@ -40,3 +40,19 @@ nav.tabbar button[data-tab="ads"]{ --tab-c: var(--accent) !important; }
 .lg-card button:hover{ background:var(--accent-deep) !important; }
 .lg-card a{ color:var(--accent) !important; }
 .auth-screen .auth-close{ color:var(--text) !important; }
+
+/* ——— десктопная боковая панель тёмная (#2A2A2A), как в эталоне ——— */
+@media (min-width:1024px){
+  header.app{ background:#2A2A2A !important; }
+  header.app .app-name, header.app .app-sub{ color:#F4F2EF !important; -webkit-text-fill-color:#F4F2EF !important; }
+  nav.tabbar{ background:#2A2A2A !important; border-right:1px solid #1c1c1c !important;
+    backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
+  nav.tabbar button{ color:#C9C7C3 !important; opacity:1 !important; }
+  nav.tabbar button svg{ color:#C9C7C3 !important; }
+  nav.tabbar button:hover{ background:rgba(255,255,255,.08) !important; color:#fff !important; }
+  nav.tabbar button:hover svg{ color:#fff !important; }
+  nav.tabbar button.active{ color:#fff !important; background:rgba(255,255,255,.10) !important;
+    box-shadow:inset 3px 0 0 var(--accent) !important; }
+  nav.tabbar button.active svg{ color:#fff !important; }
+  nav.tabbar .tab-sub button{ color:#BDBBB7 !important; }
+}
