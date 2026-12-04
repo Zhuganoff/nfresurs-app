@@ -9,3 +9,13 @@ body,button,input,select,textarea{font-family:-apple-system,BlinkMacSystemFont,s
 
 /* ссылки-кнопки (лендинг) */
 a.button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+
+/* ——— ховер-подсветка строк тендеров в ленте (как утверждали) ——— */
+.tender-list button{border-radius:12px;cursor:pointer;
+  transition:background-color .2s ease, box-shadow .2s ease, transform .2s ease}
+.tender-list button:hover,.tender-list button:focus-visible{
+  background:#8c3b220f; box-shadow:0 6px 18px #5d39231a, inset 0 0 0 1px #e8ccc0;
+  transform:translateY(-2px)}
+@media(prefers-reduced-motion:reduce){
+  .tender-list button{transition:none}
+  .tender-list button:hover,.tender-list button:focus-visible{transform:none}}
