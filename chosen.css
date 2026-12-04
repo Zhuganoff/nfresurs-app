@@ -19,3 +19,31 @@ a.button{display:inline-flex;align-items:center;justify-content:center;text-deco
 @media(prefers-reduced-motion:reduce){
   .tender-list button{transition:none}
   .tender-list button:hover,.tender-list button:focus-visible{transform:none}}
+
+
+/* ——— вход поверх лендинга (#login-modal) — медно-кремовая гамма ——— */
+.lg-ov{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(38,31,26,.42);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.lg-ov[hidden]{display:none}
+body.lg-open{overflow:hidden}
+.lg-card{position:relative;width:100%;max-width:420px;background:#fff;border-radius:22px;padding:34px 30px 26px;box-shadow:0 30px 80px rgba(40,30,20,.28);display:flex;flex-direction:column;gap:14px;color:#252B2B}
+.lg-x{position:absolute;top:14px;right:16px;width:34px;height:34px;border:none;background:transparent;font-size:26px;line-height:1;color:#8B847C;cursor:pointer;border-radius:10px}
+.lg-x:hover{background:#F2EEE9;color:#252B2B}
+.lg-title{font-size:23px;font-weight:700;letter-spacing:-.02em}
+.lg-msg{font-size:14px;color:#6B655D;line-height:1.4}
+.lg-msg.is-err{color:#C1443B}
+.lg-msg a{color:#A64225}
+.auth-field{display:flex;flex-direction:column;gap:6px;font-size:13px;color:#6B655D}
+.auth-field[hidden]{display:none}
+.auth-field input{padding:13px 14px;border-radius:13px;border:1px solid #DEDEDE;background:#F7F7F7;font-size:15px;color:#252B2B;outline:none;transition:border-color .18s,box-shadow .18s}
+.auth-field input:focus{border-color:#A64225;box-shadow:0 0 0 3px rgba(166,66,37,.16)}
+.auth-field input.is-bad{border-color:#C1443B;box-shadow:0 0 0 3px rgba(193,68,59,.14)}
+.lg-btn{width:100%;margin-top:4px}
+.lg-links{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px}
+.lg-links a{color:#A64225;text-decoration:none}
+.lg-links a[hidden]{display:none}
+.lg-links a:hover{text-decoration:underline}
+.lg-consent{font-size:11.5px;color:#9A938A;line-height:1.4}
+.lg-consent a{color:#A64225}
+.lg-card.shake{animation:lgShake .4s}
+@keyframes lgShake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@media(max-width:520px){.lg-card{max-width:none;border-radius:18px;padding:28px 20px 22px}}
