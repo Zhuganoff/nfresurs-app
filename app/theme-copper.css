@@ -1,0 +1,42 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   Кабинет «Отходы в доходы» — контрастная медно-кремовая палитра (Фаблу V2).
+   Подключается ПОСЛЕДНИМ; переопределяет переменные :root. Форсируем светлую
+   тему (на <html> data-theme="light"), чтобы единая палитра на всех устройствах
+   и в Telegram. Меняем ТОЛЬКО вид — логику/вкладки/маршруты не трогаем.
+   ───────────────────────────────────────────────────────────────────────── */
+
+:root{
+  --app-bg:#F3F3F3; --app-bg2:#ECECEC; --surface:#FFFFFF; --surface-2:#F7F7F7;
+  --text:#252B2B; --text-dim:#5A636D; --text-faint:#8B949E;
+  --hair:#DEDEDE; --accent:#A64225; --accent-soft:#F8E7DF;
+  --urgent:#C1443B; --fresh:#2F8065; --warn:#C78A24;
+  --nav-bg:rgba(248,247,246,.72);
+  --glass:#FFFFFF; --glass-2:#F7F7F7;
+  --glass-brd:rgba(255,255,255,.85); --glass-hair:rgba(120,110,100,.16);
+  --shadow:rgba(40,30,20,.10); --shadow-s:rgba(40,30,20,.06);
+  --glow-a:rgba(166,66,37,.08); --glow-b:rgba(140,59,34,.06);
+}
+
+/* системный SF Pro */
+body, button, input, select, textarea, h1,h2,h3,h4,h5,h6{
+  font-family:-apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif !important;
+}
+
+/* тёмный WebGL-фон не нужен в светлом кабинете */
+canvas.waves{ display:none !important; }
+
+/* акцент вкладки «Маркетплейс» (бывш. Объявления) — в тон темы, не оранжевый */
+nav.tabbar button[data-tab="ads"]{ --tab-c: var(--accent) !important; }
+
+/* ——— экран входа #login-gate: светлая медно-кремовая гамма ——— */
+#login-gate{ background:var(--app-bg) !important; color:var(--text) !important; }
+#login-gate .lg-veil{ background:rgba(250,249,246,.55) !important; }
+.lg-card{ background:#fff !important; color:var(--text) !important; box-shadow:0 24px 70px rgba(40,30,20,.14) !important; }
+.lg-card #lg-title, .lg-card h1, .lg-card h2{ color:var(--text) !important; }
+.lg-card input{ background:#F7F7F7 !important; color:var(--text) !important; border-color:var(--hair) !important; }
+.lg-card input::placeholder{ color:var(--text-faint) !important; }
+.lg-card input:focus{ border-color:var(--accent) !important; box-shadow:0 0 0 3px rgba(166,66,37,.18) !important; }
+.lg-card button{ background:var(--accent) !important; color:#fff !important; box-shadow:0 14px 40px -12px rgba(166,66,37,.5) !important; }
+.lg-card button:hover{ background:var(--accent-deep) !important; }
+.lg-card a{ color:var(--accent) !important; }
+.auth-screen .auth-close{ color:var(--text) !important; }
