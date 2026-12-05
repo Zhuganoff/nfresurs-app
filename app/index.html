@@ -36,32 +36,32 @@
   :root {
     --app-bg: #eef1f5; --app-bg2: #e6eaf0; --surface: #ffffff; --surface-2: #eef1f4;
     --text: #14181d; --text-dim: #5a636d; --text-faint: #8b949e;
-    --hair: #d5dde4; --accent: #17847E; --accent-soft: #E3F5F3;
-    --urgent: #c1443b; --fresh: #2f8065; --warn: #c78a24; --nav-bg: rgba(247,251,250,.5);
+    --hair: #d5dde4; --accent: #8C3B22; --accent-soft: #F4E9E0;
+    --urgent: #c1443b; --fresh: #B07A1E; --warn: #c78a24; --nav-bg: rgba(247,251,250,.5);
     --glass: #ffffff; --glass-2: #f6f9f8;
     --glass-brd: rgba(255,255,255,.85); --glass-hair: rgba(120,130,145,.16);
     --shadow: rgba(24,34,50,.10); --shadow-s: rgba(24,34,50,.06);
-    --glow-a: rgba(65,151,126,.10); --glow-b: rgba(37,93,81,.08);
+    --glow-a: rgba(140,59,34,.10); --glow-b: rgba(115,48,27,.08);
   }
   :root:not([data-theme="light"]) { @media (prefers-color-scheme: dark) {
     --app-bg:#141B20; --app-bg2:#10181E; --surface:#1D2932; --surface-2:#23313C;
     --text:#F1F5F7; --text-dim:#BAC6CF; --text-faint:#91A2AF;
-    --hair:#34434F; --accent:#45D6CD; --accent-soft:#12333A;
-    --urgent:#F08C92; --fresh:#76D6AE; --warn:#E4BA72; --nav-bg:rgba(20,27,32,.62);
+    --hair:#34434F; --accent:#8C3B22; --accent-soft:#F4E9E0;
+    --urgent:#F08C92; --fresh:#D1A24E; --warn:#E4BA72; --nav-bg:rgba(20,27,32,.62);
     --glass:#151D24; --glass-2:#1B252E;
     --glass-brd: rgba(255,255,255,.10); --glass-hair: rgba(255,255,255,.07);
     --shadow: rgba(0,0,0,.45); --shadow-s: rgba(0,0,0,.3);
-    --glow-a: rgba(69,214,205,.10); --glow-b: rgba(58,73,86,.14);
+    --glow-a: rgba(140,59,34,.10); --glow-b: rgba(58,73,86,.14);
   }}
   :root[data-theme="dark"] {
     --app-bg:#141B20; --app-bg2:#10181E; --surface:#1D2932; --surface-2:#23313C;
     --text:#F1F5F7; --text-dim:#BAC6CF; --text-faint:#91A2AF;
-    --hair:#34434F; --accent:#45D6CD; --accent-soft:#12333A;
-    --urgent:#F08C92; --fresh:#76D6AE; --warn:#E4BA72; --nav-bg:rgba(20,27,32,.62);
+    --hair:#34434F; --accent:#8C3B22; --accent-soft:#F4E9E0;
+    --urgent:#F08C92; --fresh:#D1A24E; --warn:#E4BA72; --nav-bg:rgba(20,27,32,.62);
     --glass:#151D24; --glass-2:#1B252E;
     --glass-brd: rgba(255,255,255,.10); --glass-hair: rgba(255,255,255,.07);
     --shadow: rgba(0,0,0,.45); --shadow-s: rgba(0,0,0,.3);
-    --glow-a: rgba(69,214,205,.10); --glow-b: rgba(58,73,86,.14);
+    --glow-a: rgba(140,59,34,.10); --glow-b: rgba(58,73,86,.14);
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; }
@@ -105,7 +105,7 @@
   header.app::before { content: ''; position: absolute; left: 0; right: 0; top: 0;
     height: env(safe-area-inset-top); background: var(--app-bg);
     pointer-events: none; }
-  .logo.mark, header.app .logo.mark { background: none !important; box-shadow: none !important; padding: 0; filter: drop-shadow(0 4px 12px rgba(40,130,105,.35)); }
+  .logo.mark, header.app .logo.mark { background: none !important; box-shadow: none !important; padding: 0; filter: drop-shadow(0 4px 12px rgba(140,59,34,.35)); }
   .logo.mark svg { width: 100%; height: 100%; display: block; }
   .logo {
     width: 38px; height: 38px; border-radius: 12px; flex: none;
@@ -151,7 +151,7 @@
   /* новый тендер — переливающаяся подсветка цветом «нового» (--newc) */
   .card.new { border-color: transparent; background:
       linear-gradient(var(--glass),var(--glass)) padding-box,
-      linear-gradient(110deg,#1e5aa8,#8fc6ff,#4a9be8,#8fc6ff,#1e5aa8) border-box;
+      linear-gradient(110deg,#8C3B22,#8fc6ff,#4a9be8,#8fc6ff,#8C3B22) border-box;
     border: 2px solid transparent; background-size: 100% 100%, 300% 100%;
     animation: shimmer 3s linear infinite;
     box-shadow: 0 0 0 1px rgba(74,155,232,.15), 0 6px 20px rgba(74,155,232,.18); }
@@ -355,7 +355,7 @@
   .modal-details::before { content: ""; position: absolute; inset: 0; border-radius: inherit;
     padding: 1.4px; pointer-events: none;
     background: conic-gradient(from var(--da, 0deg), rgba(180,196,210,.25) 0deg,
-      rgba(69,214,205,.85) 60deg, #ffffff 95deg, rgba(44,185,177,.75) 130deg,
+      rgba(140,59,34,.85) 60deg, #ffffff 95deg, rgba(140,59,34,.75) 130deg,
       rgba(180,196,210,.25) 200deg, rgba(180,196,210,.25) 360deg);
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
@@ -874,11 +874,11 @@
       nav.tabbar button[data-tab] { font-size: 10.5px; letter-spacing: -.65px; }
     }
     nav.tabbar .tabpill { top: 0; height: 0; width: 0; border-radius: 999px;
-      background: radial-gradient(ellipse at 25% 0, rgba(148,240,233,.34), transparent 62%),
-        linear-gradient(145deg, rgba(69,214,205,.30), rgba(44,185,177,.20) 52%, rgba(32,140,134,.22));
-      border: 1px solid rgba(69,214,205,.55);
-      box-shadow: inset 0 1px 1px rgba(168,244,238,.55),
-        inset 0 -2px 4px rgba(69,214,205,.22), 0 3px 12px rgba(0,0,0,.30);
+      background: radial-gradient(ellipse at 25% 0, rgba(244,233,224,.34), transparent 62%),
+        linear-gradient(145deg, rgba(140,59,34,.30), rgba(140,59,34,.20) 52%, rgba(115,48,27,.22));
+      border: 1px solid rgba(140,59,34,.55);
+      box-shadow: inset 0 1px 1px rgba(255,240,230,.55),
+        inset 0 -2px 4px rgba(140,59,34,.22), 0 3px 12px rgba(0,0,0,.30);
       -webkit-backdrop-filter: blur(14px) saturate(150%);
       backdrop-filter: blur(14px) saturate(150%);
       transition: opacity .2s ease;
@@ -887,11 +887,11 @@
     nav.tabbar .tabpill::after { content: ''; position: absolute;
       left: 18%; right: 18%; top: 3px; height: 1px; width: auto;
       aspect-ratio: auto; translate: none; animation: none;
-      background: linear-gradient(90deg, transparent, rgba(168,244,238,.6), transparent); }
+      background: linear-gradient(90deg, transparent, rgba(255,240,230,.6), transparent); }
     /* без backdrop-filter стекло не получится: делаем подложку плотнее,
        чтобы подпись и значок остались читаемыми */
     @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-      nav.tabbar .tabpill { background: linear-gradient(145deg, #1F4C4A, #163835); }
+      nav.tabbar .tabpill { background: linear-gradient(145deg, #8C3B22, #73301B); }
     }
   }
   .spinner { width: 26px; height: 26px; border: 3px solid var(--hair); border-top-color: var(--accent); border-radius: 50%; margin: 60px auto; animation: spin .8s linear infinite; }
@@ -900,8 +900,8 @@
 
   /* Dense Ledger — компактная рабочая лента */
   header.app { padding: 8px 13px; padding-top: calc(8px + env(safe-area-inset-top)); gap: 10px; }
-  .logo { width: 36px; height: 36px; border-radius: 11px; background: linear-gradient(145deg, var(--accent), #303E4B); box-shadow: 0 5px 15px rgba(40,130,105,.22); }
-  .logo svg { width: 21px; height: 21px; fill: none; stroke: #effff9; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .logo { width: 36px; height: 36px; border-radius: 11px; background: linear-gradient(145deg, var(--accent), #73301B); box-shadow: 0 5px 15px rgba(140,59,34,.22); }
+  .logo svg { width: 21px; height: 21px; fill: none; stroke: #FFF7F0; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .app-name { font-size: 14px; }
   .app-sub { font-size: 9px; letter-spacing: .11em; margin-top: 3px; }
   /* запас снизу: высота капсулы (66) + её отступ от края (10) + воздух */
@@ -922,7 +922,7 @@
     background: linear-gradient(110deg, color-mix(in srgb, var(--newc) 10%, var(--surface)) 0%, color-mix(in srgb, var(--newc) 24%, var(--surface)) 45%, color-mix(in srgb, var(--newc) 10%, var(--surface)) 90%);
     background-size: 300% 100%; animation: shine-m 5s linear infinite; }
   .card.new::after { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 4px; border-radius: 0 3px 3px 0;
-    background: linear-gradient(180deg, #8fc6ff, #1e5aa8); box-shadow: 0 0 10px rgba(74,155,232,.7); }
+    background: linear-gradient(180deg, #8fc6ff, #8C3B22); box-shadow: 0 0 10px rgba(74,155,232,.7); }
   .card.fav-mark:not(.new) { background: linear-gradient(110deg, color-mix(in srgb, var(--favc) 10%, var(--surface)) 0%, color-mix(in srgb, var(--favc) 24%, var(--surface)) 45%, color-mix(in srgb, var(--favc) 10%, var(--surface)) 90%);
     background-size: 300% 100%; animation: shine-m 5s linear infinite; }
   .card.fav-mark::before { background: linear-gradient(180deg, #f2c9a0, #b87333); box-shadow: 0 0 10px rgba(217,160,74,.6); }
@@ -957,7 +957,7 @@
   nav.tabbar button svg { width: 26px; height: 26px; stroke-width: 1.8; }
   .sharebtn { background: linear-gradient(145deg, var(--accent), var(--accent-deep, #2CB9B1));
     color: var(--accent-ink, #071719);
-    box-shadow: 0 5px 16px rgba(69,214,205,.22); }
+    box-shadow: 0 5px 16px rgba(140,59,34,.22); }
   :root[data-theme="dark"] .card, :root[data-theme="dark"] .rows { box-shadow: 0 3px 10px rgba(0,0,0,.24); }
   :root[data-theme="dark"] header.app { box-shadow: 0 5px 22px rgba(0,0,0,.28); }
   /* ═══════════ Личный кабинет — десктоп (≥1024px): боковая панель, сетка, две колонки ═══════════ */
@@ -969,7 +969,7 @@
      в метках категорий и карточках лотов, а не в фоне. */
   body::before { background:
     radial-gradient(55% 60% at 30% -10%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%),
-    radial-gradient(40% 45% at 100% 15%, rgba(69,214,205,.10), transparent 60%),
+    radial-gradient(40% 45% at 100% 15%, rgba(140,59,34,.10), transparent 60%),
     radial-gradient(45% 45% at 75% 110%, rgba(58,73,86,.22), transparent 60%),
     radial-gradient(35% 40% at 45% 60%, rgba(159,176,192,.08), transparent 60%); }
   body::after { content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .7;
@@ -998,11 +998,11 @@
     /* новые лоты на десктопе — синяя переливающаяся рамка и свечение */
     #tenders-list .card.new, #fav-list .card.new { position: relative; border-color: transparent !important; background: color-mix(in srgb, var(--newc) 10%, var(--dglass)) !important; box-shadow: inset 0 1px 0 rgba(143,198,255,.22), 0 0 34px -12px rgba(74,155,232,.75) !important; animation: none; }
     #tenders-list .card.new:not(.fav-mark)::after, #fav-list .card.new:not(.fav-mark)::after { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none; z-index: 2;
-      background: linear-gradient(110deg, #1e5aa8, #4a9be8 30%, #8fc6ff 50%, #4a9be8 70%, #1e5aa8); background-size: 300% 100%; animation: shine 4.5s linear infinite;
+      background: linear-gradient(110deg, #8C3B22, #4a9be8 30%, #8fc6ff 50%, #4a9be8 70%, #8C3B22); background-size: 300% 100%; animation: shine 4.5s linear infinite;
       -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; }
     #tenders-list .card.new.fav-mark, #fav-list .card.new.fav-mark { background: color-mix(in srgb, #b87333 10%, var(--dglass)) !important; }
     @keyframes shine { to { background-position: -300% 0; } }
-    #tenders-list .card.new .new-badge, #fav-list .card.new .new-badge { top: 8px; right: 10px; color: #06213f; background: linear-gradient(110deg, #8fc6ff, #4a9be8 45%, #1e5aa8); background-size: 200% 100%; animation: shine 4.5s linear infinite; box-shadow: 0 2px 10px rgba(74,155,232,.45); letter-spacing: .06em; }
+    #tenders-list .card.new .new-badge, #fav-list .card.new .new-badge { top: 8px; right: 10px; color: #06213f; background: linear-gradient(110deg, #8fc6ff, #4a9be8 45%, #8C3B22); background-size: 200% 100%; animation: shine 4.5s linear infinite; box-shadow: 0 2px 10px rgba(74,155,232,.45); letter-spacing: .06em; }
     #tenders-list .card.new .c-top, #fav-list .card.new .c-top { padding-right: 58px; }
     @media (prefers-reduced-motion: reduce) { #tenders-list .card.new::after, #tenders-list .card.fav-mark::after, #tenders-list .card.new .new-badge, #fav-list .card.new::after, #fav-list .card.fav-mark::after, #fav-list .card.new .new-badge { animation: none; } }
     /* левая колонка: логотип сверху, навигация под ним */
@@ -1215,7 +1215,7 @@
     position: fixed; inset: 0; z-index: 1000;
     place-items: center;
     background:
-      radial-gradient(120% 90% at 50% 34%, #303E4B 0%, #1D2932 46%, #141B20 100%);
+      radial-gradient(120% 90% at 50% 34%, #73301B 0%, #1D2932 46%, #141B20 100%);
     animation: splashOut .6s ease 3.9s forwards;
     overflow: hidden;
   }
@@ -1227,7 +1227,7 @@
   #splash::after {
     content:""; position:absolute; left:50%; top:34%;
     width:320px; height:320px; transform:translate(-50%,-50%);
-    background: radial-gradient(circle, rgba(69,214,205,.22), transparent 62%);
+    background: radial-gradient(circle, rgba(140,59,34,.22), transparent 62%);
     animation: glow 2.4s ease-in-out infinite; pointer-events:none;
   }
   #splash .flash {
@@ -1239,7 +1239,7 @@
     opacity: 0; transform: scale(.9) translateY(8px);
     animation: rigIn .8s cubic-bezier(.2,.85,.25,1) .2s forwards; }
   #splash .rig { position:absolute; inset:0; width:100%; height:100%;
-    filter: drop-shadow(0 10px 26px rgba(0,0,0,.6)) drop-shadow(0 0 18px rgba(69,214,205,.16)); }
+    filter: drop-shadow(0 10px 26px rgba(0,0,0,.6)) drop-shadow(0 0 18px rgba(140,59,34,.16)); }
   #splash .drop { fill: var(--accent); opacity: 0;
     transform-box: fill-box; transform-origin: center;
     animation: gush 1.5s cubic-bezier(.3,.1,.4,1) .55s forwards; }
@@ -1580,7 +1580,7 @@ header.app .app-name { font-weight:800; font-size:15px; line-height:1.08; letter
 header.app .app-sub { display:none; }
 @media (max-width:360px) { .brand .brand-name { font-size:13px; } }
 </style>
-<link rel="stylesheet" href="theme-copper.css?v=4">
+<link rel="stylesheet" href="theme-copper.css?v=5">
 </head>
 <body data-pane="tenders">
   <script>
@@ -1639,7 +1639,7 @@ header.app .app-sub { display:none; }
             <stop offset="0" stop-color="#9FB0BD" stop-opacity=".38"/><stop offset="1" stop-color="#9FB0BD" stop-opacity="0"/>
           </radialGradient>
           <radialGradient id="lamp" cx=".5" cy=".5" r=".5">
-            <stop offset="0" stop-color="#E9F7F6"/><stop offset=".35" stop-color="#45D6CD" stop-opacity=".9"/><stop offset="1" stop-color="#2CB9B1" stop-opacity="0"/>
+            <stop offset="0" stop-color="#E9F7F6"/><stop offset=".35" stop-color="#8C3B22" stop-opacity=".9"/><stop offset="1" stop-color="#2CB9B1" stop-opacity="0"/>
           </radialGradient>
           <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
