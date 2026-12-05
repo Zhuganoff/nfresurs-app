@@ -1890,6 +1890,7 @@ header.app .app-sub { display:none; }
       <div class="ad-tabs" role="tablist">
         <button type="button" class="ad-tab on" data-adtab="all">Все товары</button>
         <button type="button" class="ad-tab" data-adtab="mine">Мои товары</button>
+        <button type="button" class="ad-tab" data-adtab="sellers">Продавцы</button>
       </div>
       <div class="ad-tools">
         <input id="ad-q" class="search" type="search" placeholder="Поиск по названию" autocomplete="off">
@@ -1905,6 +1906,7 @@ header.app .app-sub { display:none; }
         <button class="fchip" type="button" data-adcat="valve">Задвижки</button>
         <button class="fchip" type="button" data-adcat="cable">Кабели</button>
       </div>
+      <div id="ad-seller-bar" class="ad-seller-bar" hidden></div>
       <div id="ads-list" class="ad-grid"><div class="spinner"></div></div>
       <button type="button" id="ad-more" class="ad-more" hidden>Показать ещё</button>
       <div id="ad-view" class="ad-view" hidden>
@@ -3929,6 +3931,7 @@ function adContact(a){
 
 /* Каталог объявлений: фото, цена, название, регион, дата. */
 var ADTAB = 'all';
+var ADSELLER = '';
 var ADS = [];
 var ADMORE = null;
 var ADFILT = {q:'', cat:'', region:'', status:'', sort:'new'};
@@ -4033,6 +4036,13 @@ function adSyncControls(){
   var sort = document.getElementById('ad-sort');
   var st = document.getElementById('ad-status');
   var mine = ADTAB === 'mine';
+  var sellers = ADTAB === 'sellers';
+  var reg = document.getElementById('ad-region-sel');
+  var chips = document.getElementById('adf-cats');
+  if (sort) sort.hidden = sellers;
+  if (reg) reg.hidden = sellers;
+  if (chips) chips.style.display = sellers ? 'none' : '';
+  var qin = document.getElementById('ad-q'); if (qin) qin.placeholder = sellers ? 'Поиск по продавцу' : 'Поиск по названию';
   if (st) st.hidden = !mine;
   if (sort) {
     var cur = ADFILT.sort;
@@ -4092,24 +4102,72 @@ function adMineView(){
 
 function adPaint(items, empty){
   var box = document.getElementById('ads-list'); if (!box) return;
+  box.className = 'ad-grid';
   adDropBlobs(box);
   box.innerHTML = items.length ? items.map(adCard).join('') : '<div class="ads-empty">' + empty + '</div>';
   adBindPrivatePhotos(box);
 }
 
+function sellerCard(s){
+  var cats = Object.keys(s.cats).map(function(c){ return AD_LABEL[c] || c; }).join(', ');
+  var ini = ((s.name || '?').replace(/^@/, '').charAt(0) || '?').toUpperCase();
+  return '<article class="seller-card" data-seller="' + escH(s.name) + '">'
+    + '<div class="sc-ava">' + escH(ini) + '</div>'
+    + '<div class="sc-body"><div class="sc-name">' + escH(s.name) + '</div>'
+    + '<div class="sc-meta">' + s.n + ' ' + plural(s.n, 'товар', 'товара', 'товаров')
+    + (cats ? ' · ' + escH(cats) : '') + '</div></div>'
+    + '<div class="sc-go">Смотреть →</div></article>';
+}
+
+function adPaintSellers(){
+  var box = document.getElementById('ads-list'); if (!box) return;
+  adDropBlobs(box);
+  var map = {};
+  ADS.forEach(function(a){
+    var key = a.username || a.contact || '—';
+    if (!map[key]) map[key] = { name: key, n: 0, cats: {} };
+    map[key].n++;
+    if (a.category) map[key].cats[a.category] = 1;
+  });
+  var sellers = Object.keys(map).map(function(k){ return map[k]; });
+  var q = (ADFILT.q || '').toLowerCase();
+  if (q) sellers = sellers.filter(function(s){ return (s.name || '').toLowerCase().indexOf(q) >= 0; });
+  sellers.sort(function(a, b){ return b.n - a.n || String(a.name).localeCompare(String(b.name), 'ru'); });
+  box.className = '';
+  box.innerHTML = sellers.length
+    ? '<div class="sellers-list">' + sellers.map(sellerCard).join('') + '</div>'
+    : '<div class="ads-empty">Пока нет продавцов — здесь появятся компании, разместившие товары.</div>';
+}
+
 function renderAds(){
   adSyncControls();
+  var bar = document.getElementById('ad-seller-bar');
+  if (ADTAB === 'sellers') {
+    var more0 = document.getElementById('ad-more'); if (more0) more0.hidden = true;
+    if (bar) bar.hidden = true;
+    adPaintSellers();
+    return;
+  }
   if (ADTAB === 'mine') {
     var more = document.getElementById('ad-more'); if (more) more.hidden = true;
+    if (bar) bar.hidden = true;
     adFillRegions(MYADS.map(function(a){ return a.region; }));
     var list = adMineView();
     adPaint(list, MYADS.length ? 'Ничего не найдено по этим условиям.' : 'У вас пока нет объявлений.');
     return;
   }
   adFillRegions(ADREGS);
-  adPaint(ADS, 'Пока нет товаров. Будьте первым — нажмите «Разместить товар».');
+  var items = ADS;
+  if (ADSELLER) {
+    items = ADS.filter(function(a){ return (a.username || a.contact || '') === ADSELLER; });
+    if (bar) { bar.hidden = false; bar.innerHTML = 'Продавец: <b>' + escH(ADSELLER) + '</b>'
+      + '<button type="button" id="ad-seller-clear">Показать всех</button>'; }
+  } else if (bar) { bar.hidden = true; }
+  adPaint(items, ADSELLER
+    ? 'У этого продавца пока нет товаров в этой категории.'
+    : 'Пока нет товаров. Будьте первым — нажмите «Разместить товар».');
   var btn = document.getElementById('ad-more');
-  if (btn) btn.hidden = !ADMORE;
+  if (btn) btn.hidden = ADSELLER ? true : !ADMORE;
 }
 
 var ADREGS = [];
@@ -4327,12 +4385,28 @@ document.addEventListener('click', function(e){
   var tab = e.target.closest('#pane-ads [data-adtab]');
   if (tab) {
     ADTAB = tab.getAttribute('data-adtab');
+    ADSELLER = '';
     document.querySelectorAll('#pane-ads .ad-tab').forEach(function(b){ b.classList.toggle('on', b === tab); });
     ADFILT.sort = 'new';
+    if (ADTAB === 'sellers') {
+      ADFILT.cat = ''; ADFILT.region = '';
+      document.querySelectorAll('#adf-cats .fchip').forEach(function(b){ b.classList.toggle('on', (b.getAttribute('data-adcat') || '') === ''); });
+    }
     adSyncControls();
     adReload();
     return;
   }
+  var scard = e.target.closest('#pane-ads .seller-card');
+  if (scard) {
+    ADSELLER = scard.getAttribute('data-seller') || '';
+    ADTAB = 'all';
+    ADFILT.q = ''; var qin = document.getElementById('ad-q'); if (qin) qin.value = '';
+    document.querySelectorAll('#pane-ads .ad-tab').forEach(function(b){ b.classList.toggle('on', (b.getAttribute('data-adtab') || '') === 'all'); });
+    adSyncControls();
+    renderAds();
+    return;
+  }
+  if (e.target.id === 'ad-seller-clear') { ADSELLER = ''; renderAds(); return; }
   var chip = e.target.closest('#adf-cats [data-adcat]');
   if (chip) {
     ADFILT.cat = chip.getAttribute('data-adcat') || '';
@@ -4378,7 +4452,7 @@ document.addEventListener('input', function(e){
   if (!e.target || e.target.id !== 'ad-q') return;
   ADFILT.q = (e.target.value || '').trim();
   clearTimeout(adQTimer);
-  adQTimer = setTimeout(function(){ if (ADTAB === 'mine') renderAds(); else adReload(); }, 250);
+  adQTimer = setTimeout(function(){ if (ADTAB === 'mine' || ADTAB === 'sellers') renderAds(); else adReload(); }, 250);
 });
 document.addEventListener('change',function(e){ if(e.target&&e.target.id==='ad-files'){ adFilesChosen(e.target.files); e.target.value=''; } });
 loadEmail();
