@@ -16,8 +16,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F3F3F3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#F3F3F3" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../icons/favicon-32.png?v=20261007" sizes="32x32" type="image/png">
@@ -2232,6 +2232,10 @@ try {
   if (tg) {
     try { tg.ready(); } catch(_){}
     try { tg.expand(); } catch(_){}
+    // окно Telegram в нашу кремово-медную гамму (шапка/фон/нижняя панель)
+    try { if (tg.setHeaderColor) tg.setHeaderColor('#F6F2EB'); } catch(_){}
+    try { if (tg.setBackgroundColor) tg.setBackgroundColor('#FAF9F6'); } catch(_){}
+    try { if (tg.setBottomBarColor) tg.setBottomBarColor('#FAF9F6'); } catch(_){}
     try {
       applyTheme(); tg.onEvent('themeChanged', applyTheme);
     } catch(_){}
