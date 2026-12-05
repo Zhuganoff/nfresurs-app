@@ -1,58 +1,62 @@
 /* ─────────────────────────────────────────────────────────────────────────
-   Кабинет «Отходы в доходы» — контрастная медно-кремовая палитра (Фаблу V2).
-   Подключается ПОСЛЕДНИМ; переопределяет переменные :root. Форсируем светлую
-   тему (на <html> data-theme="light"), чтобы единая палитра на всех устройствах
-   и в Telegram. Меняем ТОЛЬКО вид — логику/вкладки/маршруты не трогаем.
+   Кабинет «Отходы в доходы» — палитра УТВЕРЖДЁННОГО макета
+   (nfresurs-preview/cabinet: cabinet.css). Тёплая кремовая гамма, глубокая
+   медь, светлая кремовая боковая панель, шрифт Inter. Подключается ПОСЛЕДНИМ,
+   переопределяет :root. Меняем ТОЛЬКО вид — логику/вкладки/маршруты не трогаем.
+   Форсируем светлую тему (<html data-theme="light">), единая палитра везде.
    ───────────────────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 :root{
-  --app-bg:#F3F3F3; --app-bg2:#ECECEC; --surface:#FFFFFF; --surface-2:#F7F7F7;
-  --text:#252B2B; --text-dim:#5A636D; --text-faint:#8B949E;
-  --hair:#DEDEDE; --accent:#A64225; --accent-soft:#F8E7DF;
+  --app-bg:#FAF9F6; --app-bg2:#F3EDE4; --surface:#FFFFFF; --surface-2:#F7F3ED;
+  --text:#302C28; --text-dim:#877B6F; --text-faint:#A08C78;
+  --hair:#E8E0D6; --accent:#8C3B22; --accent-deep:#73301B; --accent-soft:#F4E9E0;
   --urgent:#C1443B; --fresh:#2F8065; --warn:#C78A24;
-  --nav-bg:rgba(248,247,246,.72);
-  --glass:#FFFFFF; --glass-2:#F7F7F7;
+  --nav-bg:rgba(246,242,235,.82);
+  --glass:#FFFFFF; --glass-2:#F7F3ED;
   --glass-brd:rgba(255,255,255,.85); --glass-hair:rgba(120,110,100,.16);
-  --shadow:rgba(40,30,20,.10); --shadow-s:rgba(40,30,20,.06);
-  --glow-a:rgba(166,66,37,.08); --glow-b:rgba(140,59,34,.06);
+  --shadow:rgba(60,40,20,.10); --shadow-s:rgba(60,40,20,.06);
+  --glow-a:rgba(140,59,34,.08); --glow-b:rgba(140,59,34,.06);
+  --tab-c:#8C3B22;
 }
 
-/* системный SF Pro */
+/* шрифт как в утверждённом кабинете (Inter), системный фолбэк */
 body, button, input, select, textarea, h1,h2,h3,h4,h5,h6{
-  font-family:-apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif !important;
+  font-family:Inter, -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif !important;
 }
 
 /* тёмный WebGL-фон не нужен в светлом кабинете */
 canvas.waves{ display:none !important; }
 
-/* акцент вкладки «Маркетплейс» (бывш. Объявления) — в тон темы, не оранжевый */
+/* акцент вкладки «Маркетплейс» (бывш. Объявления) — в тон темы */
 nav.tabbar button[data-tab="ads"]{ --tab-c: var(--accent) !important; }
 
-/* ——— экран входа #login-gate: светлая медно-кремовая гамма ——— */
+/* ——— экран входа #login-gate (в Telegram): светлая медно-кремовая гамма ——— */
 #login-gate{ background:var(--app-bg) !important; color:var(--text) !important; }
 #login-gate .lg-veil{ background:rgba(250,249,246,.55) !important; }
-.lg-card{ background:#fff !important; color:var(--text) !important; box-shadow:0 24px 70px rgba(40,30,20,.14) !important; }
+.lg-card{ background:#fff !important; color:var(--text) !important; box-shadow:0 24px 70px rgba(60,40,20,.14) !important; }
 .lg-card #lg-title, .lg-card h1, .lg-card h2{ color:var(--text) !important; }
-.lg-card input{ background:#F7F7F7 !important; color:var(--text) !important; border-color:var(--hair) !important; }
+.lg-card input{ background:#F7F3ED !important; color:var(--text) !important; border-color:var(--hair) !important; }
 .lg-card input::placeholder{ color:var(--text-faint) !important; }
-.lg-card input:focus{ border-color:var(--accent) !important; box-shadow:0 0 0 3px rgba(166,66,37,.18) !important; }
-.lg-card button{ background:var(--accent) !important; color:#fff !important; box-shadow:0 14px 40px -12px rgba(166,66,37,.5) !important; }
+.lg-card input:focus{ border-color:var(--accent) !important; box-shadow:0 0 0 3px rgba(140,59,34,.18) !important; }
+.lg-card button{ background:var(--accent) !important; color:#fff !important; box-shadow:0 14px 40px -12px rgba(140,59,34,.5) !important; }
 .lg-card button:hover{ background:var(--accent-deep) !important; }
 .lg-card a{ color:var(--accent) !important; }
 .auth-screen .auth-close{ color:var(--text) !important; }
 
-/* ——— десктопная боковая панель тёмная (#2A2A2A), как в эталоне ——— */
+/* ——— десктоп: СВЕТЛАЯ кремовая боковая панель, как в утверждённом макете ——— */
 @media (min-width:1024px){
-  header.app{ background:#2A2A2A !important; }
-  header.app .app-name, header.app .app-sub{ color:#F4F2EF !important; -webkit-text-fill-color:#F4F2EF !important; }
-  nav.tabbar{ background:#2A2A2A !important; border-right:1px solid #1c1c1c !important;
-    backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
-  nav.tabbar button{ color:#C9C7C3 !important; opacity:1 !important; }
-  nav.tabbar button svg{ color:#C9C7C3 !important; }
-  nav.tabbar button:hover{ background:rgba(255,255,255,.08) !important; color:#fff !important; }
-  nav.tabbar button:hover svg{ color:#fff !important; }
-  nav.tabbar button.active{ color:#fff !important; background:rgba(255,255,255,.10) !important;
-    box-shadow:inset 3px 0 0 var(--accent) !important; }
-  nav.tabbar button.active svg{ color:#fff !important; }
-  nav.tabbar .tab-sub button{ color:#BDBBB7 !important; }
+  header.app{ background:#F6F2EB !important; }
+  header.app .app-name{ color:#302C28 !important; -webkit-text-fill-color:#302C28 !important; }
+  header.app .app-sub{ color:#A68C76 !important; -webkit-text-fill-color:#A68C76 !important; }
+  nav.tabbar{ background:#F6F2EB !important; border-right:1px solid #E8E0D6 !important;
+    backdrop-filter:none !important; -webkit-backdrop-filter:none !important; box-shadow:none !important; }
+  nav.tabbar button{ color:#8B7B6B !important; opacity:1 !important; }
+  nav.tabbar button svg{ color:#AD8C70 !important; }
+  nav.tabbar button:hover{ background:#F0E5D9 !important; color:#8C3B22 !important; }
+  nav.tabbar button:hover svg{ color:#8C3B22 !important; }
+  nav.tabbar button.active{ color:#8C3B22 !important; background:#FFFFFF !important;
+    box-shadow:inset 3px 0 0 #8C3B22, 0 3px 15px rgba(86,50,26,.03) !important; }
+  nav.tabbar button.active svg{ color:#8C3B22 !important; }
+  nav.tabbar .tab-sub button{ color:#8B7B6B !important; }
 }
