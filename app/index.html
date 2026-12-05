@@ -2035,7 +2035,7 @@ header.app .app-sub { display:none; }
           <div class="row">
             <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8l1.8-1.8M18 6l1.8-1.8"/></svg></span>
             <span class="rl">Оформление</span>
-            <span class="rv"><select class="tz" id="theme-sel"><option value="auto">Как в Telegram</option><option value="light">Светлая</option><option value="dark">Тёмная</option></select></span>
+            <span class="rv"><select class="tz" id="theme-sel"><option value="auto">Авто (светлая)</option><option value="light">Светлая</option></select></span>
           </div>
         </div>
       </div>
@@ -2199,6 +2199,10 @@ tgRaw('web_app_expand');
 
 var themePref = 'auto';
 try { themePref = localStorage.getItem('theme') || 'auto'; } catch(_){}
+// редизайн 05.12.2026: единая светлая медно-кремовая тема. Ранее сохранённый
+// выбор 'dark' (напр. из старых настроек) сбрасываем — иначе приложение мигало
+// светлым и возвращалось к старой тёмной теме после applyTheme().
+if (themePref === 'dark') { themePref = 'auto'; try { localStorage.removeItem('theme'); } catch(_){} }
 function applyTheme(){
   var root = document.documentElement;
   if (themePref === 'light' || themePref === 'dark') { root.setAttribute('data-theme', themePref); return; }
