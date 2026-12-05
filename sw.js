@@ -3,7 +3,7 @@
    /app/ на корневой sw.js → scope «/»). HTML берём network-first (свежая
    оболочка), статику (иконки, manifest, telegram-web-app.js) — cache-first.
    Офлайн: навигация внутри /app/ → последняя виденная оболочка приложения. */
-const CACHE = 'ovd-v26';   // 28.10.2026: пять направлений, новый manifest
+const CACHE = 'ovd-v27';   // 05.12.2026: светлая медно-кремовая тема (редизайн)
 const APP = '/app/';
 const ASSETS = [
   APP,
@@ -45,9 +45,9 @@ self.addEventListener('fetch', (e) => {
     (req.headers.get('accept') || '').includes('text/html');
 
   if (isHTML) {
-    // свежая оболочка важнее — сеть, кэш только как офлайн-фолбэк
+    // свежая оболочка важнее — сеть МИМО кэша (reload), кэш только офлайн-фолбэк
     e.respondWith(
-      fetch(req).then((r) => {
+      fetch(req, { cache: 'reload' }).then((r) => {
         const cp = r.clone();
         caches.open(CACHE).then((c) => c.put(req, cp)).catch(() => {});
         return r;
