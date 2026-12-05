@@ -1580,7 +1580,7 @@ header.app .app-name { font-weight:800; font-size:15px; line-height:1.08; letter
 header.app .app-sub { display:none; }
 @media (max-width:360px) { .brand .brand-name { font-size:13px; } }
 </style>
-<link rel="stylesheet" href="theme-copper.css?v=3">
+<link rel="stylesheet" href="theme-copper.css?v=4">
 </head>
 <body data-pane="tenders">
   <script>
@@ -2202,12 +2202,11 @@ try { themePref = localStorage.getItem('theme') || 'auto'; } catch(_){}
 function applyTheme(){
   var root = document.documentElement;
   if (themePref === 'light' || themePref === 'dark') { root.setAttribute('data-theme', themePref); return; }
-  // auto: единая тёмная палитра лендинга на ВСЕХ устройствах (владелец,
-  // 23.09.2026). Раньше тема зависела от экрана: на компьютере тёмная, на
-  // телефоне светлая, в Telegram — по теме клиента. Именно поэтому кабинет
-  // выглядел по-разному на разных устройствах. Явный выбор пользователя
+  // auto: единая СВЕТЛАЯ медно-кремовая палитра на ВСЕХ устройствах
+  // (редизайн 05.12.2026, утверждённый макет кабинета). Единая палитра
+  // везде, чтобы кабинет не выглядел по-разному. Явный выбор пользователя
   // (светлая/тёмная) по-прежнему сильнее и не сбрасывается.
-  root.setAttribute('data-theme', 'dark');
+  root.setAttribute('data-theme', 'light');
 }
 /* Логотип ведёт на лендинг. Внутри Telegram обычный переход увёл бы окно
    Mini App на сайт, и вернуться в приложение было бы нечем — поэтому там

@@ -7,7 +7,7 @@
    ───────────────────────────────────────────────────────────────────────── */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
-:root{
+:root, :root[data-theme="light"]{
   --app-bg:#FAF9F6; --app-bg2:#F3EDE4; --surface:#FFFFFF; --surface-2:#F7F3ED;
   --text:#302C28; --text-dim:#877B6F; --text-faint:#A08C78;
   --hair:#E8E0D6; --accent:#8C3B22; --accent-deep:#73301B; --accent-soft:#F4E9E0;
