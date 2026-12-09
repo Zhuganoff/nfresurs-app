@@ -50,10 +50,18 @@ render();
 // Gentle progressive enhancement: all content stays visible without animation support.
 const platformRows=[['ТЭК-Торг','B2B-Center','Сбербанк-АСТ','ЭТП ГПБ','OnlineContract','Bidzaar','isource Reserve','Фабрикант','ЗаказРФ'],['Tender.Pro','lot-online (РАД)','ЭТП РЭО','Интер РАО','Роснефть','Славнефть','АЛРОСА','Эн+','ГИС Торги']];
 const platformIcons={"ТЭК-Торг":"tektorg.png","B2B-Center":"b2b.png","Сбербанк-АСТ":"sberast.png","ЭТП ГПБ":"etpgpb.png","OnlineContract":"onlinecontract.png","Bidzaar":"bidzaar.png","isource Reserve":"isource.png","Фабрикант":"fabrikant.png","ЗаказРФ":"zakazrf.png","Tender.Pro":"tenderpro.png","lot-online (РАД)":"lotonline.png","ЭТП РЭО":"reo.png","Интер РАО":"interrao.png","Роснефть":"rosneft.png","Славнефть":"slavneft.png","АЛРОСА":"alrosa.png","Эн+":"enplus.svg"};
-document.querySelector('#platform-rows').innerHTML=platformRows.map((row,index)=>{
- const chips=row.map(name=>`<span class="platform-name"><span class="platform-icon ${name==='Эн+'?'enplus-icon':''}">${platformIcons[name]?`<img src="assets/platforms/${platformIcons[name]}" alt="" width="28" height="28">`:'<span class="platform-initials" title="Буквенное обозначение источника">ГТ</span>'}</span><span>${name}</span></span>`).join('');
- return `<div class="platform-window"><div class="platform-track row-${index}"><div class="platform-group">${chips}</div><div class="platform-group" aria-hidden="true">${chips}</div></div></div>`;
-}).join('');
+const platformChip=name=>`<span class="platform-name"><span class="platform-icon ${name==='Эн+'?'enplus-icon':''}">${platformIcons[name]?`<img src="assets/platforms/${platformIcons[name]}" alt="" width="28" height="28">`:'<span class="platform-initials" title="Буквенное обозначение источника">ГТ</span>'}</span><span>${name}</span></span>`;
+// §3: на телефоне — одна компактная полоса со всем перечнем источников; на десктопе — две строки.
+const platformNarrow=window.matchMedia('(max-width:760px)').matches;
+if(platformNarrow){
+ const chips=platformRows.flat().map(platformChip).join('');
+ document.querySelector('#platform-rows').innerHTML=`<div class="platform-window m-one-row"><div class="platform-track row-0"><div class="platform-group">${chips}</div><div class="platform-group" aria-hidden="true">${chips}</div></div></div>`;
+}else{
+ document.querySelector('#platform-rows').innerHTML=platformRows.map((row,index)=>{
+  const chips=row.map(platformChip).join('');
+  return `<div class="platform-window"><div class="platform-track row-${index}"><div class="platform-group">${chips}</div><div class="platform-group" aria-hidden="true">${chips}</div></div></div>`;
+ }).join('');
+}
 const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
 const motionToggle=document.querySelector('#motion-toggle');
 motionToggle.addEventListener('click',()=>{

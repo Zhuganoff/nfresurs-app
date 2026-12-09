@@ -148,7 +148,7 @@ html,body{touch-action:manipulation}          /* §6/§42: без случайн
   main{display:flex;flex-direction:column}
   .reference-hero{order:1}
   .platforms{order:2}
-  .m-dir-title{order:3;text-align:left;font-size:22px;font-weight:800;color:#293A2E;margin:4px 0 2px}
+  .m-dir-title{order:3;text-align:left;font-size:22px;font-weight:800;color:#293A2E;margin:4px auto 2px}
   .direction-grid{order:3}
   #offers-m{order:4}
   #trust{order:5}
@@ -178,12 +178,14 @@ html,body{touch-action:manipulation}          /* §6/§42: без случайн
   .hero-cta-m{display:flex!important;width:100%;min-height:48px;margin:0;justify-content:center}
   .hero-trial-m{display:block;text-align:center;font-size:13px;color:#6b7a6f;margin-top:8px}
 
-  /* ——— Направления 2+3 ——— */
-  .direction-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .direction-grid button{flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px 8px;min-height:74px;text-align:center}
-  .direction-grid .direction-photo{width:36px;height:36px;flex:0 0 36px;border-radius:9px}
-  .direction-grid strong{font-size:14px;line-height:1.15;white-space:normal;overflow-wrap:anywhere}
-  .direction-grid button:last-child{grid-column:1 / -1}
+  /* ——— Направления (§4): строго 2 ряда (2 + 3), контурный знак слева от названия ——— */
+  .direction-grid{display:flex;flex-wrap:wrap;gap:10px}
+  .direction-grid button{flex:1 1 calc(50% - 5px);display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:9px;padding:13px 12px;min-height:54px;text-align:left}
+  .direction-grid button:nth-child(n+3){flex:1 1 calc(33.333% - 7px);padding:13px 8px}
+  .direction-grid .direction-photo{display:none!important}
+  .direction-grid .m-dir-ic{display:grid!important;place-items:center;flex:0 0 24px;width:24px;height:24px;color:#3D804C}
+  .direction-grid .m-dir-ic svg{width:24px;height:24px}
+  .direction-grid strong{font-size:14px;line-height:1.1;white-space:normal;overflow-wrap:normal}
 
   /* ——— Строки услуг ——— */
   #offers-m{display:flex;flex-direction:column;gap:10px}
@@ -232,9 +234,26 @@ html,body{touch-action:manipulation}          /* §6/§42: без случайн
   .reference-seller h2{font-size:22px}
   .reference-seller .button{display:flex;width:100%;min-height:48px;margin-top:12px}
 
-  /* ——— Платформы: компактная одна полоса ——— */
-  .platforms .platforms-label{font-size:11px}
-  #platform-rows{gap:8px}
+  /* ——— Площадки (§3): одна компактная полоса ~50px со всем перечнем ——— */
+  .platforms .platforms-label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;margin-bottom:8px}
+  .platforms .platforms-label>span{max-width:none;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .platforms .platforms-label button{flex:0 0 auto;font-size:11px;padding:5px 11px;border:1px solid #d9e6dd;border-radius:999px;text-decoration:none;white-space:nowrap;max-width:none;text-align:center}
+  #platform-rows{gap:0}
+  .m-one-row{height:50px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;mask-image:none;padding:0}
+  .m-one-row::-webkit-scrollbar{display:none}
+  .m-one-row .platform-track{width:max-content;height:50px;align-items:center;animation:platform-flow 55s linear infinite}
+  .m-one-row .platform-name{font-size:14px;gap:14px;font-weight:600;color:#2e8050}
+  .m-one-row .platform-name:after{font-size:6px}
+  .m-one-row .platform-icon img{width:22px;height:22px}
+}
+@media(max-width:760px) and (prefers-reduced-motion:reduce){
+  .m-one-row .platform-track{animation:none;width:max-content}
+}
+/* §4: очень узкий телефон (360px) — уменьшаем отступы кнопок направлений */
+@media(max-width:360px){
+  .direction-grid button{gap:6px;padding:12px 7px}
+  .direction-grid button:nth-child(n+3){padding:12px 5px}
+  .direction-grid strong{font-size:13px}
 }
 
 /* §1 РЕЙТИНГ КОНТРАГЕНТА: одна невысокая панель (текст 55–60% + один спидометр).
