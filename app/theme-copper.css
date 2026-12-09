@@ -348,6 +348,8 @@ nav.tabbar .theme-row{ display:flex; align-items:center; gap:14px; position:rela
 .theme-row .theme-val{ margin-left:auto; font-size:12.5px; color:var(--text-faint); white-space:nowrap; }
 .theme-row .theme-chev{ width:15px; height:15px; flex:0 0 auto; color:var(--text-faint); }
 @media (min-width:1024px){ nav.tabbar .theme-row{ margin-top:auto; } nav.tabbar .nav-sep{ margin-top:0; } }
+/* на телефоне выбор темы — в экране «Настройки» (#theme-group-m), а не 6-й кнопкой нижнего меню */
+@media (max-width:1023px){ nav.tabbar .theme-row{ display:none !important; } }
 body.nav-collapsed .theme-row .theme-label,
 body.nav-collapsed .theme-row .theme-val,
 body.nav-collapsed .theme-row .theme-chev{ display:none; }
