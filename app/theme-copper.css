@@ -446,7 +446,7 @@ body:not(.in-telegram) #modal-share{ display:none !important; }
 .pdf-btn{ margin:0 12px 12px; align-self:flex-start; background:none; border:none; color:var(--accent-deep);
   font-size:13.5px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:6px; }
 .pdf-btn svg{ width:15px; height:15px; }
-#modal-pdf{ display:none; }   /* PDF-карточка — включается в шаге PDF */
+#modal-pdf{ display:inline-flex; }
 
 .modal-foot{ display:flex; align-items:center; margin:2px 0 8px; }
 .modal-hide{ display:inline-flex !important; align-items:center; gap:8px; width:auto !important; margin:0 !important;
@@ -461,3 +461,23 @@ body:not(.in-telegram) #modal-share{ display:none !important; }
 /* узкая правая панель: сводка 2×2 */
 @media (max-width:1240px){ .modal-strip{ grid-template-columns:repeat(2,1fr); }
   .ms-cell:nth-child(3){ border-left:none; } .ms-cell:nth-child(n+3){ border-top:1px solid var(--hair); } }
+
+
+/* ======================================================================
+   Строка «Подборки»: иконка · название · «+» · стрелка — одна сетка,
+   центры на одной горизонтали (векторный плюс, контейнеры 32×32)
+   ====================================================================== */
+@media (min-width:1024px){
+  body:not(.nav-collapsed) nav.tabbar .tab-row{
+    display:grid !important; grid-template-columns:minmax(0,1fr) 32px 32px;
+    align-items:center; column-gap:4px; height:44px; }
+  body:not(.nav-collapsed) nav.tabbar .tab-row > button[data-tab="labels"]{
+    height:44px; display:flex; align-items:center; }
+  nav.tabbar .tab-plus, nav.tabbar .tab-caret{
+    width:32px !important; height:32px !important; display:grid !important;
+    place-items:center; padding:0 !important; box-sizing:border-box; border-radius:10px;
+    background:none; border:none; cursor:pointer; }
+  nav.tabbar .tab-plus svg, nav.tabbar .tab-caret svg{
+    width:18px !important; height:18px !important; display:block; }
+  nav.tabbar #labels-caret svg{ transform-origin:center; }
+}

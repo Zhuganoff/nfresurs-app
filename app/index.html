@@ -1631,7 +1631,7 @@ header.app .app-name { font-weight:800; font-size:15px; line-height:1.08; letter
 header.app .app-sub { display:none; }
 @media (max-width:360px) { .brand .brand-name { font-size:13px; } }
 </style>
-<link rel="stylesheet" href="theme-copper.css?v=17">
+<link rel="stylesheet" href="theme-copper.css?v=18">
 </head>
 <body data-pane="tenders">
   <script>
@@ -2197,7 +2197,7 @@ header.app .app-sub { display:none; }
     <button data-tab="ads" title="Маркетплейс"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><rect x="6" y="7.5" width="6" height="5" rx="1.2"/><path d="M15 8h3M15 11.5h3M6.5 16h11"/></svg>Маркетплейс</button>
     <div class="tab-row">
       <button data-tab="labels" title="Подборки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 12V5a2 2 0 0 1 2-2h7l9 9-9 9z"/><circle cx="8" cy="8" r="1.4"/></svg>Подборки</button>
-      <button class="tab-plus" id="label-new" type="button" title="Новая подборка" aria-label="Новая подборка">＋</button><button class="tab-caret" id="labels-caret" type="button" title="Свернуть подборки" aria-label="Свернуть подборки" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      <button class="tab-plus" id="label-new" type="button" title="Новая подборка" aria-label="Новая подборка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button><button class="tab-caret" id="labels-caret" type="button" title="Свернуть подборки" aria-label="Свернуть подборки" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
     </div>
     <div class="tab-subs" id="tab-subs"></div>
     <button type="button" class="theme-row" id="theme-toggle" aria-haspopup="true" aria-expanded="false" title="Оформление">
@@ -2933,6 +2933,85 @@ function downloadLotZip(t, btn){
   api('/api/tender/doclist',{site:t.site,number:t.number}).then(function(d){ var docs=(d&&d.docs)||[]; _docsCache[k]=docs; finish(); if(_modalT===t) run(docs); }).catch(function(){ finish(); showToast('Документы не загрузились'); });
 }
 
+/* ——— PDF-карточка лота: canvas (кириллица, всегда белый фон) → JPEG → минимальный PDF ———
+   Шрифт не встраиваем: текст рисуется системным шрифтом на canvas и кладётся в PDF картинкой.
+   Личные заметки в карточку НЕ попадают. */
+function _pdfWrap(ctx, text, maxW){
+  var words=String(text).split(/\s+/), lines=[], cur='';
+  for(var i=0;i<words.length;i++){ var test=cur?cur+' '+words[i]:words[i];
+    if(ctx.measureText(test).width>maxW && cur){ lines.push(cur); cur=words[i]; } else cur=test; }
+  if(cur) lines.push(cur); return lines;
+}
+function buildPdfFromJpeg(jpeg, pxW, pxH){
+  var ptW=Math.round(pxW*72/150), ptH=Math.round(pxH*72/150); // 150 dpi
+  var enc=new TextEncoder(), parts=[], offsets=[], pos=0;
+  function put(x){ var u=(x instanceof Uint8Array)?x:enc.encode(x); parts.push(u); pos+=u.length; }
+  function obj(n, body){ offsets[n]=pos; put(n+' 0 obj\n'+body+'\nendobj\n'); }
+  put('%PDF-1.3\n%\xE2\xE3\xCF\xD3\n');
+  obj(1,'<</Type /Catalog /Pages 2 0 R>>');
+  obj(2,'<</Type /Pages /Kids [3 0 R] /Count 1>>');
+  obj(3,'<</Type /Page /Parent 2 0 R /MediaBox [0 0 '+ptW+' '+ptH+'] /Resources <</XObject <</Im0 4 0 R>>>> /Contents 5 0 R>>');
+  // image object (stream = JPEG bytes)
+  offsets[4]=pos; put('4 0 obj\n<</Type /XObject /Subtype /Image /Width '+pxW+' /Height '+pxH+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpeg.length+'>>\nstream\n'); put(jpeg); put('\nendstream\nendobj\n');
+  var cs='q '+ptW+' 0 0 '+ptH+' 0 0 cm /Im0 Do Q';
+  obj(5,'<</Length '+cs.length+'>>\nstream\n'+cs+'\nendstream');
+  var xref=pos; var n=6;
+  var head='xref\n0 '+n+'\n0000000000 65535 f \n';
+  for(var i=1;i<n;i++){ head+=('0000000000'+offsets[i]).slice(-10)+' 00000 n \n'; }
+  put(head);
+  put('trailer\n<</Size '+n+' /Root 1 0 R>>\nstartxref\n'+xref+'\n%%EOF');
+  return new Blob(parts,{type:'application/pdf'});
+}
+function makeLotPdf(t, btn){
+  if(!t) return; var ot=btn?btn.innerHTML:'';
+  if(btn){ btn.disabled=true; btn.textContent='Готовлю PDF…'; }
+  try{
+    var S=2, W=1240, H=1754, c=document.createElement('canvas'); c.width=W; c.height=H;
+    var x=c.getContext('2d'); x.fillStyle='#FFFFFF'; x.fillRect(0,0,W,H);
+    var M=90, cw=W-M*2, y=0;
+    // шапка
+    x.fillStyle='#3D804C'; x.fillRect(0,0,W,14);
+    x.fillStyle='#293A2E'; x.font='700 40px Arial, sans-serif'; x.fillText('Отходы в доходы', M, 100);
+    x.fillStyle='#6B7A6F'; x.font='400 26px Arial, sans-serif'; x.fillText('Карточка лота', M, 140);
+    x.strokeStyle='#DDE6D7'; x.lineWidth=2; x.beginPath(); x.moveTo(M,170); x.lineTo(W-M,170); x.stroke();
+    y=230;
+    // название
+    x.fillStyle='#1E2A22'; x.font='700 46px Arial, sans-serif';
+    _pdfWrap(x, cleanTitle(t.title), cw).slice(0,4).forEach(function(ln){ x.fillText(ln,M,y); y+=58; });
+    y+=18;
+    // поля
+    var cat={oil:'Нефтепродукты',metal:'Металлолом',pipe:'Трубы',valve:'Задвижки',cable:'Кабели'}[t.category||'oil']||'Нефтепродукты';
+    var rows=[['Номер процедуры', t.number||'—'],['Площадка', t.site_title||PLATFORMS[t.site]||t.site||'—'],['Категория', cat],
+      ['Цена лота', fmtPrice(t.price)||'Не указана'],['Объём', t.volume||'Не указан'],
+      ['Место отгрузки', cityOf(t)||'Не указано'],['Область', regionOf(t)||'—'],
+      ['Продавец', t.seller||'—'],['Приём заявок до', dlInfo(t.deadline).txt]];
+    rows.forEach(function(r){
+      x.fillStyle='#8A978D'; x.font='400 27px Arial, sans-serif'; x.fillText(r[0], M, y);
+      x.fillStyle='#1E2A22'; x.font='600 30px Arial, sans-serif';
+      var vl=_pdfWrap(x, r[1], cw-360); x.fillText(vl[0]||'', M+360, y);
+      for(var i2=1;i2<vl.length && i2<2;i2++){ y+=36; x.fillText(vl[i2], M+360, y); }
+      y+=52;
+    });
+    y+=10; x.strokeStyle='#DDE6D7'; x.beginPath(); x.moveTo(M,y); x.lineTo(W-M,y); x.stroke(); y+=48;
+    // ссылка
+    if(t.url){ x.fillStyle='#8A978D'; x.font='400 25px Arial, sans-serif'; x.fillText('Ссылка на лот:', M, y); y+=38;
+      x.fillStyle='#3D804C'; x.font='400 24px Arial, sans-serif';
+      _pdfWrap(x, t.url, cw).slice(0,3).forEach(function(ln){ x.fillText(ln,M,y); y+=34; }); y+=20; }
+    // дата + дисклеймер (внизу)
+    var d=new Date(), dd=('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+'.'+d.getFullYear();
+    x.fillStyle='#8A978D'; x.font='400 24px Arial, sans-serif'; x.fillText('Карточка сформирована: '+dd, M, H-150);
+    (function(){ var dl=_pdfWrap(x,'Сервис агрегирует открытые данные торговых площадок. Перед участием сверяйте сведения на странице лота.', cw); var yy=H-110; dl.forEach(function(ln){ x.fillStyle='#A7B0A8'; x.font='400 22px Arial, sans-serif'; x.fillText(ln,M,yy); yy+=30; }); })();
+    c.toBlob(function(blob){
+      if(!blob){ if(btn){btn.disabled=false; btn.innerHTML=ot;} showToast('Не удалось сформировать PDF'); return; }
+      blob.arrayBuffer().then(function(ab){
+        var pdf=buildPdfFromJpeg(new Uint8Array(ab), W, H);
+        saveBlob(pdf, safeName('Лот_'+(t.number||t.site)+'.pdf'));
+        if(btn){ btn.disabled=false; btn.innerHTML=ot; } showToast('PDF-карточка скачана');
+      });
+    }, 'image/jpeg', 0.92);
+  }catch(e){ if(btn){ btn.disabled=false; btn.innerHTML=ot; } showToast('Не удалось сформировать PDF'); }
+}
+
 const FILT={q:'',site:'',region:'',city:'',sort:'new',onlyNew:false,showHidden:false,cat:'oil',label:0};
 var SINCE='';   // сводка «новое с прошлого входа»: new | labels | today
 function catCount(cat){return TENDERS.filter(t=>(t.category||'oil')===cat).length;}
@@ -3610,6 +3689,7 @@ document.addEventListener('click',e=>{
     return;
   }
   if(e.target.closest('#modal-docs-dl')){ downloadLotZip(_modalT, e.target.closest('#modal-docs-dl')); return; }
+  if(e.target.closest('#modal-pdf')){ makeLotPdf(_modalT, e.target.closest('#modal-pdf')); return; }
   if(e.target.closest('#modal-share')){ lotShare(); return; }
   if(e.target.closest('#ref-tg')){ refShare('tg'); return; }
   if(e.target.closest('#ref-wa')){ refShare('wa'); return; }
