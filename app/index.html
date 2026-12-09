@@ -1631,7 +1631,7 @@ header.app .app-name { font-weight:800; font-size:15px; line-height:1.08; letter
 header.app .app-sub { display:none; }
 @media (max-width:360px) { .brand .brand-name { font-size:13px; } }
 </style>
-<link rel="stylesheet" href="theme-copper.css?v=14">
+<link rel="stylesheet" href="theme-copper.css?v=15">
 </head>
 <body data-pane="tenders">
   <script>
@@ -2226,26 +2226,45 @@ header.app .app-sub { display:none; }
 
   <div id="modal" class="modal-ov" style="display:none">
     <div class="modal" role="dialog">
-      <button class="modal-x" id="modal-x" aria-label="Закрыть">✕</button>
-      <button class="modal-fav" id="modal-fav" aria-label="В избранное"></button>
-      <div class="modal-chips" id="modal-chips"></div>
+      <div class="modal-topbar" id="modal-topbar">
+        <div class="mtb-left">
+          <div class="modal-chips" id="modal-chips"></div>
+          <span class="modal-status" id="modal-status"></span>
+        </div>
+        <div class="mtb-right">
+          <button class="modal-fav" id="modal-fav" aria-label="В избранное"></button>
+          <button class="modal-x" id="modal-x" aria-label="Закрыть">✕</button>
+        </div>
+      </div>
       <h3 class="modal-title" id="modal-title"></h3>
-      <div class="modal-meta" id="modal-meta"></div>
-      <div class="modal-details" id="modal-details"></div>
-      <div class="modal-docs" id="modal-docs"></div>
+      <div class="modal-actions" id="modal-actions">
+        <a class="mbtn mbtn-go" id="modal-go" target="_blank" rel="noopener"><span>Открыть на площадке</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <button type="button" class="mbtn mbtn-out" id="modal-docs-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M13 3v6h6"/></svg><span id="modal-docs-btn-l">Документы</span></button>
+        <div class="send-wrap">
+          <button type="button" class="mbtn mbtn-out" id="modal-send-btn" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3 2 10.5l6.5 2.2M22 3l-3 18-8-6.3M22 3 8.5 14.7"/></svg><span>Отправить</span><svg class="mbtn-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+        </div>
+      </div>
+      <div class="modal-strip" id="modal-strip"></div>
+      <section class="modal-card"><div class="modal-card-h">О лоте</div><div class="det-rows" id="modal-about"></div></section>
+      <section class="modal-card"><div class="modal-card-h">Отгрузка и участие</div><div class="det-rows" id="modal-ship"></div></section>
+      <section class="modal-card" id="modal-docs-card">
+        <div class="modal-card-h">Документы<button type="button" class="docs-zip" id="modal-docs-dl" title="Скачать все документы одним архивом">Скачать все · ZIP<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></button></div>
+        <div class="modal-docs" id="modal-docs"></div>
+        <button type="button" class="pdf-btn" id="modal-pdf">Скачать карточку PDF<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></button>
+      </section>
       <div class="note-box" id="note-box">
         <div class="note-head"><span>📝 Моя заметка</span><span class="note-state" id="note-state"></span></div>
         <textarea id="note-text" rows="2" maxlength="2000" placeholder="Например: звонил, ждут КП до пятницы"></textarea>
       </div>
-      <div class="modal-acts">
-        <a class="mbtn mbtn-go" id="modal-go" target="_blank" rel="noopener">Открыть лот</a>
-        <button class="mbtn-ic" id="modal-docs-dl" title="Скачать документацию" aria-label="Скачать документацию"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h9l4 4v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M8 3v5h7"/><path d="M8 21v-6h8v6"/></svg></button>
-        <button class="mbtn-ic" id="modal-share" title="Поделиться лотом"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>
-        <button class="mbtn-ic" id="modal-send" title="Отправить карточку в Телеграм"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M22 3 2 10.5l6.5 2.2M22 3l-3 18-8-6.3M22 3 8.5 14.7M8.5 14.7V20l3-3.9"/></svg></button>
-        <button class="mbtn-ic mail" id="modal-mail" title="Отправить карточку на почту"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></button>
+      <div class="modal-foot">
+        <button type="button" class="modal-hide" id="modal-hide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.4 5.1A9 9 0 0 1 21 12a9.3 9.3 0 0 1-1.6 2.3M6.1 6.1A9.3 9.3 0 0 0 3 12a9 9 0 0 0 11 6.9"/></svg>Скрыть из ленты</button>
       </div>
-      <button class="modal-hide" id="modal-hide">Не подходит — скрыть из ленты</button>
       <div class="modal-similar" id="modal-similar"></div>
+      <div class="send-menu" id="send-menu" role="menu" hidden>
+        <button type="button" class="send-item" id="modal-send" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3 2 10.5l6.5 2.2M22 3l-3 18-8-6.3M22 3 8.5 14.7"/></svg>Карточку в Telegram</button>
+        <button type="button" class="send-item" id="modal-mail" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Карточку на почту</button>
+        <button type="button" class="send-item" id="modal-share" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Поделиться ссылкой</button>
+      </div>
     </div>
   </div>
   <div id="toast" class="toast" style="display:none"><span id="toast-msg"></span><button id="toast-undo">Отменить</button></div>
@@ -2560,10 +2579,13 @@ function renderDocs(t){
   var box=document.getElementById('modal-docs'); if(!box) return;
   var ic='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>';
   var k=t.site+':'+t.number;
+  var btnl=document.getElementById('modal-docs-btn-l'), zip=document.getElementById('modal-docs-dl');
   function draw(docs){
-    if(!docs.length){ box.innerHTML='<span class="doc-note">Прямых файлов нет — документы на странице лота.</span>'; return; }
-    box.innerHTML=docs.map(function(d){ return '<button class="doc-btn" data-doc="'+d.n+'" title="'+escH(d.name)+'">'+ic+'<span>'+escH(d.name)+'</span></button>'; }).join('')
-      +(docs.length>1?'<span class="doc-note">Документов: '+docs.length+' — нажмите, чтобы скачать на компьютер.</span>':'');
+    if(!docs.length){ box.innerHTML='<span class="doc-note">Прямых файлов нет — документы на странице лота.</span>';
+      if(btnl) btnl.textContent='Документы на площадке'; if(zip) zip.style.display='none'; return; }
+    if(btnl) btnl.textContent='Документы · '+docs.length;
+    if(zip) zip.style.display=(docs.length>1)?'':'none';
+    box.innerHTML=docs.map(function(d){ return '<button class="doc-btn" data-doc="'+d.n+'" title="'+escH(d.name)+'">'+ic+'<span>'+escH(d.name)+'</span></button>'; }).join('');
   }
   if(_docsCache[k]){ draw(_docsCache[k]); return; }
   box.innerHTML='<span class="doc-note">Ищу документы лота…</span>';
@@ -2663,23 +2685,25 @@ function renderSimilar(t){
   }).join('');
 }
 var _detCache={};
+var SHIP_RE=/отгруз|вывоз|погруз|самовывоз|поставк|логист|оплат|ндс|задаток|обеспеч|\bшаг\b|комисс|осмотр|контакт|телефон|почт|e-?mail|начал|заверш|\bторг|приём|прием|подач|заяв|участ|требован|срок/i;
 function renderDetails(t){
-  var box=document.getElementById('modal-details'); if(!box) return;
+  var aEl=document.getElementById('modal-about'), sEl=document.getElementById('modal-ship'); if(!aEl||!sEl) return;
   var k=t.site+':'+t.number;
+  function rowHtml(k2,v2){ return '<div class="det-row"><div class="det-k">'+escH(String(k2))+'</div><div class="det-v">'+escH(String(v2)).replace(/\n/g,'<br>')+'</div></div>'; }
+  function toggleCard(el){ var card=el.closest('.modal-card'); if(card) card.style.display=el.innerHTML.trim()?'':'none'; }
   function draw(d){
     var party=(d&&d.party)||[], rows=(d&&d.rows)||[], text=(d&&d.text)||'';
-    var meta=document.getElementById('modal-meta');
-    if(meta){ meta.querySelectorAll('.mrow.party').forEach(function(x){x.remove();});
-      party.forEach(function(r){ meta.insertAdjacentHTML('beforeend','<div class="mrow party"><span class="mk">'+escH(r[0])+'</span><span class="mv">'+escH(r[1])+'</span></div>'); }); }
-    if(!rows.length && !text){ box.innerHTML=(d&&d.error)?'<div class="det-note">Подробности с площадки сейчас недоступны.</div>':''; return; }
-    box.innerHTML='<div class="det-head">Подробности с площадки</div>'
-      +(text?'<div class="det-text">'+escH(text).replace(/\n/g,'<br>')+'</div>':'')
-      +(rows.length?'<div class="det-rows">'+rows.map(function(r){ return '<div class="det-row"><div class="det-k">'+escH(r[0])+'</div><div class="det-v">'+escH(r[1]).replace(/\n/g,'<br>')+'</div></div>'; }).join('')+'</div>':'');
+    var aboutExtra='', shipExtra='';
+    party.forEach(function(r){ aboutExtra+=rowHtml(r[0], r[1]); });
+    rows.forEach(function(r){ var h=rowHtml(r[0], r[1]); if(SHIP_RE.test(String(r[0]))) shipExtra+=h; else aboutExtra+=h; });
+    aEl.innerHTML=(aEl.dataset.base||'')+aboutExtra+(text?'<div class="det-row det-desc"><div class="det-k">Описание</div><div class="det-v">'+escH(String(text)).replace(/\n/g,'<br>')+'</div></div>':'');
+    sEl.innerHTML=(sEl.dataset.base||'')+shipExtra;
+    toggleCard(aEl); toggleCard(sEl);
   }
+  toggleCard(aEl); toggleCard(sEl);
   if(_detCache[k]){ draw(_detCache[k]); return; }
-  box.innerHTML='<div class="det-note">Загружаю подробности с площадки…</div>';
   api('/api/tender/details',{site:t.site, number:t.number}).then(function(d){ if(!d.error) _detCache[k]=d; if(_modalT===t) draw(d); })
-    .catch(function(){ if(_modalT===t) box.innerHTML='<div class="det-note">Подробности с площадки сейчас недоступны.</div>'; });
+    .catch(function(){ if(_modalT===t){ toggleCard(aEl); toggleCard(sEl); } });
 }
 
 /* ——— Заметки к лоту ———
@@ -2785,23 +2809,29 @@ function openTender(t){
   if(!seen.has(kk)){ seen.add(kk); saveSeen();
     document.querySelectorAll('.card[data-key="'+encodeURIComponent(kk)+'"]').forEach(function(el){ el.classList.remove('new'); var b=el.querySelector('.new-badge'); if(b)b.remove(); }); }
   var cat={oil:'Нефтепродукты',metal:'Металлолом',pipe:'Трубы',valve:'Задвижки',cable:'Кабели'}[t.category||'oil']||'Нефтепродукты';
-  document.getElementById('modal-chips').innerHTML='<span class="chip">'+escH(t.site_title||PLATFORMS[t.site]||t.site)+'</span><span class="chip" style="background:var(--surface-2);color:var(--text-dim)">'+cat+'</span>';
+  document.getElementById('modal-chips').innerHTML='<span class="chip">'+escH(t.site_title||PLATFORMS[t.site]||t.site)+'</span><span class="chip chip-cat">'+cat+'</span>';
+  var dl=dlInfo(t.deadline);
+  var st=document.getElementById('modal-status');
+  if(st){ var done=(dl.txt==='завершён'); st.textContent=done?'Завершён':'Приём заявок'; st.className='modal-status'+(done?' done':''); }
   document.getElementById('modal-title').textContent=cleanTitle(t.title);
-  var city=cityOf(t), price=fmtPrice(t.price), dl=dlInfo(t.deadline);
-  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
-  function row(k,v){ return v?'<div class="mrow"><span class="mk">'+k+'</span><span class="mv">'+esc(v)+'</span></div>':''; }
-  var also=(t.also&&t.also.length)?t.also.map(function(a){return a.site_title||PLATFORMS[a.site]||a.site;}).join(', '):'';
-  document.getElementById('modal-meta').innerHTML =
-    row('Номер закупки', t.number||'') +
-    row('Категория', cat) +
-    row('Цена', price||'Цена не указана') + row('Приём до', dl.txt) +
-    row('Объём', t.volume||'') +
-    row('Продавец', t.seller||'') +
-    row('Область', regionOf(t)||'') + row('Регион вывоза', city||'') +
-    row('Площадка', t.site_title||PLATFORMS[t.site]||t.site) +
-    row('Также на', also);
+  var city=cityOf(t), price=fmtPrice(t.price);
+  function cell(k,v){ return '<div class="ms-cell"><span class="ms-k">'+k+'</span><span class="ms-v">'+escH(v)+'</span></div>'; }
+  document.getElementById('modal-strip').innerHTML =
+    cell('Цена лота', price||'Не указана') +
+    cell('Объём', t.volume||'Не указан') +
+    cell('Место отгрузки', city||'Не указано') +
+    cell('Приём заявок до', dl.txt);
+  function drow(k,v){ return v?'<div class="det-row"><div class="det-k">'+escH(k)+'</div><div class="det-v">'+escH(String(v)).replace(/\n/g,'<br>')+'</div></div>':''; }
+  var aboutBase = drow('Номер процедуры', t.number||'') + drow('Продавец и организатор', t.seller||'') + drow('Материал и категория', cat);
+  var shipBase = drow('Область', regionOf(t)||'');
+  var aEl=document.getElementById('modal-about'), sEl=document.getElementById('modal-ship');
+  aEl.innerHTML=aboutBase; aEl.dataset.base=aboutBase;
+  sEl.innerHTML=shipBase; sEl.dataset.base=shipBase;
   var mf=document.getElementById('modal-fav'), isf=favs.has(key(t)); mf.innerHTML=heart(isf); mf.classList.toggle('on',isf);
-  document.getElementById('modal-go').href=t.url;
+  var go=document.getElementById('modal-go');
+  if(go){ if(t.url){ go.href=t.url; go.classList.remove('off'); go.removeAttribute('aria-disabled'); go.title=''; }
+    else { go.removeAttribute('href'); go.classList.add('off'); go.setAttribute('aria-disabled','true'); go.title='Ссылка на лот недоступна'; } }
+  var dlbtn=document.getElementById('modal-docs-btn-l'); if(dlbtn) dlbtn.textContent='Документы';
   renderDocs(t);
   renderDetails(t);
   renderSimilar(t);
@@ -2835,7 +2865,71 @@ function sendDocs(channel, btn, label){
     al(label+' — отправлено ✓');
   }).catch(function(err){ btn.style.opacity=''; btn.dataset.busy=''; al((err&&err.message)||'Не удалось. Напишите боту /start.'); });
 }
-document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeTender(); });
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ if(document.getElementById('send-menu') && !document.getElementById('send-menu').hidden) return; closeTender(); } });
+
+/* ——— Правая панель: меню «Отправить», прокрутка к документам, ZIP ——— */
+(function(){
+  var btn=document.getElementById('modal-send-btn'), menu=document.getElementById('send-menu');
+  if(btn && menu){
+    function close(){ menu.hidden=true; btn.setAttribute('aria-expanded','false'); document.removeEventListener('click',onDoc,true); document.removeEventListener('keydown',onKey,true); }
+    function onDoc(e){ if(!menu.contains(e.target) && e.target!==btn && !btn.contains(e.target)) close(); }
+    function onKey(e){ if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); close(); btn.focus(); } }
+    function open(){ menu.hidden=false; btn.setAttribute('aria-expanded','true');
+      var r=btn.getBoundingClientRect(), mw=menu.offsetWidth, mh=menu.offsetHeight;
+      var left=Math.min(r.left, window.innerWidth-mw-8); var top=r.bottom+6; if(top+mh>window.innerHeight-8) top=r.top-mh-6;
+      menu.style.left=Math.max(8,left)+'px'; menu.style.top=Math.max(8,top)+'px';
+      setTimeout(function(){ document.addEventListener('click',onDoc,true); document.addEventListener('keydown',onKey,true); },0);
+    }
+    btn.addEventListener('click', function(e){ e.stopPropagation(); if(menu.hidden) open(); else close(); });
+    menu.addEventListener('click', function(){ setTimeout(close,0); });
+  }
+  var dbtn=document.getElementById('modal-docs-btn');
+  if(dbtn) dbtn.addEventListener('click', function(){ var c=document.getElementById('modal-docs-card'); if(c && c.style.display!=='none') c.scrollIntoView({behavior:'smooth', block:'start'}); });
+})();
+
+/* ——— Настоящий ZIP всех документов лота (store-метод, без зависимостей) ——— */
+var _crcT=null;
+function crc32(buf){ if(!_crcT){ _crcT=[]; for(var n=0;n<256;n++){ var c=n; for(var m=0;m<8;m++) c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1); _crcT[n]=c>>>0; } }
+  var crc=0xFFFFFFFF; for(var i=0;i<buf.length;i++) crc=(crc>>>8)^_crcT[(crc^buf[i])&0xFF]; return (crc^0xFFFFFFFF)>>>0; }
+function _z16(v){ return [v&0xFF,(v>>>8)&0xFF]; }
+function _z32(v){ return [v&0xFF,(v>>>8)&0xFF,(v>>>16)&0xFF,(v>>>24)&0xFF]; }
+function buildZipBlob(files){
+  var enc=new TextEncoder(), parts=[], central=[], offset=0;
+  files.forEach(function(f){
+    var nm=enc.encode(f.name), data=f.data, crc=crc32(data), flag=0x0800;
+    var lh=new Uint8Array([].concat(_z32(0x04034b50),_z16(20),_z16(flag),_z16(0),_z16(0),_z16(0),_z32(crc),_z32(data.length),_z32(data.length),_z16(nm.length),_z16(0)));
+    parts.push(lh,nm,data);
+    central.push(new Uint8Array([].concat(_z32(0x02014b50),_z16(20),_z16(20),_z16(flag),_z16(0),_z16(0),_z16(0),_z32(crc),_z32(data.length),_z32(data.length),_z16(nm.length),_z16(0),_z16(0),_z16(0),_z16(0),_z32(0),_z32(offset))), nm);
+    offset += lh.length+nm.length+data.length;
+  });
+  var cenStart=offset, cenLen=0; central.forEach(function(c){ cenLen+=c.length; });
+  var eocd=new Uint8Array([].concat(_z32(0x06054b50),_z16(0),_z16(0),_z16(files.length),_z16(files.length),_z32(cenLen),_z32(cenStart),_z16(0)));
+  return new Blob(parts.concat(central,[eocd]),{type:'application/zip'});
+}
+function safeName(n){ return (String(n||'file').replace(/[\/\\:*?"<>|\x00-\x1f]/g,'_').replace(/\.{2,}/g,'.').replace(/^\.+/,'').slice(0,180))||'file'; }
+function downloadLotZip(t, btn){
+  if(!t||!btn||btn.dataset.busy) return;
+  var k=t.site+':'+t.number, ot=btn.innerHTML;
+  function finish(){ btn.dataset.busy=''; btn.disabled=false; btn.innerHTML=ot; }
+  function run(docs){
+    if(!docs.length){ showToast('Прямых файлов нет — документы на странице лота'); return; }
+    btn.dataset.busy='1'; btn.disabled=true; btn.textContent='Собираю ZIP…';
+    Promise.all(docs.map(function(d){ return fetchLotFile(t,d.n)
+      .then(function(got){ return got.blob.arrayBuffer().then(function(ab){ return {name:safeName(got.name||d.name||('Документ_'+(d.n+1))), data:new Uint8Array(ab)}; }); })
+      .catch(function(){ return {fail:(d.name||('Документ '+(d.n+1)))}; }); }))
+    .then(function(res){
+      var ok=res.filter(function(r){return !r.fail;}), bad=res.filter(function(r){return r.fail;});
+      if(!ok.length) throw new Error('файлы не получены');
+      var seen={}; ok.forEach(function(r){ var nm=r.name, base=nm, i=1; while(seen[nm.toLowerCase()]){ var dot=base.lastIndexOf('.'); nm=dot>0?(base.slice(0,dot)+'('+i+')'+base.slice(dot)):(base+'('+i+')'); i++; } seen[nm.toLowerCase()]=1; r.name=nm; });
+      saveBlob(buildZipBlob(ok), safeName('Документы_'+(t.number||t.site)+'.zip'));
+      showToast(bad.length? ('ZIP готов; не получено: '+bad.length) : ('Архив скачан: '+ok.length+' файл(ов)'));
+    }).catch(function(){ showToast('Не удалось собрать ZIP — попробуйте скачать по одному'); }).then(finish);
+  }
+  if(_docsCache[k]){ run(_docsCache[k]); return; }
+  btn.dataset.busy='1'; btn.disabled=true; btn.textContent='Собираю ZIP…';
+  api('/api/tender/doclist',{site:t.site,number:t.number}).then(function(d){ var docs=(d&&d.docs)||[]; _docsCache[k]=docs; finish(); if(_modalT===t) run(docs); }).catch(function(){ finish(); showToast('Документы не загрузились'); });
+}
+
 const FILT={q:'',site:'',region:'',city:'',sort:'new',onlyNew:false,showHidden:false,cat:'oil',label:0};
 var SINCE='';   // сводка «новое с прошлого входа»: new | labels | today
 function catCount(cat){return TENDERS.filter(t=>(t.category||'oil')===cat).length;}
@@ -3512,7 +3606,7 @@ document.addEventListener('click',e=>{
         (e2 && e2.message) || 'Не удалось создать ссылку'; });
     return;
   }
-  if(e.target.closest('#modal-docs-dl')){ downloadLotFiles(_modalT, e.target.closest('#modal-docs-dl')); return; }
+  if(e.target.closest('#modal-docs-dl')){ downloadLotZip(_modalT, e.target.closest('#modal-docs-dl')); return; }
   if(e.target.closest('#modal-share')){ lotShare(); return; }
   if(e.target.closest('#ref-tg')){ refShare('tg'); return; }
   if(e.target.closest('#ref-wa')){ refShare('wa'); return; }

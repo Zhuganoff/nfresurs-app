@@ -201,38 +201,42 @@ body.nav-collapsed .tab-caret{ display:none; }
 @media (max-width:1023px){ .nav-sep{ display:none; } }
 
 @media (min-width:1024px){
-  /* --- Шапка (§4): высота 104, отступ сверху до эмблемы 28, имя 20/22 --- */
-  header.app{ height:104px !important; padding:0 18px !important; gap:14px !important;
+  /* --- Шапка (§4/§63 ТЗ «Реализация»): высота 110, отступ сверху 30, имя 23/24 --- */
+  header.app{ height:110px !important; padding:0 18px !important; gap:14px !important;
     align-items:flex-start !important; justify-content:flex-start !important;
     overflow:visible !important; position:fixed; }
   header.app .app-home{ display:flex !important; align-items:center !important; gap:14px !important;
-    margin-top:28px !important; text-decoration:none; }
-  header.app .app-emblem{ width:40px !important; height:48px !important; flex:0 0 auto;
+    margin-top:30px !important; text-decoration:none; }
+  header.app .app-emblem{ width:56px !important; height:56px !important; flex:0 0 auto;
     display:inline-flex; align-items:center; justify-content:center; }
   header.app .app-emblem img{ width:auto !important; height:auto !important;
-    max-width:40px !important; max-height:48px !important; object-fit:contain; display:block; }
-  header.app .app-name{ font-size:20px !important; line-height:22px !important; font-weight:700 !important;
+    max-width:56px !important; max-height:56px !important; object-fit:contain; display:block; }
+  header.app .app-name{ font-size:23px !important; line-height:24px !important; font-weight:700 !important;
     letter-spacing:0 !important; text-transform:none !important;
     color:#293A2E !important; -webkit-text-fill-color:#293A2E !important; }
 
-  nav.tabbar{ top:104px !important; }
+  nav.tabbar{ top:110px !important; }
 
-  /* --- Кнопка сворачивания (§5): 32×32, на правой границе панели,
-         центр на высоте 52px, половина выступает в зазор. Едет с границей. --- */
-  #nav-collapse{ position:absolute !important; top:36px !important; right:-16px !important; left:auto !important;
-    margin:0 !important; width:32px !important; height:32px !important; padding:0 !important;
+  /* --- Кнопка сворачивания (§63): 34×34, ВНУТРИ правого края шапки,
+         отступ справа 20px, центр по вертикали ~58px. НЕ выступает. --- */
+  #nav-collapse{ position:absolute !important; top:41px !important; right:20px !important; left:auto !important;
+    margin:0 !important; width:34px !important; height:34px !important; padding:0 !important;
     border-radius:10px !important; background:#fff !important; border:1px solid #cfe3cf !important;
-    color:#5C6F62 !important; z-index:20 !important; box-shadow:0 2px 8px rgba(40,70,45,.10) !important;
+    color:#5C6F62 !important; z-index:20 !important; box-shadow:0 1px 4px rgba(40,70,45,.08) !important;
     display:inline-flex !important; align-items:center; justify-content:center; }
   #nav-collapse svg{ width:18px !important; height:18px !important; }
   #nav-collapse:hover{ color:var(--accent) !important; border-color:var(--accent) !important; }
   #nav-collapse:focus-visible{ outline:2px solid #2F9E44; outline-offset:2px; }
 
-  /* Свёрнутое состояние: эмблема на той же высоте/центре, имя скрыто --- */
+  /* Свёрнутое (§71): эмблема 36px центр x≈27, кнопка 24px центр x≈64, та же высота --- */
   body.nav-collapsed header.app{ flex-direction:row !important; align-items:flex-start !important;
     justify-content:flex-start !important; padding:0 !important; }
-  body.nav-collapsed header.app .app-home{ margin:28px auto 0 !important; gap:0 !important; justify-content:center; }
+  body.nav-collapsed header.app .app-home{ margin:40px 0 0 9px !important; gap:0 !important; }
+  body.nav-collapsed header.app .app-emblem{ width:36px !important; height:36px !important; }
+  body.nav-collapsed header.app .app-emblem img{ max-width:36px !important; max-height:36px !important; }
   body.nav-collapsed header.app .app-home > div{ display:none !important; }
+  body.nav-collapsed #nav-collapse{ width:24px !important; height:24px !important; left:52px !important; right:auto !important; top:46px !important; }
+  body.nav-collapsed #nav-collapse svg{ width:15px !important; height:15px !important; }
 
   /* --- Нижняя группа прижата к низу: разделитель забирает свободное место --- */
   nav.tabbar button[data-tab="profile"]{ margin-top:0 !important; }
@@ -380,3 +384,80 @@ body.nav-collapsed .theme-row .theme-chev{ display:none; }
 @media (prefers-reduced-motion:reduce){
   body, header.app, nav.tabbar, .card, .modal, .rows{ transition:none !important; }
 }
+
+
+/* ======================================================================
+   ПРАВАЯ ПАНЕЛЬ «РЕАЛИЗАЦИЯ» — порядок блоков и вид по эталону (§7-§12)
+   ====================================================================== */
+.modal-topbar{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:8px; }
+.mtb-left{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; min-width:0; }
+.mtb-right{ display:flex; align-items:center; gap:8px; flex:0 0 auto; }
+.modal-topbar .modal-fav, .modal-topbar .modal-x{ position:static !important; top:auto !important; right:auto !important; }
+.modal-status{ font-size:12px; font-weight:600; padding:4px 10px; border-radius:999px; background:var(--accent-soft); color:var(--accent-deep); white-space:nowrap; }
+.modal-status.done{ background:var(--surface-2); color:var(--text-faint); }
+.chip-cat{ background:var(--surface-2); color:var(--text-dim); }
+.modal-title{ font-size:24px !important; line-height:30px !important; font-weight:700; margin:2px 0 14px; }
+
+.modal-actions{ display:flex; gap:10px; margin-bottom:16px; flex-wrap:wrap; }
+.mbtn{ height:40px; display:inline-flex; align-items:center; gap:8px; padding:0 16px; border-radius:11px;
+  font-size:14px; font-weight:600; cursor:pointer; border:1px solid transparent; text-decoration:none; white-space:nowrap; }
+.mbtn svg{ width:17px; height:17px; flex:0 0 auto; }
+.mbtn-go{ background:var(--accent); color:#fff; }
+.mbtn-go:hover{ background:var(--accent-deep); }
+.mbtn-go.off{ opacity:.5; pointer-events:none; }
+.mbtn-out{ background:var(--surface); color:var(--text); border-color:var(--hair); }
+.mbtn-out:hover{ background:var(--surface-2); }
+.mbtn-chev{ width:14px !important; height:14px !important; opacity:.7; }
+.send-wrap{ position:relative; }
+.send-menu{ position:fixed; z-index:120; min-width:224px; padding:6px; background:var(--surface);
+  border:1px solid var(--hair); border-radius:12px; box-shadow:0 14px 40px rgba(20,40,25,.18); }
+:root[data-theme="dark"] .send-menu{ background:#303236; border-color:#43464B; box-shadow:0 18px 46px rgba(0,0,0,.5); }
+.send-item{ display:flex; align-items:center; gap:10px; width:100%; padding:10px 12px; border:none; background:none;
+  border-radius:8px; color:var(--text); font-size:14px; cursor:pointer; text-align:left; }
+.send-item svg{ width:17px; height:17px; flex:0 0 auto; }
+.send-item:hover{ background:var(--surface-2); }
+:root[data-theme="dark"] .send-item:hover{ background:#3A3D42; }
+body:not(.in-telegram) #modal-share{ display:none !important; }
+
+.modal-strip{ display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--hair); border-radius:14px;
+  overflow:hidden; margin-bottom:14px; background:var(--surface); }
+.ms-cell{ padding:12px 14px; border-left:1px solid var(--hair); display:flex; flex-direction:column; gap:4px; min-width:0; }
+.ms-cell:first-child{ border-left:none; }
+.ms-k{ font-size:12px; color:var(--text-dim); }
+.ms-v{ font-size:16px; font-weight:700; color:var(--text); overflow-wrap:anywhere; }
+
+.modal-card{ border:1px solid var(--hair); border-radius:14px; background:var(--surface); margin-bottom:14px;
+  overflow:hidden; scroll-margin-top:104px; }
+.modal-card-h{ font-size:18px; font-weight:650; padding:12px 16px; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.modal-card .det-rows{ border:none !important; border-top:1px solid var(--hair) !important; border-radius:0 !important; margin:0 !important; background:transparent !important; }
+.modal-card .det-row{ display:grid !important; grid-template-columns:32% 68%; gap:0; padding:0 !important; border:none !important; align-items:stretch; }
+.modal-card .det-k{ padding:9px 16px; font-size:13.5px; color:var(--text-dim); }
+.modal-card .det-v{ padding:9px 16px; font-size:14px; color:var(--text); overflow-wrap:anywhere; }
+.modal-card .det-row:nth-child(odd){ background:var(--surface-2); }
+:root[data-theme="dark"] .modal-card .det-row:nth-child(odd){ background:rgba(255,255,255,.03); }
+.det-desc .det-v{ white-space:normal; }
+
+.docs-zip{ font-size:13px; font-weight:600; color:var(--accent-deep); background:none; border:none; cursor:pointer;
+  display:inline-flex; align-items:center; gap:6px; }
+.docs-zip svg{ width:15px; height:15px; }
+.docs-zip:hover{ text-decoration:underline; }
+.docs-zip:disabled{ opacity:.6; cursor:default; text-decoration:none; }
+#modal-docs-card .modal-docs{ padding:4px 12px 12px; display:flex; flex-direction:column; gap:6px; }
+.pdf-btn{ margin:0 12px 12px; align-self:flex-start; background:none; border:none; color:var(--accent-deep);
+  font-size:13.5px; font-weight:600; cursor:pointer; display:inline-flex; align-items:center; gap:6px; }
+.pdf-btn svg{ width:15px; height:15px; }
+#modal-pdf{ display:none; }   /* PDF-карточка — включается в шаге PDF */
+
+.modal-foot{ display:flex; align-items:center; margin:2px 0 8px; }
+.modal-hide{ display:inline-flex !important; align-items:center; gap:8px; width:auto !important; margin:0 !important;
+  padding:8px 12px !important; color:var(--text-faint); background:none; border:none; font-size:13px; cursor:pointer; }
+.modal-hide svg{ width:16px; height:16px; }
+
+/* липкая шапка действий при прокрутке правой панели (§8) */
+@media (min-width:1024px){
+  .modal-topbar{ position:sticky; top:0; z-index:6; background:var(--surface); padding-top:4px; margin-bottom:6px; }
+  .modal-actions{ position:sticky; top:46px; z-index:5; background:var(--surface); padding:8px 0; margin-bottom:12px; }
+}
+/* узкая правая панель: сводка 2×2 */
+@media (max-width:1240px){ .modal-strip{ grid-template-columns:repeat(2,1fr); }
+  .ms-cell:nth-child(3){ border-left:none; } .ms-cell:nth-child(n+3){ border-top:1px solid var(--hair); } }
