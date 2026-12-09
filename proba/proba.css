@@ -1,6 +1,5 @@
 /* ===== ПРОБНАЯ ВЕРСИЯ /proba/ — доработки по ТЗ от 09.12.2026 =====
-   Эти правила живут ТОЛЬКО в пробной версии и не влияют на боевой сайт.
-   Структурные правки — в proba/index.html, точечный стиль — здесь. */
+   Эти правила живут ТОЛЬКО в пробной версии и не влияют на боевой сайт. */
 
 /* --- §1 Первый экран: пробный заголовок + одна короткая строка-подзаголовок --- */
 .hero-h1{margin:0 0 14px}
@@ -16,8 +15,7 @@
 .service-advantages .adv-card p{margin:0;font-size:15px;line-height:1.5;color:#51635a;hyphens:none;-webkit-hyphens:none}
 @media(max-width:760px){
   .service-advantages{grid-template-columns:1fr;gap:12px;margin:22px auto}
-  .service-advantages .adv-card{padding:16px 16px 15px;text-align:left}
-  .service-advantages .adv-card p{text-align:left;word-spacing:normal}
+  .service-advantages .adv-card{padding:16px 16px 15px}
 }
 
 /* --- §5 Общий компактный список состава подписки (не в каждой карточке) --- */
@@ -31,24 +29,22 @@
   .pricing-included ul{grid-template-columns:1fr;gap:9px}
 }
 
-/* --- §4 Проверка продавца: наглядная демо-справка о контрагенте --- */
+/* --- §4 Проверка продавца: чистая демо-справка о контрагенте (без иконок-квадратов) --- */
 .verif-lead{max-width:760px;margin:10px 0 22px;font-size:16px;line-height:1.5;color:#51635a}
-.dossier{max-width:720px;background:#fff;border:1px solid #DDE6D7;border-radius:18px;padding:20px 22px;box-shadow:0 14px 40px -24px rgba(20,50,30,.35)}
-.dossier-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid #EDF1E8;flex-wrap:wrap}
-.dossier-name strong{display:block;font-size:18px;color:#2D4231;letter-spacing:-.2px}
-.dossier-name span{font-size:13px;color:#8A948C}
-.dossier-demo{font-size:11px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:#99794a;background:#FBF3E3;border:1px solid #ECDCBE;border-radius:999px;padding:4px 10px}
-.dossier-list{list-style:none;margin:0;padding:6px 0 0}
-.dossier-list li{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid #F1F4EE}
-.dossier-list li:last-child{border-bottom:0}
-.dossier-list .d-ic{flex:0 0 38px;width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:#EDF6E8;color:#3D804C}
-.dossier-list .d-ic svg{width:20px;height:20px}
-.dossier-list .d-txt{flex:1;display:flex;flex-direction:column;gap:2px;font-size:14.5px;color:#4a5b4d;line-height:1.35}
-.dossier-list .d-txt b{font-size:13px;font-weight:700;color:#2D4231}
-.dossier-list .d-ok{flex:0 0 auto;font-size:12px;font-weight:700;color:#2f7d44;background:#E7F5E9;border:1px solid #CFE8D3;border-radius:999px;padding:3px 10px}
-.dossier-note{margin:14px 0 0;font-size:12.5px;line-height:1.5;color:#8A948C}
+.dossier{max-width:640px;background:#fff;border:1px solid #DDE6D7;border-radius:16px;padding:6px 24px 18px;box-shadow:0 14px 40px -26px rgba(20,50,30,.3)}
+.dossier-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 12px;border-bottom:1px solid #EDF1E8;flex-wrap:wrap}
+.dossier-name strong{font-size:17px;color:#2D4231;letter-spacing:-.2px}
+.dossier-name span{margin-left:10px;font-size:13px;color:#8A948C}
+.dossier-demo{font-size:10.5px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:#99794a;background:#FBF3E3;border:1px solid #ECDCBE;border-radius:999px;padding:4px 10px}
+.dossier-rows{margin:0;padding:0}
+.dossier-rows .d-row{display:grid;grid-template-columns:140px 1fr;gap:16px;align-items:baseline;padding:11px 0;border-bottom:1px solid #F1F4EE}
+.dossier-rows .d-row:last-child{border-bottom:0}
+.dossier-rows dt{font-size:13.5px;font-weight:600;color:#6E7D71}
+.dossier-rows dd{margin:0;font-size:14.5px;line-height:1.4;color:#2D4231}
+.dossier-rows .d-yes{margin-left:8px;font-style:normal;font-size:12px;color:#2f7d44;vertical-align:1px}
+.dossier-note{margin:14px 0 0;font-size:12.5px;line-height:1.5;color:#9aa49c}
 @media(max-width:760px){
-  .dossier{padding:16px}
-  .dossier-list .d-txt{font-size:14px}
-  .dossier-list li{gap:11px}
+  .dossier{padding:4px 16px 16px}
+  .dossier-rows .d-row{grid-template-columns:116px 1fr;gap:12px}
+  .dossier-rows dd{font-size:14px}
 }
