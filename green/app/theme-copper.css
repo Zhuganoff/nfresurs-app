@@ -98,3 +98,22 @@ header.app .app-sub{ display:block !important; text-transform:uppercase; letter-
   margin-top:3px; }
 /* в свёрнутом меню эмблема остаётся видимой (ТЗ §7.2) */
 body.nav-collapsed .app-emblem, nav.tabbar.collapsed .app-emblem{ display:inline-flex !important; }
+
+/* ——— мобильная нижняя навигация под Фаблу (ТЗ §8): единый зелёный,
+       мягкий пилюля-индикатор, без неонового свечения и бегущего блика ——— */
+@media (max-width:1023px){
+  nav.tabbar button[data-tab="tenders"],
+  nav.tabbar button[data-tab="fav"],
+  nav.tabbar button[data-tab="ads"],
+  nav.tabbar button[data-tab="labels"],
+  nav.tabbar button[data-tab="invite"],
+  nav.tabbar button[data-tab="profile"]{ --tab-c: var(--accent); --pill-c: var(--accent); }
+  nav.tabbar{ border-top:1px solid var(--hair); }
+  nav.tabbar button.active{ color:var(--accent); }
+  nav.tabbar button.active svg{ filter:none; }
+  nav.tabbar .tabpill{ background:var(--accent-soft);
+    border:1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+    -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:none; }
+  nav.tabbar .tabpill::after{ display:none; }
+  nav.tabbar #prof-logout{ color:var(--text-dim); }
+}
