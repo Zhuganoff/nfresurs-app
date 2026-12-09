@@ -119,3 +119,121 @@ body{background:radial-gradient(ellipse 65% 530px at 6% 0%,#FFF3CD78,transparent
   .wrap{width:calc(100% - 32px)}
   .reference-hero,.reference-seller{width:calc(100% - 32px)}
 }
+
+/* ======================================================================
+   КОМПАКТНАЯ МОБИЛЬНАЯ ВЕРСИЯ ЛЕНДИНГА (ТЗ 09.12). Аддитивно: десктоп
+   не затрагивается, всё только в .m-* и @media(max-width:760px).
+   ====================================================================== */
+.m-only{display:none}
+.m-burger{display:none}
+.m-collapse-header{display:none}               /* инжектится всегда, но виден только на телефоне */
+html,body{touch-action:manipulation}          /* §6/§42: без случайного double-tap zoom */
+.m-burger{width:44px;height:44px;border:1px solid #cfe0d4;border-radius:11px;background:#fff;
+  flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0;flex:0 0 auto}
+.m-burger span{display:block;width:20px;height:2px;border-radius:2px;background:#293A2E}
+
+@media(max-width:760px){
+  .m-only{display:block}
+  .m-burger{display:inline-flex}
+  .m-hide{display:none!important}
+  .header nav{display:none}
+  .header{height:64px}
+  .brand-emblem{width:34px;height:34px}
+  .brand-title{font-size:19px}
+
+  main{display:flex;flex-direction:column}
+  .reference-hero{order:1}
+  .platforms{order:2}
+  .m-dir-title{order:3;text-align:left;font-size:22px;font-weight:800;color:#293A2E;margin:4px 0 2px}
+  .direction-grid{order:3}
+  #offers-m{order:4}
+  #trust{order:5}
+  .external-reputation{order:5}
+  #pricing{order:6}
+  .resource-life{order:7}
+  #nature-support{order:8}
+  #referral-promo{order:9}
+  #reviews{order:10}
+  #faq-m{order:11}
+  .reference-seller{order:12}
+
+  /* десктоп-дубли, заменённые мобильными представлениями */
+  .service-story,#offers,.directions-title{display:none!important}
+
+  /* ——— HERO ——— */
+  .reference-hero{aspect-ratio:auto;min-height:0;padding:0;border-radius:18px;overflow:hidden}
+  .reference-hero .hero-kicker,.reference-hero .hero-actions{display:none!important}
+  .reference-hero .hero-text{width:100%;padding:18px 16px 16px;background:linear-gradient(180deg,#ffffffe8 0%,#ffffffe8 62%,#ffffff85 100%)}
+  .reference-hero h1{font-size:clamp(28px,8vw,34px);margin-bottom:8px}
+  .hero-sub-m{font-size:16px;line-height:1.4;color:#41513f;margin:0 0 14px}
+  .hero-cta-m{display:flex;width:100%;min-height:48px;margin:0}
+  .hero-trial-m{display:block;text-align:center;font-size:13px;color:#6b7a6f;margin-top:8px}
+
+  /* ——— Направления 2+3 ——— */
+  .direction-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .direction-grid button{flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px 8px;min-height:74px;text-align:center}
+  .direction-grid .direction-photo{width:36px;height:36px;flex:0 0 36px;border-radius:9px}
+  .direction-grid strong{font-size:14px;line-height:1.15;white-space:normal;overflow-wrap:anywhere}
+  .direction-grid button:last-child{grid-column:1 / -1}
+
+  /* ——— Строки услуг ——— */
+  #offers-m{display:flex;flex-direction:column;gap:10px}
+  .m-srv{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid #d9e6dd;border-radius:14px;background:#fff}
+  .m-srv-ic{flex:0 0 40px;width:40px;height:40px;display:grid;place-items:center;border-radius:10px;background:#eef6ee}
+  .m-srv-ic svg{width:22px;height:22px;fill:none;stroke:#3D804C;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+  .m-srv-tx{flex:1;min-width:0}
+  .m-srv-tx strong{display:block;font-size:16px;color:#293A2E}
+  .m-srv-tx small{display:block;font-size:13px;color:#6b7a6f;margin-top:2px}
+  .m-srv-ar svg{width:20px;height:20px;fill:none;stroke:#9bb0a1;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  /* ——— Тарифы (мобильные строки) ——— */
+  #pricing .pricing-heading,#pricing .pricing-grid,#pricing .pricing-payment{display:none!important}
+  .m-pricing-head h2{font-size:25px;font-weight:800;color:#293A2E;margin:0 0 2px}
+  .m-pricing-head p{font-size:14px;color:#6b7a6f;margin:0 0 14px}
+  .m-tariffs{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+  .m-tar{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border:1px solid #d9e6dd;border-radius:14px;background:#fff;text-align:left;position:relative}
+  .m-tar-rd{flex:0 0 20px;width:20px;height:20px;border:2px solid #b7c7bb;border-radius:50%;display:inline-block}
+  .m-tar[aria-checked="true"]{border-color:#3D804C;background:#f1f8f1}
+  .m-tar[aria-checked="true"] .m-tar-rd{border-color:#3D804C;box-shadow:inset 0 0 0 4px #3D804C}
+  .m-tar-term{flex:1;font-size:16px;font-weight:600;color:#293A2E}
+  .m-tar-price{display:flex;flex-direction:column;align-items:flex-end;text-align:right}
+  .m-tar-price b{font-size:19px;color:#293A2E}
+  .m-tar-price small{font-size:12px;color:#6b7a6f}
+  .m-tar-price em{font-style:normal;font-size:12px;color:#6b7a6f}
+  .m-tar-badge{position:absolute;top:-9px;right:14px;background:#3D804C;color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px}
+  .m-reg{display:flex;width:100%;min-height:48px;margin:0}
+
+  /* ——— Аккордеоны (природа/рефералы/отзывы/FAQ/проверка) ——— */
+  [data-m-collapse]{background:#fff;border:1px solid #d9e6dd;border-radius:14px;padding:0;overflow:hidden}
+  [data-m-collapse].future-impact,[data-m-collapse].reference-reviews,[data-m-collapse].verification-section{background:#fff}
+  .m-collapse-header{display:flex;align-items:center;gap:12px;width:100%;padding:16px 14px;border:0;background:none;text-align:left;font-size:16px;font-weight:700;color:#293A2E}
+  .m-collapse-header .m-ch-ic{flex:0 0 22px;width:22px;height:22px;color:#3D804C}
+  .m-collapse-header .m-ch-tx{flex:1;min-width:0}
+  .m-collapse-header .m-ch-ar{flex:0 0 auto;transition:transform .2s ease;color:#9bb0a1}
+  .m-collapse-header[aria-expanded="true"] .m-ch-ar{transform:rotate(180deg)}
+  [data-m-collapse].m-collapsed>:not(.m-collapse-header){display:none!important}
+  [data-m-collapse]:not(.m-collapsed){padding-bottom:16px}
+  [data-m-collapse]:not(.m-collapsed)>:not(.m-collapse-header){padding-left:16px;padding-right:16px}
+  [data-m-paired]{display:none!important}
+  [data-m-paired].m-pair-open{display:block!important}
+
+  /* ——— Финальный баннер продавца ——— */
+  .reference-seller{min-height:0;background:#eef6ee;border-radius:16px}
+  .reference-seller>div{background:none;padding:18px 16px}
+  .reference-seller h2{font-size:22px}
+  .reference-seller .button{display:flex;width:100%;min-height:48px;margin-top:12px}
+
+  /* ——— Платформы: компактная одна полоса ——— */
+  .platforms .platforms-label{font-size:11px}
+  #platform-rows{gap:8px}
+}
+
+/* ——— Мобильное меню (бургер) ——— */
+.m-menu{position:fixed;inset:0;z-index:120;background:rgba(20,30,22,.4);backdrop-filter:blur(2px);
+  -webkit-backdrop-filter:blur(2px);display:flex;justify-content:flex-end;flex-direction:column}
+.m-menu[hidden]{display:none}
+.m-menu-nav{background:#fff;border-radius:18px 18px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));
+  display:flex;flex-direction:column;gap:2px;box-shadow:0 -10px 40px rgba(20,40,25,.25)}
+.m-menu-nav a{padding:14px 10px;font-size:17px;font-weight:600;color:#293A2E;border-bottom:1px solid #eef3ef}
+.m-menu-account{color:#3D804C!important}
+body.m-menu-open{overflow:hidden}
