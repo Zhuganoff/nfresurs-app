@@ -118,3 +118,13 @@
 #pricing .pricing-heading>div{display:flex;flex-direction:column;align-items:center}
 
 .check-card .dossier-rows .d-row{grid-template-columns:150px 1fr}
+
+/* --- §4 по эталону (19:21): шире и пропорционально, НЕ узко-высоко; галочки в один правый столбец; плавный градиент --- */
+.check-card{max-width:960px}
+.check-main{grid-template-columns:1.25fr 1fr}
+.check-card .dossier-rows .d-row{grid-template-columns:150px 1fr;align-items:center;padding:15px 2px}
+.check-card .dossier-rows dd{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.check-card .dossier-rows dd .d-yes{flex:0 0 auto;margin-left:auto;font-size:19px}
+/* плавный жёлтый→салатовый→зелёный (совпадает со средним стопом в SVG) */
+.rating-gauge #rating-start{stop-color:#E6C34A!important}
+.rating-gauge #rating-end{stop-color:#2F9E44!important}
