@@ -178,14 +178,16 @@ html,body{touch-action:manipulation}          /* §6/§42: без случайн
   .hero-cta-m{display:flex!important;width:100%;min-height:48px;margin:0;justify-content:center}
   .hero-trial-m{display:block;text-align:center;font-size:13px;color:#6b7a6f;margin-top:8px}
 
-  /* ——— Направления (§4): строго 2 ряда (2 + 3), контурный знак слева от названия ——— */
-  .direction-grid{display:flex;flex-wrap:wrap;gap:10px}
-  .direction-grid button{flex:1 1 calc(50% - 5px);display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:9px;padding:13px 12px;min-height:54px;text-align:left}
-  .direction-grid button:nth-child(n+3){flex:1 1 calc(33.333% - 7px);padding:13px 8px}
+  /* ——— Направления (§4): строго 2 ряда (2 + 3). Кнопки растягиваются по
+     содержимому и заполняют ряд (flex:1 1 auto) — «Задвижки» помещается в строку;
+     перенос ряда задаёт .m-dir-break после 2-й кнопки. Контурный знак слева. ——— */
+  .direction-grid{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .direction-grid button{flex:1 1 auto;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;padding:0 12px;min-height:50px;text-align:center;overflow:hidden}
+  .direction-grid .m-dir-break{display:block;flex:0 0 100%;width:100%;height:0;padding:0;margin:0;border:0}
   .direction-grid .direction-photo{display:none!important}
-  .direction-grid .m-dir-ic{display:grid!important;place-items:center;flex:0 0 24px;width:24px;height:24px;color:#3D804C}
-  .direction-grid .m-dir-ic svg{width:24px;height:24px}
-  .direction-grid strong{font-size:14px;line-height:1.1;white-space:normal;overflow-wrap:normal}
+  .direction-grid .m-dir-ic{display:grid!important;place-items:center;flex:0 0 19px;width:19px;height:19px;color:#3D804C}
+  .direction-grid .m-dir-ic svg{width:19px;height:19px}
+  .direction-grid strong{flex:0 1 auto;min-width:0;font-size:13px;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
   /* ——— Строки услуг ——— */
   #offers-m{display:flex;flex-direction:column;gap:10px}
@@ -249,11 +251,12 @@ html,body{touch-action:manipulation}          /* §6/§42: без случайн
 @media(max-width:760px) and (prefers-reduced-motion:reduce){
   .m-one-row .platform-track{animation:none;width:max-content}
 }
-/* §4: очень узкий телефон (360px) — уменьшаем отступы кнопок направлений */
+/* §4: очень узкий телефон (360px) — уменьшаем отступы/шрифт кнопок направлений */
 @media(max-width:360px){
-  .direction-grid button{gap:6px;padding:12px 7px}
-  .direction-grid button:nth-child(n+3){padding:12px 5px}
-  .direction-grid strong{font-size:13px}
+  .direction-grid button{gap:5px;padding:0 8px}
+  .direction-grid .m-dir-ic{flex-basis:18px;width:18px;height:18px}
+  .direction-grid .m-dir-ic svg{width:18px;height:18px}
+  .direction-grid strong{font-size:12px}
 }
 
 /* §1 РЕЙТИНГ КОНТРАГЕНТА: одна невысокая панель (текст 55–60% + один спидометр).
