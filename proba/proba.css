@@ -85,3 +85,21 @@
   .check-links{gap:16px}
   .score-big{font-size:46px}
 }
+
+/* --- §7 Мобильное меню-гамбургер (≤850px, брейкпоинт base styles.css) --- */
+.nav-burger{display:none}
+.nav-cab-m{display:none}
+@media(max-width:850px){
+  .header{position:relative;justify-content:space-between;align-items:center}
+  .header>.nav-cab-d{display:none}
+  .nav-burger{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;width:46px;height:46px;padding:0;border:1px solid #d9e2d4;border-radius:13px;background:#fff;cursor:pointer;flex:0 0 auto}
+  .nav-burger span{display:block;width:22px;height:2px;margin:0 auto;background:#2a382d;border-radius:2px;transition:transform .25s,opacity .2s}
+  .header.nav-open .nav-burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+  .header.nav-open .nav-burger span:nth-child(2){opacity:0}
+  .header.nav-open .nav-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+  .header nav#main-nav{display:none!important;position:absolute;top:calc(100% + 10px);left:0;right:0;flex-direction:column;align-items:stretch;gap:3px;background:#fff;border:1px solid #e3e9de;border-radius:18px;box-shadow:0 24px 54px -26px rgba(20,50,30,.45);padding:12px;margin:0;z-index:70}
+  .header.nav-open nav#main-nav{display:flex!important}
+  .header nav#main-nav button,.header nav#main-nav a{width:100%;text-align:left;justify-content:flex-start;font-size:16px;font-weight:600;color:#2a382d;padding:13px 15px;border-radius:12px;background:none;border:0;cursor:pointer}
+  .header nav#main-nav button:hover,.header nav#main-nav a:hover{background:#f1f6ee}
+  .header nav#main-nav .nav-cab-m{display:block;margin-top:6px;background:#3D804C;color:#fff;text-align:center;font-weight:700}
+}
