@@ -156,3 +156,36 @@ body.nav-collapsed .app-emblem, nav.tabbar.collapsed .app-emblem{ display:inline
 
 /* на мобиле (нижнее меню) кнопки сворачивания нет */
 @media (max-width: 1023px){ #nav-collapse { display: none; } }
+
+
+/* === Боковое меню: переделка по эталону (09.12) === */
+/* Кнопка сворачивания — сверху справа, у логотипа */
+header.app{ display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+#nav-collapse{ flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center;
+  width:40px; height:40px; padding:0; margin:0;
+  border:1px solid var(--glass-hair); border-radius:12px;
+  background:var(--glass); color:var(--text-dim); cursor:pointer;
+  transition:background .2s ease,color .2s ease,border-color .2s ease,transform .12s ease; }
+#nav-collapse svg{ width:20px; height:20px; transition:transform .32s cubic-bezier(.4,0,.2,1); }
+#nav-collapse:hover{ color:var(--accent); border-color:var(--accent); background:#fff; }
+#nav-collapse:active{ transform:scale(.94); }
+body.nav-collapsed #nav-collapse svg{ transform:rotate(180deg); }
+body.nav-collapsed header.app{ flex-direction:column; align-items:center; gap:10px; }
+
+/* Счётчик Избранного: в развёрнутом — справа строки (как раньше); в свёрнутом — в углу сердца, виден */
+nav.tabbar button{ position:relative; }
+body.nav-collapsed nav.tabbar .badge{ display:flex !important; position:absolute; top:7px; right:16px;
+  left:auto; margin:0; order:0; min-width:16px; height:16px; padding:0 4px; font-size:10px;
+  align-items:center; justify-content:center; box-shadow:0 0 0 2px var(--panel,#fff); }
+
+/* «Подборки» — стрелка раскрытия списка подборок */
+.tab-caret{ flex:0 0 auto; width:30px; display:inline-flex; align-items:center; justify-content:center;
+  border:none; background:none; color:var(--text-faint); cursor:pointer; padding:0; }
+.tab-caret svg{ width:18px; height:18px; transition:transform .25s ease; }
+.tab-caret:hover{ color:var(--accent); }
+body.labels-collapsed #tab-subs{ display:none; }
+body.labels-collapsed #labels-caret svg{ transform:rotate(-90deg); }
+body.nav-collapsed .tab-caret{ display:none; }
+
+/* Проверка контрагента — только десктоп-сайдбар; мобильное нижнее меню = 5 пунктов */
+@media (max-width:1023px){ nav.tabbar button[data-tab="verify"]{ display:none; } .tab-caret{ display:none; } }

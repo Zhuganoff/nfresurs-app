@@ -1629,7 +1629,7 @@ header.app .app-name { font-weight:800; font-size:15px; line-height:1.08; letter
 header.app .app-sub { display:none; }
 @media (max-width:360px) { .brand .brand-name { font-size:13px; } }
 </style>
-<link rel="stylesheet" href="theme-copper.css?v=9">
+<link rel="stylesheet" href="theme-copper.css?v=11">
 </head>
 <body data-pane="tenders">
   <script>
@@ -1854,6 +1854,7 @@ header.app .app-sub { display:none; }
         <div class="app-sub">ПРОМЫШЛЕННЫЙ РЫНОК</div>
       </div>
     </a>
+    <button type="button" id="nav-collapse" aria-label="Свернуть меню" title="Свернуть меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg></button>
   </header>
 
   <main>
@@ -2019,6 +2020,13 @@ header.app .app-sub { display:none; }
       <div class="pane-head"><h2>Избранное</h2><span class="count" id="fav-count"></span></div>
       <div id="fav-list"></div>
     </section>
+    <section class="pane" id="pane-verify">
+      <div class="pane-head"><h2>Проверка контрагента</h2></div>
+      <div class="group">
+        <div class="label">🔎 Скоро</div>
+        <div class="ehint">Перед сделкой — короткая справка о компании продавца из официальных реестров: статус, руководитель, налоговые долги, судебные дела, обороты и сводная оценка надёжности. Функция в разработке.</div>
+      </div>
+    </section>
     <section class="pane" id="pane-profile">
       <div class="pane-head"><h2>Настройки</h2></div>
       <button id="share-btn" class="sharebtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Поделиться приложением</button>
@@ -2175,17 +2183,17 @@ header.app .app-sub { display:none; }
 
   <nav class="tabbar">
     <span class="tabpill" id="tabpill" aria-hidden="true"></span>
-    <button data-tab="tenders" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Реализация</button>
-    <button data-tab="fav"><span class="badge" id="fav-badge" style="display:none">0</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.5-9.3-9A5 5 0 0 1 12 5.5 5 5 0 0 1 21.3 11C19 15.5 12 20 12 20Z"/></svg>Избранное</button>
-    <button data-tab="ads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><rect x="6" y="7.5" width="6" height="5" rx="1.2"/><path d="M15 8h3M15 11.5h3M6.5 16h11"/></svg>Маркетплейс</button>
+    <button data-tab="tenders" class="active" title="Реализация"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Реализация</button>
+    <button data-tab="fav" title="Избранное"><span class="badge" id="fav-badge" style="display:none">0</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.5-9.3-9A5 5 0 0 1 12 5.5 5 5 0 0 1 21.3 11C19 15.5 12 20 12 20Z"/></svg>Избранное</button>
+    <button data-tab="ads" title="Маркетплейс"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><rect x="6" y="7.5" width="6" height="5" rx="1.2"/><path d="M15 8h3M15 11.5h3M6.5 16h11"/></svg>Маркетплейс</button>
+    <button data-tab="verify" title="Проверка контрагента"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3l7 3v5c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Проверка контрагента</button>
     <div class="tab-row">
-      <button data-tab="labels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 12V5a2 2 0 0 1 2-2h7l9 9-9 9z"/><circle cx="8" cy="8" r="1.4"/></svg>Подборки</button>
-      <button class="tab-plus" id="label-new" type="button" title="Новая подборка" aria-label="Новая подборка">＋</button>
+      <button data-tab="labels" title="Подборки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 12V5a2 2 0 0 1 2-2h7l9 9-9 9z"/><circle cx="8" cy="8" r="1.4"/></svg>Подборки</button>
+      <button class="tab-plus" id="label-new" type="button" title="Новая подборка" aria-label="Новая подборка">＋</button><button class="tab-caret" id="labels-caret" type="button" title="Свернуть подборки" aria-label="Свернуть подборки" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
     </div>
     <div class="tab-subs" id="tab-subs"></div>
-    <button data-tab="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9c.3.6.9 1 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>Настройки</button>
+    <button data-tab="profile" title="Настройки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9c.3.6.9 1 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>Настройки</button>
     <button type="button" id="prof-logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 6H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/><path d="M15 16l4-4-4-4M19 12H9"/></svg>Выход</button>
-    <button type="button" id="nav-collapse" aria-label="Свернуть меню" title="Свернуть меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/><path d="M20 6v12"/></svg>Свернуть меню</button>
   </nav>
 
   <div id="paywall" class="paywall" style="display:none">
@@ -2327,6 +2335,20 @@ try {
     try { localStorage.setItem('navcol', c ? '1' : '0'); } catch(_){}
     sync();
   });
+})();
+
+/* «Подборки» — раскрытие/сворачивание списка подборок */
+(function(){
+  var caret=document.getElementById('labels-caret'), subs=document.getElementById('tab-subs');
+  if(!caret||!subs) return;
+  try{ if(localStorage.getItem('labsub')==='0') document.body.classList.add('labels-collapsed'); }catch(_){}
+  function sync(){ var c=document.body.classList.contains('labels-collapsed');
+    caret.setAttribute('aria-expanded', c?'false':'true');
+    var t=c?'Показать подборки':'Свернуть подборки'; caret.setAttribute('title',t); caret.setAttribute('aria-label',t); }
+  sync();
+  caret.addEventListener('click', function(e){ e.stopPropagation();
+    var c=document.body.classList.toggle('labels-collapsed');
+    try{ localStorage.setItem('labsub', c?'0':'1'); }catch(_){} sync(); });
 })();
 
 const PLATFORMS = {
