@@ -121,3 +121,38 @@ body.nav-collapsed .app-emblem, nav.tabbar.collapsed .app-emblem{ display:inline
 /* карточки тарифов в кабинете — подсветка при наведении (запрос 09.12) */
 .tariff{ transition:background .15s ease, box-shadow .18s ease, transform .15s ease; }
 .tariff:hover{ box-shadow:0 0 0 1px rgba(255,255,255,.55), 0 10px 22px -8px rgba(20,50,30,.4); transform:translateY(-1px); }
+
+/* ===== Сворачивание бокового меню в иконки (десктоп) — запрос 09.12 =====
+   --side делаем анимируемым через @property: тогда и ширина сайдбара,
+   и отступ контента, и позиции панелей-списков плавно едут влево вместе. */
+@property --side { syntax: '<length>'; inherits: true; initial-value: 280px; }
+
+@media (min-width: 1024px){
+  body { transition: --side .32s cubic-bezier(.4,0,.2,1); }
+  body.nav-collapsed { --side: 76px; }
+  header.app, nav.tabbar { transition: padding .32s ease; }
+  main { will-change: margin-left; }
+
+  /* кнопка «Свернуть меню» снизу сайдбара */
+  #nav-collapse { margin-top: 4px; color: var(--text-faint); }
+  #nav-collapse svg { transition: transform .32s cubic-bezier(.4,0,.2,1); }
+  #nav-collapse:hover { color: var(--accent); }
+
+  /* ——— свёрнутое состояние: только иконки ——— */
+  body.nav-collapsed header.app { padding-left: 0; padding-right: 0; justify-content: center; }
+  body.nav-collapsed .app-home { gap: 0; justify-content: center; }
+  body.nav-collapsed .app-home > div { display: none; }
+
+  body.nav-collapsed nav.tabbar { padding-left: 12px; padding-right: 12px; }
+  body.nav-collapsed nav.tabbar button { justify-content: center; font-size: 0; gap: 0;
+    padding-left: 0; padding-right: 0; }
+  body.nav-collapsed nav.tabbar button svg { margin: 0; flex: 0 0 auto; }
+  body.nav-collapsed nav.tabbar .badge { display: none; }
+  body.nav-collapsed nav.tabbar .tab-row { justify-content: center; }
+  body.nav-collapsed nav.tabbar .tab-row .tab-plus,
+  body.nav-collapsed nav.tabbar .tab-subs { display: none; }
+  body.nav-collapsed #nav-collapse svg { transform: rotate(180deg); }
+}
+
+/* на мобиле (нижнее меню) кнопки сворачивания нет */
+@media (max-width: 1023px){ #nav-collapse { display: none; } }
