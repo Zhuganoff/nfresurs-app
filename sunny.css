@@ -127,7 +127,17 @@ body{background:radial-gradient(ellipse 65% 530px at 6% 0%,#FFF3CD78,transparent
 .m-only{display:none}
 .hero-cta-m{display:none!important}             /* .button (a.button) перебивает .m-only — гасим адресно */
 .m-login{display:none!important}                /* то же: a.button Войти не должен протекать на десктоп */
+.m-sell-btn{display:none!important}             /* то же: мобильная кнопка «Разместить предложение» */
 .m-burger{display:none}
+
+/* §8 Подвал: компактный бренд + ссылки «Оферта» и «Поддержка», демо-примечание вторичной строкой */
+.reference-footer{display:flex;flex-direction:column;gap:14px}
+.footer-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.footer-brand{display:flex;align-items:center;gap:10px;font-weight:700;color:#2c432f;font-size:17px;text-decoration:none}
+.footer-links{display:flex;gap:22px}
+.footer-links a{color:#3D7448;font-size:14px;text-decoration:none}
+.footer-links a:hover{text-decoration:underline}
+.footer-note{font-size:12px;color:#8a978c;line-height:1.6;max-width:920px}
 .m-collapse-header{display:none}               /* инжектится всегда, но виден только на телефоне */
 html,body{touch-action:manipulation}          /* §6/§42: без случайного double-tap zoom */
 .m-burger{width:44px;height:44px;border:1px solid #cfe0d4;border-radius:11px;background:#fff;
@@ -189,14 +199,16 @@ html,body{touch-action:manipulation}          /* §6/§42: без случайн
   .direction-grid .m-dir-ic svg{width:19px;height:19px}
   .direction-grid strong{flex:0 1 auto;min-width:0;font-size:13px;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-  /* ——— Строки услуг ——— */
-  #offers-m{display:flex;flex-direction:column;gap:10px}
-  .m-srv{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid #d9e6dd;border-radius:14px;background:#fff}
-  .m-srv-ic{flex:0 0 40px;width:40px;height:40px;display:grid;place-items:center;border-radius:10px;background:#eef6ee}
-  .m-srv-ic svg{width:22px;height:22px;fill:none;stroke:#3D804C;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+  /* ——— Строки услуг (§5): три ряда с единой осью значок/текст/стрелка,
+     компактные подложки значков ——— */
+  #offers-m{display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
+  .m-srv{display:flex;align-items:center;gap:12px;padding:11px 12px;border:1px solid #d9e6dd;border-radius:14px;background:#fff;min-height:58px}
+  .m-srv-ic{flex:0 0 36px;width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:#f1f7f0}
+  .m-srv-ic svg{width:20px;height:20px;fill:none;stroke:#3D804C;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
   .m-srv-tx{flex:1;min-width:0}
   .m-srv-tx strong{display:block;font-size:16px;color:#293A2E}
-  .m-srv-tx small{display:block;font-size:13px;color:#6b7a6f;margin-top:2px}
+  .m-srv-tx small{display:block;font-size:13px;color:#6b7a6f;margin-top:1px}
+  .m-srv-ar{flex:0 0 auto}
   .m-srv-ar svg{width:20px;height:20px;fill:none;stroke:#9bb0a1;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
   /* ——— Тарифы (мобильные строки) ——— */
@@ -204,28 +216,34 @@ html,body{touch-action:manipulation}          /* §6/§42: без случайн
   .m-pricing-head h2{font-size:25px;font-weight:800;color:#293A2E;margin:0 0 2px}
   .m-pricing-head p{font-size:14px;color:#6b7a6f;margin:0 0 14px}
   .m-tariffs{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
-  .m-tar{display:flex;align-items:center;gap:12px;width:100%;padding:14px;border:1px solid #d9e6dd;border-radius:14px;background:#fff;text-align:left;position:relative}
+  .m-tar{display:flex;align-items:center;gap:12px;width:100%;padding:11px 14px;min-height:64px;border:1px solid #d9e6dd;border-radius:14px;background:#fff;text-align:left;position:relative}
   .m-tar-rd{flex:0 0 20px;width:20px;height:20px;border:2px solid #b7c7bb;border-radius:50%;display:inline-block}
   .m-tar[aria-checked="true"]{border-color:#3D804C;background:#f1f8f1}
   .m-tar[aria-checked="true"] .m-tar-rd{border-color:#3D804C;box-shadow:inset 0 0 0 4px #3D804C}
   .m-tar-term{flex:1;font-size:16px;font-weight:600;color:#293A2E}
-  .m-tar-price{display:flex;flex-direction:column;align-items:flex-end;text-align:right}
-  .m-tar-price b{font-size:19px;color:#293A2E}
+  /* §6: цена и «₽/мес» на одной базовой линии, итог строкой ниже (две строки) */
+  .m-tar-price{display:grid;grid-template-columns:auto auto;justify-content:end;align-items:baseline;column-gap:3px;row-gap:1px;text-align:right}
+  .m-tar-price b{font-size:18px;color:#293A2E}
   .m-tar-price small{font-size:12px;color:#6b7a6f}
-  .m-tar-price em{font-style:normal;font-size:12px;color:#6b7a6f}
-  .m-tar-badge{position:absolute;top:-9px;right:14px;background:#3D804C;color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px}
+  .m-tar-price em{grid-column:1 / -1;justify-self:end;font-style:normal;font-size:12px;color:#6b7a6f}
+  /* §6: метка «Выгоднее» — внутри строки справа, не перекрывает текст */
+  .m-tar-badge{position:static;flex:0 0 auto;margin-left:4px;align-self:center;background:#3D804C;color:#fff;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px}
   .m-reg{display:flex;width:100%;min-height:48px;margin:0}
 
-  /* ——— Аккордеоны (природа/рефералы/отзывы/FAQ/проверка) ——— */
-  [data-m-collapse]{background:#fff;border:1px solid #d9e6dd;border-radius:14px;padding:0;overflow:hidden}
+  /* ——— Аккордеоны (§5/§7): единая сетка значок-бокс / текст / шеврон; строки
+     одной высоты, между рядами 8px; природное фото в свёрнутом виде убрано ——— */
+  [data-m-collapse]{background:#fff;border:1px solid #d9e6dd;border-radius:14px;padding:0!important;overflow:hidden;margin:0 auto 8px!important}
   [data-m-collapse].future-impact,[data-m-collapse].reference-reviews,[data-m-collapse].verification-section{background:#fff}
-  .m-collapse-header{display:flex;align-items:center;gap:12px;width:100%;padding:16px 14px;border:0;background:none;text-align:left;font-size:16px;font-weight:700;color:#293A2E}
-  .m-collapse-header .m-ch-ic{flex:0 0 22px;width:22px;height:22px;color:#3D804C}
+  #nature-support::before{display:none!important}
+  .m-collapse-header{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border:0;background:none;text-align:left;font-size:16px;font-weight:700;color:#293A2E;min-height:58px}
+  .m-collapse-header .m-ch-ic{flex:0 0 36px;width:36px;height:36px;display:grid;place-items:center;border-radius:10px;background:#f1f7f0;color:#3D804C}
+  .m-collapse-header .m-ch-ic:empty{display:none}
+  .m-collapse-header .m-ch-ic svg{width:20px;height:20px}
   .m-collapse-header .m-ch-tx{flex:1;min-width:0}
   .m-collapse-header .m-ch-ar{flex:0 0 auto;transition:transform .2s ease;color:#9bb0a1}
   .m-collapse-header[aria-expanded="true"] .m-ch-ar{transform:rotate(180deg)}
   [data-m-collapse].m-collapsed>:not(.m-collapse-header){display:none!important}
-  [data-m-collapse]:not(.m-collapsed){padding-bottom:16px}
+  [data-m-collapse]:not(.m-collapsed){padding-bottom:16px!important}
   [data-m-collapse]:not(.m-collapsed)>:not(.m-collapse-header){padding-left:16px;padding-right:16px}
   [data-m-paired]{display:none!important}
   [data-m-paired].m-pair-open{display:block!important}
@@ -235,6 +253,8 @@ html,body{touch-action:manipulation}          /* §6/§42: без случайн
   .reference-seller>div{background:none;padding:18px 16px}
   .reference-seller h2{font-size:22px}
   .reference-seller .button{display:flex;width:100%;min-height:48px;margin-top:12px}
+  .m-sell-btn{display:flex!important;width:100%;min-height:48px;justify-content:center;align-items:center;margin-top:12px}
+  .reference-seller p{font-size:14px;color:#51614f}
 
   /* ——— Площадки (§3): одна компактная полоса ~50px со всем перечнем ——— */
   .platforms .platforms-label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;margin-bottom:8px}
