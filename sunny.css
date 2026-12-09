@@ -192,12 +192,14 @@ html,body{touch-action:manipulation}          /* §6/§42: без случайн
      содержимому и заполняют ряд (flex:1 1 auto) — «Задвижки» помещается в строку;
      перенос ряда задаёт .m-dir-break после 2-й кнопки. Контурный знак слева. ——— */
   .direction-grid{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
-  .direction-grid button{flex:1 1 auto;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;padding:0 12px;min-height:50px;text-align:center;overflow:hidden}
+  .direction-grid button{flex:0 0 calc(50% - 4px);display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;padding:0 10px;min-height:50px;text-align:center;overflow:hidden}
+  .direction-grid button:nth-child(n+4){flex:0 0 calc(33.333% - 6px);gap:4px;padding:0 4px}
   .direction-grid .m-dir-break{display:block;flex:0 0 100%;width:100%;height:0;padding:0;margin:0;border:0}
   .direction-grid .direction-photo{display:none!important}
-  .direction-grid .m-dir-ic{display:grid!important;place-items:center;flex:0 0 19px;width:19px;height:19px;color:#3D804C}
-  .direction-grid .m-dir-ic svg{width:19px;height:19px}
-  .direction-grid strong{flex:0 1 auto;min-width:0;font-size:13px;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .direction-grid .m-dir-ic{display:grid!important;place-items:center;flex:0 0 16px;width:16px;height:16px;color:#3D804C}
+  .direction-grid .m-dir-ic svg{width:16px;height:16px}
+  .direction-grid strong{flex:0 1 auto;min-width:0;font-weight:600;font-size:12px;letter-spacing:-.01em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .direction-grid button:nth-child(n+4) strong{font-size:11px}
 
   /* ——— Строки услуг (§5): три ряда с единой осью значок/текст/стрелка,
      компактные подложки значков ——— */
@@ -250,7 +252,8 @@ html,body{touch-action:manipulation}          /* §6/§42: без случайн
 
   /* ——— Финальный баннер продавца ——— */
   .reference-seller{min-height:0;background:#eef6ee;border-radius:16px}
-  .reference-seller>div{background:none;padding:18px 16px}
+  .reference-seller::before,.reference-seller::after{display:none!important}
+  .reference-seller>div{background:none!important;padding:18px 16px}
   .reference-seller h2{font-size:22px}
   .reference-seller .button{display:flex;width:100%;min-height:48px;margin-top:12px}
   .m-sell-btn{display:flex!important;width:100%;min-height:48px;justify-content:center;align-items:center;margin-top:12px}
@@ -273,10 +276,12 @@ html,body{touch-action:manipulation}          /* §6/§42: без случайн
 }
 /* §4: очень узкий телефон (360px) — уменьшаем отступы/шрифт кнопок направлений */
 @media(max-width:360px){
-  .direction-grid button{gap:5px;padding:0 8px}
-  .direction-grid .m-dir-ic{flex-basis:18px;width:18px;height:18px}
-  .direction-grid .m-dir-ic svg{width:18px;height:18px}
-  .direction-grid strong{font-size:12px}
+  .direction-grid button{gap:5px;padding:0 7px}
+  .direction-grid button:nth-child(n+4){gap:3px;padding:0 3px}
+  .direction-grid .m-dir-ic{flex-basis:15px;width:15px;height:15px}
+  .direction-grid .m-dir-ic svg{width:15px;height:15px}
+  .direction-grid strong{font-size:11px}
+  .direction-grid button:nth-child(n+4) strong{font-size:10px}
 }
 
 /* §1 РЕЙТИНГ КОНТРАГЕНТА: одна невысокая панель (текст 55–60% + один спидометр).
