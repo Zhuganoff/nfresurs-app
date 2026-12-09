@@ -105,3 +105,9 @@ body{background:radial-gradient(ellipse 65% 530px at 6% 0%,#FFF3CD78,transparent
 .mp-dot{width:7px;height:7px;border-radius:50%;border:0;background:#CFE3D5;cursor:pointer;padding:0;transition:width .2s ease,background .2s ease}
 .mp-dot.on{background:#3D804C;width:20px;border-radius:4px}
 @media(max-width:760px){.mp-track>.featured-product{grid-template-columns:1fr}}
+
+/* блок «Сервис с заботой о природе»: еле заметная природная картинка на фоне
+   (через ::before, чтобы текст и счётчик оставались чёткими) — запрос 09.12 */
+.future-impact{position:relative;overflow:hidden;isolation:isolate}
+.future-impact::before{content:'';position:absolute;inset:0;z-index:-1;background:url('assets/forest-soft.webp') center/cover no-repeat;opacity:.09;filter:saturate(.9)}
+.future-impact>*{position:relative;z-index:1}
