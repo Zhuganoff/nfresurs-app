@@ -1,0 +1,49 @@
+/* Three local color studies. Layout and interactions preserved. */
+:root,body{--accent:#176443;--bg:#F5F9F6;--surface:#fff;--ink:#16332B;--muted:#586B5E;--line:#D4E1D6;--soft:#E1EEE6}
+body,body[data-variant]{background:#F5F9F6;color:#16332B}
+.demo-bar,.concept-bar{background:#E1EEE6;color:#176443;border-color:#D4E1D6}.demo-bar a{text-decoration:underline;text-underline-offset:3px}
+.header nav a:hover,.header nav button:hover,.concept-bar>a,.card-eyebrow,.hero-kicker,.resource-life .card-eyebrow,.eyebrow,.text-link,.text-button{color:#176443}
+.equal-slogan>.slogan-accent{color:#176443}
+.button:not(.outline),.entry-card>.button,.primary,.categories button.active,.category[aria-pressed=true]{background:#176443;border-color:#176443;color:white}
+.button:not(.outline):hover,.entry-card>.button:hover,.primary:hover{background:#102F2A;border-color:#102F2A}
+.hero-text{background:linear-gradient(120deg,#ffffffdd 0%,#E1EEE6b8 58%,#ffffff70 100%);border-color:#ffffffe0;box-shadow:inset 0 1px 0 white,0 18px 45px #102F2A18}
+.hero-actions .outline,.header .outline{color:#176443;border-color:#D4E1D6;background:#ffffffbd}
+.header nav a,.header nav button{color:#586B5E}.service-story p,.resource-life p{color:#586B5E}.service-story strong{color:#16332B}
+.gavel,.verified,.verification-steps>button,.response{background:#E1EEE6}.gavel svg,.verification-steps svg{stroke:#176443}.deadline b,.rating,.review-score span{color:#176443}
+.resource-life{border-color:#D4E1D6}.direction-grid>button,.entry-card{border-color:#D4E1D6}
+body[data-variant="1"] .sidebar{background:#102F2A;border-color:#102F2A}
+.sidebar .nav-item{color:#d1dfd6}.sidebar .nav-item svg{color:#b3c8be}.sidebar .nav-item:hover{background:#ffffff12;color:#fff}
+.sidebar .nav-item.active,body[data-variant="1"] .sidebar .nav-item.active{background:#176443;color:#fff;box-shadow:inset 0 1px #ffffff22,0 6px 20px #0001}.sidebar .nav-item.active svg{color:white}
+.sidebar .brand{color:white}.sidebar .brand>span,.side-bottom small{color:#b8cabe}.sidebar .nav-count,.sidebar .avatar{background:#ffffff15;color:white}.side-bottom{border-color:#ffffff22;color:#f2f7f3}
+.sidebar-toggle:hover{background:#176443;border-color:#ffffff40}.sidebar-toggle:focus-visible{outline-color:#E1EEE6}
+.avatar,.collection-icon,.market-tabs span{background:#E1EEE6;color:#176443}.market-tabs button.active{color:#176443;border-color:#176443}
+.lot.selected{background:#E1EEE6;box-shadow:inset 3px 0 #176443}.lot-top b,.lot-top>span,.seller-link b,.check-columns svg,.check-emblem,.collection-card>div b{color:#176443}
+.detail-meta,.filter-controls,.plan-row>span{background:#E1EEE6}.market-banner{background:#102F2A;border-color:#102F2A}
+@media(max-width:760px){.bottom-nav{background:#F5F9F6d9;border-color:#ffffffdd}.bottom-nav .nav-item.active{background:linear-gradient(135deg,#176443,#102F2A);color:#fff;box-shadow:inset 0 1px #ffffff48,0 5px 14px #102F2A26}}
+
+
+:root,body{--accent:#176443;--sea:#086C78;--bg:#F5F9F6;--soft:#E1EEE6;--ink:#16332B;--line:#D6E5E0;--muted:#536C63}
+body,body[data-variant]{background:#F5F9F6;color:#16332B}
+.header{border-color:#d4e4de}.header .brand{color:#102F2A}.hero-kicker{color:#086C78}.header nav a:hover,.header nav button:hover{color:#176443}
+.hero-text{background:linear-gradient(120deg,#ffffffed,#e5f3ecba 53%,#cfe8e8a3);box-shadow:inset 0 1px #fff,0 16px 40px #062e2820;border-color:#ffffffdd;backdrop-filter:blur(22px)}
+.hero-actions .outline,.header .outline{border-color:#98BCB8;color:#086C78;background:#ffffffad}
+.demo-bar,.concept-bar{background:#E1EEE6;color:#086C78}.demo-bar{letter-spacing:1.2px}
+.button:not(.outline),.primary,.entry-card>.button,.categories button.active{background:#176443;border-color:#176443}
+.button:not(.outline):hover,.primary:hover,.entry-card>.button:hover{background:#102F2A;border-color:#102F2A}
+.equal-slogan>.slogan-accent{color:#176443}.card-eyebrow,.eyebrow{color:#086C78}
+body[data-variant="1"] .sidebar{background:#102F2A;border-color:#102F2A}
+.sidebar .nav-item.active,body[data-variant="1"] .sidebar .nav-item.active{background:#176443}
+.lot.selected{background:#E1EEE6;box-shadow:inset 3px 0 #176443}.lot-top b,.lot-top>span,.text-button{color:#086C78}
+.detail-meta,.filter-controls{background:#ECF4F2}.market-tabs button.active{color:#086C78;border-color:#086C78}
+.sidebar .nav-item:hover{background:#ffffff15}.sidebar .nav-item.active:hover{background:#176443}
+.resource-life{display:block;position:relative;overflow:hidden;border:0;border-radius:24px;margin:46px auto 0;padding:38px 42px;min-height:350px;background:#102F2A;color:white;isolation:isolate}
+.resource-life:before{content:'';position:absolute;inset:0;z-index:-2;background:url('assets/forest-coast.png') center/cover no-repeat}
+.resource-life:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0b302bf2 0%,#0b302bce 45%,#0b302b19 100%)}
+.resource-life .card-eyebrow{color:#BAE4CE;font-size:10px;letter-spacing:2px}.resource-life h2{font-size:clamp(29px,3.4vw,44px);line-height:1.08;letter-spacing:-1.4px;max-width:530px;color:#fff;margin:15px 0 20px}
+.resource-life p{font-size:16px;line-height:1.65;max-width:545px;color:#e2eee8;margin:0}
+.eco-actions{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}.eco-actions .button{background:#edf8ef!important;color:#144630!important;border-color:#edf8ef!important;box-shadow:none}.eco-actions .eco-secondary{background:#ffffff10!important;border-color:#ffffff55!important;color:white!important}
+.eco-path{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0}.eco-path span{font-size:11px;border:1px solid #ffffff45;border-radius:20px;padding:5px 10px;color:#e7f3ef;background:#ffffff0c}
+.resource-life .eco-foot{font-size:11px;color:#b9d4c9;margin-top:15px;max-width:530px}
+@media(max-width:760px){.bottom-nav{background:#f4faf7db}.bottom-nav .nav-item.active{background:linear-gradient(135deg,#176443,#086C78);color:#fff}.resource-life{padding:28px 23px;min-height:0;margin-top:30px;border-radius:19px}.resource-life:after{background:linear-gradient(90deg,#0b302bf2,#0b302bb0)}.resource-life h2{font-size:32px;letter-spacing:-1px}.resource-life p{font-size:15px}.eco-path{gap:6px}.eco-path span{font-size:10px}.eco-actions .button{font-size:13px;padding:11px 16px}}
+
+body{background:linear-gradient(110deg,#f7faf7,#f2f8f7)}.entry-card{box-shadow:0 8px 30px #103b2705}.reputation-glass{background:linear-gradient(135deg,#ffffffed,#e4f1ef99)}

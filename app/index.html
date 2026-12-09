@@ -16,12 +16,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#FAF9F6" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="../manifest.webmanifest">
-<link rel="icon" href="../icons/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../icons/favicon-32.png?v=20261007" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="../icons/apple-touch-180.png">
+<link rel="icon" href="../icons/favicon-emblem-64.png?v=green" sizes="64x64" type="image/png">
+<link rel="icon" href="../icons/favicon-emblem-32.png?v=green" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-emblem-180.png?v=green">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -36,32 +36,32 @@
   :root {
     --app-bg: #eef1f5; --app-bg2: #e6eaf0; --surface: #ffffff; --surface-2: #eef1f4;
     --text: #14181d; --text-dim: #5a636d; --text-faint: #8b949e;
-    --hair: #d5dde4; --accent: #8C3B22; --accent-soft: #F4E9E0;
-    --urgent: #c1443b; --fresh: #B07A1E; --warn: #c78a24; --nav-bg: rgba(247,251,250,.5);
+    --hair: #d5dde4; --accent: #3D804C; --accent-soft: #F4E9E0;
+    --urgent: #c1443b; --fresh: #318E84; --warn: #c78a24; --nav-bg: rgba(247,251,250,.5);
     --glass: #ffffff; --glass-2: #f6f9f8;
     --glass-brd: rgba(255,255,255,.85); --glass-hair: rgba(120,130,145,.16);
     --shadow: rgba(24,34,50,.10); --shadow-s: rgba(24,34,50,.06);
-    --glow-a: rgba(140,59,34,.10); --glow-b: rgba(115,48,27,.08);
+    --glow-a: rgba(61,128,76,.10); --glow-b: rgba(49,108,64,.08);
   }
   :root:not([data-theme="light"]) { @media (prefers-color-scheme: dark) {
     --app-bg:#141B20; --app-bg2:#10181E; --surface:#1D2932; --surface-2:#23313C;
     --text:#F1F5F7; --text-dim:#BAC6CF; --text-faint:#91A2AF;
-    --hair:#34434F; --accent:#8C3B22; --accent-soft:#F4E9E0;
+    --hair:#34434F; --accent:#3D804C; --accent-soft:#F4E9E0;
     --urgent:#F08C92; --fresh:#D1A24E; --warn:#E4BA72; --nav-bg:rgba(20,27,32,.62);
     --glass:#151D24; --glass-2:#1B252E;
     --glass-brd: rgba(255,255,255,.10); --glass-hair: rgba(255,255,255,.07);
     --shadow: rgba(0,0,0,.45); --shadow-s: rgba(0,0,0,.3);
-    --glow-a: rgba(140,59,34,.10); --glow-b: rgba(58,73,86,.14);
+    --glow-a: rgba(61,128,76,.10); --glow-b: rgba(58,73,86,.14);
   }}
   :root[data-theme="dark"] {
     --app-bg:#141B20; --app-bg2:#10181E; --surface:#1D2932; --surface-2:#23313C;
     --text:#F1F5F7; --text-dim:#BAC6CF; --text-faint:#91A2AF;
-    --hair:#34434F; --accent:#8C3B22; --accent-soft:#F4E9E0;
+    --hair:#34434F; --accent:#3D804C; --accent-soft:#F4E9E0;
     --urgent:#F08C92; --fresh:#D1A24E; --warn:#E4BA72; --nav-bg:rgba(20,27,32,.62);
     --glass:#151D24; --glass-2:#1B252E;
     --glass-brd: rgba(255,255,255,.10); --glass-hair: rgba(255,255,255,.07);
     --shadow: rgba(0,0,0,.45); --shadow-s: rgba(0,0,0,.3);
-    --glow-a: rgba(140,59,34,.10); --glow-b: rgba(58,73,86,.14);
+    --glow-a: rgba(61,128,76,.10); --glow-b: rgba(58,73,86,.14);
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; }
@@ -105,7 +105,7 @@
   header.app::before { content: ''; position: absolute; left: 0; right: 0; top: 0;
     height: env(safe-area-inset-top); background: var(--app-bg);
     pointer-events: none; }
-  .logo.mark, header.app .logo.mark { background: none !important; box-shadow: none !important; padding: 0; filter: drop-shadow(0 4px 12px rgba(140,59,34,.35)); }
+  .logo.mark, header.app .logo.mark { background: none !important; box-shadow: none !important; padding: 0; filter: drop-shadow(0 4px 12px rgba(61,128,76,.35)); }
   .logo.mark svg { width: 100%; height: 100%; display: block; }
   .logo {
     width: 38px; height: 38px; border-radius: 12px; flex: none;
@@ -151,18 +151,18 @@
   /* новый тендер — переливающаяся подсветка цветом «нового» (--newc) */
   .card.new { border-color: transparent; background:
       linear-gradient(var(--glass),var(--glass)) padding-box,
-      linear-gradient(110deg,#8C3B22,#f2c9a0,#b87333,#f2c9a0,#8C3B22) border-box;
+      linear-gradient(110deg,#3D804C,#CDE7D4,#4FA06A,#CDE7D4,#3D804C) border-box;
     border: 2px solid transparent; background-size: 100% 100%, 300% 100%;
     animation: shimmer 3s linear infinite;
-    box-shadow: 0 0 0 1px rgba(184,115,51,.15), 0 6px 20px rgba(184,115,51,.18); }
+    box-shadow: 0 0 0 1px rgba(79,160,106,.15), 0 6px 20px rgba(79,160,106,.18); }
   @keyframes shimmer { to { background-position: 0 0, -300% 0; } }
   @media (prefers-reduced-motion: reduce){ .card.new{ animation:none; } }
   .new-badge { position:absolute; top:-8px; right:14px; z-index:1;
     font-size:10px; font-weight:700; letter-spacing:.08em; color:#052e16;
-    background:linear-gradient(110deg,#f2c9a0,#b87333); padding:3px 9px;
-    border-radius:999px; box-shadow:0 2px 8px rgba(140,59,34,.4); }
+    background:linear-gradient(110deg,#CDE7D4,#4FA06A); padding:3px 9px;
+    border-radius:999px; box-shadow:0 2px 8px rgba(61,128,76,.4); }
   /* избранное: жёлтая метка; за ≤3 дня до конца — ярко-красная */
-  :root { --favc: #8C3B22; --newc: #8C3B22; }
+  :root { --favc: #3D804C; --newc: #3D804C; }
   .card.fav-mark, .card.fav-hot { background: color-mix(in srgb, var(--favc) 12%, var(--surface)); }
   .card.fav-mark::before, .card.fav-hot::before { content:''; position:absolute; left:0; top:10px; bottom:10px; width:4px; border-radius:0 3px 3px 0; background: var(--favc); }
   .card.fav-hot { background: color-mix(in srgb, var(--urgent) 12%, var(--surface));
@@ -355,7 +355,7 @@
   .modal-details::before { content: ""; position: absolute; inset: 0; border-radius: inherit;
     padding: 1.4px; pointer-events: none;
     background: conic-gradient(from var(--da, 0deg), rgba(180,196,210,.25) 0deg,
-      rgba(140,59,34,.85) 60deg, #ffffff 95deg, rgba(140,59,34,.75) 130deg,
+      rgba(61,128,76,.85) 60deg, #ffffff 95deg, rgba(61,128,76,.75) 130deg,
       rgba(180,196,210,.25) 200deg, rgba(180,196,210,.25) 360deg);
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
@@ -666,7 +666,7 @@
   @keyframes adpop { from { transform: scale(.85); opacity: 0; } }
   .ad-check { width: 62px; height: 62px; border-radius: 50%; flex: none;
     display: grid; place-items: center; color: #fff;
-    background: linear-gradient(145deg, var(--accent), var(--accent-deep, #8C3B22));
+    background: linear-gradient(145deg, var(--accent), var(--accent-deep, #3D804C));
     box-shadow: 0 10px 26px -10px rgba(31,157,85,.9); }
   .ad-check svg { width: 34px; height: 34px; stroke-dasharray: 34;
     stroke-dashoffset: 34; animation: adtick .5s .18s ease forwards; }
@@ -875,10 +875,10 @@
     }
     nav.tabbar .tabpill { top: 0; height: 0; width: 0; border-radius: 999px;
       background: radial-gradient(ellipse at 25% 0, rgba(244,233,224,.34), transparent 62%),
-        linear-gradient(145deg, rgba(140,59,34,.30), rgba(140,59,34,.20) 52%, rgba(115,48,27,.22));
-      border: 1px solid rgba(140,59,34,.55);
+        linear-gradient(145deg, rgba(61,128,76,.30), rgba(61,128,76,.20) 52%, rgba(49,108,64,.22));
+      border: 1px solid rgba(61,128,76,.55);
       box-shadow: inset 0 1px 1px rgba(255,240,230,.55),
-        inset 0 -2px 4px rgba(140,59,34,.22), 0 3px 12px rgba(0,0,0,.30);
+        inset 0 -2px 4px rgba(61,128,76,.22), 0 3px 12px rgba(0,0,0,.30);
       -webkit-backdrop-filter: blur(14px) saturate(150%);
       backdrop-filter: blur(14px) saturate(150%);
       transition: opacity .2s ease;
@@ -891,7 +891,7 @@
     /* без backdrop-filter стекло не получится: делаем подложку плотнее,
        чтобы подпись и значок остались читаемыми */
     @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-      nav.tabbar .tabpill { background: linear-gradient(145deg, #8C3B22, #73301B); }
+      nav.tabbar .tabpill { background: linear-gradient(145deg, #3D804C, #316C40); }
     }
   }
   .spinner { width: 26px; height: 26px; border: 3px solid var(--hair); border-top-color: var(--accent); border-radius: 50%; margin: 60px auto; animation: spin .8s linear infinite; }
@@ -900,7 +900,7 @@
 
   /* Dense Ledger — компактная рабочая лента */
   header.app { padding: 8px 13px; padding-top: calc(8px + env(safe-area-inset-top)); gap: 10px; }
-  .logo { width: 36px; height: 36px; border-radius: 11px; background: linear-gradient(145deg, var(--accent), #73301B); box-shadow: 0 5px 15px rgba(140,59,34,.22); }
+  .logo { width: 36px; height: 36px; border-radius: 11px; background: linear-gradient(145deg, var(--accent), #316C40); box-shadow: 0 5px 15px rgba(61,128,76,.22); }
   .logo svg { width: 21px; height: 21px; fill: none; stroke: #FFF7F0; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .app-name { font-size: 14px; }
   .app-sub { font-size: 9px; letter-spacing: .11em; margin-top: 3px; }
@@ -922,10 +922,10 @@
     background: linear-gradient(110deg, color-mix(in srgb, var(--newc) 10%, var(--surface)) 0%, color-mix(in srgb, var(--newc) 24%, var(--surface)) 45%, color-mix(in srgb, var(--newc) 10%, var(--surface)) 90%);
     background-size: 300% 100%; animation: shine-m 5s linear infinite; }
   .card.new::after { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 4px; border-radius: 0 3px 3px 0;
-    background: linear-gradient(180deg, #f2c9a0, #8C3B22); box-shadow: 0 0 10px rgba(184,115,51,.7); }
+    background: linear-gradient(180deg, #CDE7D4, #3D804C); box-shadow: 0 0 10px rgba(79,160,106,.7); }
   .card.fav-mark:not(.new) { background: linear-gradient(110deg, color-mix(in srgb, var(--favc) 10%, var(--surface)) 0%, color-mix(in srgb, var(--favc) 24%, var(--surface)) 45%, color-mix(in srgb, var(--favc) 10%, var(--surface)) 90%);
     background-size: 300% 100%; animation: shine-m 5s linear infinite; }
-  .card.fav-mark::before { background: linear-gradient(180deg, #f2c9a0, #b87333); box-shadow: 0 0 10px rgba(217,160,74,.6); }
+  .card.fav-mark::before { background: linear-gradient(180deg, #CDE7D4, #4FA06A); box-shadow: 0 0 10px rgba(217,160,74,.6); }
   @keyframes shine-m { to { background-position: -300% 0; } }
   @media (prefers-reduced-motion: reduce) { .card.new, .card.fav-mark:not(.new) { animation: none; } }
   .new-badge { top: 6px; right: 8px; font-size: 9px; letter-spacing: .04em; color: #fff; background: var(--newc); padding: 2px 6px; box-shadow: none; }
@@ -955,9 +955,9 @@
   nav.tabbar button { opacity: .6; font-size: 10px; gap: 2px; }
   nav.tabbar button.active { opacity: 1; }
   nav.tabbar button svg { width: 26px; height: 26px; stroke-width: 1.8; }
-  .sharebtn { background: linear-gradient(145deg, var(--accent), var(--accent-deep, #8C3B22));
+  .sharebtn { background: linear-gradient(145deg, var(--accent), var(--accent-deep, #3D804C));
     color: var(--accent-ink, #071719);
-    box-shadow: 0 5px 16px rgba(140,59,34,.22); }
+    box-shadow: 0 5px 16px rgba(61,128,76,.22); }
   :root[data-theme="dark"] .card, :root[data-theme="dark"] .rows { box-shadow: 0 3px 10px rgba(0,0,0,.24); }
   :root[data-theme="dark"] header.app { box-shadow: 0 5px 22px rgba(0,0,0,.28); }
   /* ═══════════ Личный кабинет — десктоп (≥1024px): боковая панель, сетка, две колонки ═══════════ */
@@ -969,7 +969,7 @@
      в метках категорий и карточках лотов, а не в фоне. */
   body::before { background:
     radial-gradient(55% 60% at 30% -10%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%),
-    radial-gradient(40% 45% at 100% 15%, rgba(140,59,34,.10), transparent 60%),
+    radial-gradient(40% 45% at 100% 15%, rgba(61,128,76,.10), transparent 60%),
     radial-gradient(45% 45% at 75% 110%, rgba(58,73,86,.22), transparent 60%),
     radial-gradient(35% 40% at 45% 60%, rgba(159,176,192,.08), transparent 60%); }
   body::after { content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: .7;
@@ -989,20 +989,20 @@
     #tenders-list .card:hover, #fav-list .card:hover { background: color-mix(in srgb, var(--surface) 80%, transparent) !important; }
     #tenders-list .card.sel, #fav-list .card.sel { background: color-mix(in srgb, var(--accent) 14%, transparent) !important; }
     /* избранное на десктопе — медно-золотая переливающаяся рамка */
-    #tenders-list .card.fav-mark, #fav-list .card.fav-mark { position: relative; border-color: transparent !important; background: color-mix(in srgb, #b87333 10%, var(--dglass)) !important; box-shadow: inset 0 1px 0 rgba(242,201,160,.25), 0 0 34px -12px rgba(224,160,106,.75) !important; }
+    #tenders-list .card.fav-mark, #fav-list .card.fav-mark { position: relative; border-color: transparent !important; background: color-mix(in srgb, #4FA06A 10%, var(--dglass)) !important; box-shadow: inset 0 1px 0 rgba(242,201,160,.25), 0 0 34px -12px rgba(224,160,106,.75) !important; }
     #tenders-list .card.fav-mark::before, #fav-list .card.fav-mark::before { display: none; }
     #tenders-list .card.fav-mark::after, #fav-list .card.fav-mark::after { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none; z-index: 2;
-      background: linear-gradient(110deg, #7a4a22, #e0a06a 30%, #b87333 50%, #f2c9a0 70%, #7a4a22); background-size: 300% 100%; animation: shine 4.5s linear infinite;
+      background: linear-gradient(110deg, #7a4a22, #e0a06a 30%, #4FA06A 50%, #CDE7D4 70%, #7a4a22); background-size: 300% 100%; animation: shine 4.5s linear infinite;
       -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; }
-    #tenders-list .card.fav-mark.sel, #fav-list .card.fav-mark.sel { background: color-mix(in srgb, #b87333 20%, var(--dglass)) !important; }
+    #tenders-list .card.fav-mark.sel, #fav-list .card.fav-mark.sel { background: color-mix(in srgb, #4FA06A 20%, var(--dglass)) !important; }
     /* новые лоты на десктопе — синяя переливающаяся рамка и свечение */
-    #tenders-list .card.new, #fav-list .card.new { position: relative; border-color: transparent !important; background: color-mix(in srgb, var(--newc) 10%, var(--dglass)) !important; box-shadow: inset 0 1px 0 rgba(242,201,160,.22), 0 0 34px -12px rgba(184,115,51,.75) !important; animation: none; }
+    #tenders-list .card.new, #fav-list .card.new { position: relative; border-color: transparent !important; background: color-mix(in srgb, var(--newc) 10%, var(--dglass)) !important; box-shadow: inset 0 1px 0 rgba(242,201,160,.22), 0 0 34px -12px rgba(79,160,106,.75) !important; animation: none; }
     #tenders-list .card.new:not(.fav-mark)::after, #fav-list .card.new:not(.fav-mark)::after { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none; z-index: 2;
-      background: linear-gradient(110deg, #8C3B22, #b87333 30%, #f2c9a0 50%, #b87333 70%, #8C3B22); background-size: 300% 100%; animation: shine 4.5s linear infinite;
+      background: linear-gradient(110deg, #3D804C, #4FA06A 30%, #CDE7D4 50%, #4FA06A 70%, #3D804C); background-size: 300% 100%; animation: shine 4.5s linear infinite;
       -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; }
-    #tenders-list .card.new.fav-mark, #fav-list .card.new.fav-mark { background: color-mix(in srgb, #b87333 10%, var(--dglass)) !important; }
+    #tenders-list .card.new.fav-mark, #fav-list .card.new.fav-mark { background: color-mix(in srgb, #4FA06A 10%, var(--dglass)) !important; }
     @keyframes shine { to { background-position: -300% 0; } }
-    #tenders-list .card.new .new-badge, #fav-list .card.new .new-badge { top: 8px; right: 10px; color: #fff; background: linear-gradient(110deg, #f2c9a0, #b87333 45%, #8C3B22); background-size: 200% 100%; animation: shine 4.5s linear infinite; box-shadow: 0 2px 10px rgba(184,115,51,.45); letter-spacing: .06em; }
+    #tenders-list .card.new .new-badge, #fav-list .card.new .new-badge { top: 8px; right: 10px; color: #fff; background: linear-gradient(110deg, #CDE7D4, #4FA06A 45%, #3D804C); background-size: 200% 100%; animation: shine 4.5s linear infinite; box-shadow: 0 2px 10px rgba(79,160,106,.45); letter-spacing: .06em; }
     #tenders-list .card.new .c-top, #fav-list .card.new .c-top { padding-right: 58px; }
     @media (prefers-reduced-motion: reduce) { #tenders-list .card.new::after, #tenders-list .card.fav-mark::after, #tenders-list .card.new .new-badge, #fav-list .card.new::after, #fav-list .card.fav-mark::after, #fav-list .card.new .new-badge { animation: none; } }
     /* левая колонка: логотип сверху, навигация под ним */
@@ -1041,7 +1041,7 @@
       transition: transform .25s cubic-bezier(.2,.7,.2,1), border-color .2s, box-shadow .25s; display: flex; flex-direction: column; }
     .card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--accent) 45%, var(--hair)); box-shadow: 0 24px 48px -28px rgba(0,0,0,.7), 0 0 0 1px color-mix(in srgb, var(--accent) 20%, transparent); }
     .card:last-child { border-bottom: 1px solid var(--hair); }
-    .card.new { border: 1px solid color-mix(in srgb, var(--newc) 55%, var(--hair)); background: color-mix(in srgb, var(--newc) 6%, var(--surface)); box-shadow: 0 0 30px -14px rgba(140,59,34,.6); }
+    .card.new { border: 1px solid color-mix(in srgb, var(--newc) 55%, var(--hair)); background: color-mix(in srgb, var(--newc) 6%, var(--surface)); box-shadow: 0 0 30px -14px rgba(61,128,76,.6); }
     .card h3 { font-size: 15px; -webkit-line-clamp: 3; margin-bottom: 10px; }
     .c-foot { margin-top: auto; }
     .city { font-size: 14px; }
@@ -1106,8 +1106,8 @@
     #tenders-list .card .iact, #fav-list .card .iact { width: 28px; height: 28px; }
     #tenders-list .card:first-child, #fav-list .card:first-child { border-radius: 16px 16px 0 0; }
     #tenders-list .card:last-child, #fav-list .card:last-child { border-radius: 0 0 16px 16px; border-bottom: 1px solid var(--hair); }
-    #tenders-list .card:hover, #fav-list .card:hover { background: #8c3b220f; border-color: transparent; border-radius: 12px;
-      box-shadow: inset 0 0 0 1px #e8ccc0, 0 8px 20px -12px rgba(93,57,35,.28); }
+    #tenders-list .card:hover, #fav-list .card:hover { background: #3D804C0f; border-color: transparent; border-radius: 12px;
+      box-shadow: inset 0 0 0 1px #CFE3D5, 0 8px 20px -12px rgba(22,52,34,.28); }
     #tenders-list .card.sel, #fav-list .card.sel { background: color-mix(in srgb, var(--accent) 12%, var(--surface)); box-shadow: inset 3px 0 0 var(--accent); }
     #tenders-list .card h3, #fav-list .card h3 { -webkit-line-clamp: 2; font-size: 13.5px; margin-bottom: 7px; }
     body:not([data-pane="tenders"]):not([data-pane="fav"]) .modal-ov { display: none !important; }
@@ -1216,7 +1216,7 @@
     position: fixed; inset: 0; z-index: 1000;
     place-items: center;
     background:
-      radial-gradient(120% 90% at 50% 34%, #73301B 0%, #1D2932 46%, #141B20 100%);
+      radial-gradient(120% 90% at 50% 34%, #316C40 0%, #1D2932 46%, #141B20 100%);
     animation: splashOut .6s ease 3.9s forwards;
     overflow: hidden;
   }
@@ -1228,7 +1228,7 @@
   #splash::after {
     content:""; position:absolute; left:50%; top:34%;
     width:320px; height:320px; transform:translate(-50%,-50%);
-    background: radial-gradient(circle, rgba(140,59,34,.22), transparent 62%);
+    background: radial-gradient(circle, rgba(61,128,76,.22), transparent 62%);
     animation: glow 2.4s ease-in-out infinite; pointer-events:none;
   }
   #splash .flash {
@@ -1240,7 +1240,7 @@
     opacity: 0; transform: scale(.9) translateY(8px);
     animation: rigIn .8s cubic-bezier(.2,.85,.25,1) .2s forwards; }
   #splash .rig { position:absolute; inset:0; width:100%; height:100%;
-    filter: drop-shadow(0 10px 26px rgba(0,0,0,.6)) drop-shadow(0 0 18px rgba(140,59,34,.16)); }
+    filter: drop-shadow(0 10px 26px rgba(0,0,0,.6)) drop-shadow(0 0 18px rgba(61,128,76,.16)); }
   #splash .drop { fill: var(--accent); opacity: 0;
     transform-box: fill-box; transform-origin: center;
     animation: gush 1.5s cubic-bezier(.3,.1,.4,1) .55s forwards; }
@@ -1301,38 +1301,38 @@
       background: radial-gradient(70% 60% at 50% 45%, rgba(7,13,11,.2) 0%, rgba(7,13,11,.72) 100%),
         linear-gradient(180deg, rgba(7,13,11,.55) 0%, rgba(7,13,11,.15) 40%, rgba(7,13,11,.55) 100%); }
     #login-gate:not(.has-waves) .lg-veil { background:
-        radial-gradient(70% 70% at 12% 0%, rgba(140,59,34,.28), transparent 62%),
+        radial-gradient(70% 70% at 12% 0%, rgba(61,128,76,.28), transparent 62%),
         radial-gradient(55% 55% at 100% 10%, rgba(217,160,74,.22), transparent 60%),
         radial-gradient(50% 50% at 80% 100%, rgba(212,116,79,.18), transparent 62%); }
     .lg-card { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 14px;
       width: min(400px, 100%); padding: 30px 28px 24px; border-radius: 24px;
       background: rgba(11,20,17,.72); border: 1px solid rgba(255,255,255,.12);
       -webkit-backdrop-filter: blur(22px) saturate(160%); backdrop-filter: blur(22px) saturate(160%);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 40px 90px -30px rgba(0,0,0,.85), 0 0 0 1px rgba(140,59,34,.08);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 40px 90px -30px rgba(0,0,0,.85), 0 0 0 1px rgba(61,128,76,.08);
       transform-origin: 50% 50%; animation: lgopen .95s cubic-bezier(.16,1,.3,1) both; }
     @keyframes lgopen { 0% { opacity: 0; transform: scale(.18); filter: blur(14px); border-radius: 50%; } 55% { opacity: 1; filter: blur(0); } 100% { transform: none; border-radius: 24px; } }
     .lg-card > * { opacity: 0; transform: translateY(10px); animation: lgrow .6s cubic-bezier(.16,1,.3,1) forwards; }
     .lg-card > :nth-child(1) { animation-delay: .45s; } .lg-card > :nth-child(2) { animation-delay: .52s; } .lg-card > :nth-child(3) { animation-delay: .59s; }
     .lg-card > :nth-child(4) { animation-delay: .66s; } .lg-card > :nth-child(5) { animation-delay: .73s; } .lg-card > :nth-child(6) { animation-delay: .8s; } .lg-card > :nth-child(7) { animation-delay: .87s; }
     @keyframes lgrow { to { opacity: 1; transform: none; } }
-    .lg-logo { width: 56px; height: 56px; filter: drop-shadow(0 0 18px rgba(140,59,34,.45)); }
+    .lg-logo { width: 56px; height: 56px; filter: drop-shadow(0 0 18px rgba(61,128,76,.45)); }
     .lg-title { font-family: "Unbounded", "Golos Text", sans-serif; font-weight: 700; font-size: 22px; letter-spacing: -.01em;
-      background: linear-gradient(100deg, #8C3B22 0%, #eafff6 22%, #8C3B22 44%, #d9a04a 62%, #eafff6 80%, #8C3B22 100%); background-size: 300% 100%; }
+      background: linear-gradient(100deg, #3D804C 0%, #eafff6 22%, #3D804C 44%, #d9a04a 62%, #eafff6 80%, #3D804C 100%); background-size: 300% 100%; }
       -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent; animation: lgrow .6s cubic-bezier(.16,1,.3,1) .52s forwards, lgshine 7s linear 1s infinite; }
     @keyframes lgshine { to { background-position: -300% 0; } }
     .lg-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; font-size: 13px; }
     .lg-links a { color: rgba(241,245,247,.7); border-bottom: 1px solid transparent; transition: color .2s, border-color .2s; }
-    .lg-links a:hover { color: #8C3B22; border-color: rgba(140,59,34,.5); text-decoration: none; }
+    .lg-links a:hover { color: #3D804C; border-color: rgba(61,128,76,.5); text-decoration: none; }
     .lg-links a[hidden], .lg-card input[hidden] { display: none; }
     .lg-card #lg-msg { color: var(--text-dim) !important; }
 
     .lg-card input { width: 100% !important; background: rgba(255,255,255,.06) !important; color: var(--text) !important; border: 1px solid rgba(255,255,255,.14) !important; font-size: 15px !important; outline: none; transition: border-color .25s, box-shadow .25s; }
     .lg-card input::placeholder { color: var(--text-faint); }
-    .lg-card input:focus { border-color: rgba(140,59,34,.7) !important; box-shadow: 0 0 0 3px rgba(140,59,34,.18); }
-    .lg-card button { width: 100% !important; background: #8C3B22 !important; color: #070d0b !important; box-shadow: 0 14px 40px -12px rgba(140,59,34,.7); transition: transform .3s cubic-bezier(.16,1,.3,1), background .25s; }
+    .lg-card input:focus { border-color: rgba(61,128,76,.7) !important; box-shadow: 0 0 0 3px rgba(61,128,76,.18); }
+    .lg-card button { width: 100% !important; background: #3D804C !important; color: #070d0b !important; box-shadow: 0 14px 40px -12px rgba(61,128,76,.7); transition: transform .3s cubic-bezier(.16,1,.3,1), background .25s; }
     .lg-card button:hover { background: #96dfc6 !important; transform: translateY(-1px); }
     .lg-card > div:last-child { color: var(--text-faint) !important; }
-    .lg-card a { color: #8C3B22; }
+    .lg-card a { color: #3D804C; }
     /* новая мобильная разметка добавила в карточку элементы, которых на
        компьютере не было: кнопку закрытия и подписи над полями. Чтобы
        компьютерный экран остался прежним, на ширине от 721 px их прячем,
@@ -1399,20 +1399,20 @@
       border: 1px solid rgba(255,255,255,.12); border-radius: 12px; background: #0b1411; color: #eef3f0;
       font: 400 16px/1.4 "Golos Text", system-ui, sans-serif; outline: none; }
     .auth-screen input::placeholder { color: rgba(238,243,240,.48); opacity: 1; }
-    .auth-screen input:focus { border-color: #8C3B22; box-shadow: 0 0 0 3px rgba(140,59,34,.18); }
+    .auth-screen input:focus { border-color: #3D804C; box-shadow: 0 0 0 3px rgba(61,128,76,.18); }
     .auth-screen #lg-btn { width: 100%; min-height: 52px; padding: 14px 12px;
-      border: 0; border-radius: 12px; background: #8C3B22; color: #070d0b;
+      border: 0; border-radius: 12px; background: #3D804C; color: #070d0b;
       font: 700 16px/1.4 "Golos Text", system-ui, sans-serif; cursor: pointer; box-shadow: none; }
     .auth-screen #lg-btn:hover { background: #96dfc6; }
     .auth-screen #lg-btn:disabled { opacity: .65; cursor: wait; }
     .auth-screen .lg-links { display: flex; justify-content: flex-start; flex-wrap: wrap;
       gap: 0 18px; margin-top: -4px; font-size: 13px; }
     .auth-screen .lg-links a { display: inline-flex; align-items: center; min-height: 36px;
-      color: #8C3B22; text-decoration: none; }
+      color: #3D804C; text-decoration: none; }
     .auth-screen .lg-links a:hover { text-decoration: underline; }
     .auth-screen .lg-consent { max-width: none; margin: 0; text-align: left;
       color: rgba(238,243,240,.48); font-size: 11px; line-height: 1.5; }
-    .auth-screen .lg-consent a { color: #8C3B22; }
+    .auth-screen .lg-consent a { color: #3D804C; }
     .auth-screen a:focus-visible, .auth-screen button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
     body.lg-open { overflow: hidden; }
       .auth-screen { padding: max(20px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom)); }
@@ -1439,7 +1439,7 @@
   /* ——— Маркетплейс (pane-ads): светлая медно-кремовая гамма, утв. макет 03.12 ——— */
   #pane-ads .ad-new-btn { background: var(--accent); color: #fff; border: 0; border-radius: 12px;
     font-weight: 700; font-size: 14px; padding: 12px 16px; cursor: pointer; white-space: nowrap;
-    box-shadow: 0 10px 26px -12px rgba(140,59,34,.5); }
+    box-shadow: 0 10px 26px -12px rgba(61,128,76,.5); }
   #pane-ads .ad-new-btn:hover { background: var(--accent-deep); }
   #pane-ads .ad-intro { color: var(--text-dim); font-size: 14px; line-height: 1.5; margin: 4px 0 16px; }
   #pane-ads .ad-tabs { display: flex; gap: 22px; margin: 0 0 14px; border-bottom: 1px solid var(--hair); }
@@ -1460,9 +1460,9 @@
   @media (min-width: 1100px) { #pane-ads #ads-list.ad-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   #pane-ads .ad-card { display: flex; flex-direction: column; gap: 0; margin: 0; padding: 0; min-width: 0;
     position: relative; overflow: hidden; background: var(--surface); border: 1px solid var(--hair);
-    border-radius: 16px; cursor: pointer; box-shadow: 0 2px 10px rgba(60,40,20,.04);
+    border-radius: 16px; cursor: pointer; box-shadow: 0 2px 10px rgba(22,52,34,.04);
     transition: box-shadow .2s ease, transform .2s ease; }
-  #pane-ads .ad-card:hover { box-shadow: 0 12px 30px -14px rgba(86,50,26,.22); transform: translateY(-2px); }
+  #pane-ads .ad-card:hover { box-shadow: 0 12px 30px -14px rgba(22,52,34,.22); transform: translateY(-2px); }
   #pane-ads .ad-card.cat-oil { box-shadow: inset 3px 0 0 #D9A04A; }
   #pane-ads .ad-card.cat-metal { box-shadow: inset 3px 0 0 #9A8C7A; }
   #pane-ads .ad-card.cat-pipe { box-shadow: inset 3px 0 0 #C4653A; }
@@ -1483,7 +1483,7 @@
   #pane-ads .ac-dot { width: 32px; height: 32px; border: 0; border-radius: 50%; background: rgba(255,255,255,.92); color: var(--text); font-size: 18px; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
   #pane-ads .ac-pop { position: absolute; right: 0; top: 36px; min-width: 168px; padding: 6px; border-radius: 12px;
     background: var(--surface); border: 1px solid var(--hair); display: flex; flex-direction: column;
-    box-shadow: 0 10px 28px rgba(60,40,20,.18); z-index: 6; }
+    box-shadow: 0 10px 28px rgba(22,52,34,.18); z-index: 6; }
   #pane-ads .ac-pop[hidden] { display: none; }
   #pane-ads .ac-pop button { border: 0; background: transparent; color: var(--text); text-align: left; padding: 8px 10px; border-radius: 8px; cursor: pointer; font: inherit; font-size: 13px; }
   #pane-ads .ac-pop button:hover { background: var(--accent-soft); }
@@ -1495,7 +1495,7 @@
   #pane-ads .ac-badge { align-self: flex-start; font-size: 11px; font-weight: 700; color: var(--accent);
     background: var(--accent-soft); border-radius: 999px; padding: 2px 8px; }
   #pane-ads .ac-badge.arc { color: #9A6A1E; background: rgba(176,122,30,.14); }
-  #pane-ads .ad-view { position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(40,30,20,.45); }
+  #pane-ads .ad-view { position: fixed; inset: 0; z-index: 80; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(22,52,34,.45); }
   #pane-ads .ad-view[hidden] { display: none; }
   #pane-ads .ad-view-card { width: min(520px, 100%); max-height: min(86vh, 760px); overflow: auto; padding: 18px;
     border-radius: 18px; background: var(--surface); border: 1px solid var(--hair); color: var(--text); position: relative; }
@@ -1553,7 +1553,7 @@
   @keyframes ci-spark { 0%, 100% { opacity: .25; transform: scale(.7); } 50% { opacity: 1; transform: scale(1.35); } }
   @media (prefers-reduced-motion: reduce) { #catseg .ci * { animation: none !important; } #catseg button:hover { transform: none; } }
   #cat-tip { position: fixed; z-index: 400; pointer-events: none; padding: 6px 10px; border-radius: 9px;
-    background: #0b1411; color: #eef3f0; border: 1px solid rgba(140,59,34,.35); font-size: 12.5px; font-weight: 600;
+    background: #0b1411; color: #eef3f0; border: 1px solid rgba(61,128,76,.35); font-size: 12.5px; font-weight: 600;
     white-space: nowrap; box-shadow: 0 10px 28px -10px rgba(0,0,0,.7); opacity: 0; transform: translate(-50%, 4px);
     transition: opacity .16s, transform .16s cubic-bezier(.16,1,.3,1); }
   #cat-tip.show { opacity: 1; transform: translate(-50%, 0); }
@@ -1582,6 +1582,40 @@
     html { min-height: calc(100% + env(safe-area-inset-top));
            min-height: min(100lvh, calc(100% + env(safe-area-inset-top))); }
   }
+
+  /* ——— Компактная карточка тендера «.tc» (дизайн Фаблу, ТЗ §7.3) ——— */
+  #tenders-list .card.tc, #fav-list .card.tc{
+    display:grid; grid-template-columns:24px minmax(0,1fr) auto; gap:10px;
+    align-items:start; padding:16px 10px; margin:0; border:none;
+    border-top:1px solid var(--hair); border-radius:11px; background:var(--surface);
+    box-shadow:none; cursor:pointer; transition:background .15s ease, box-shadow .15s ease; }
+  #tenders-list .card.tc:first-child, #fav-list .card.tc:first-child{ border-top:none; }
+  #tenders-list .card.tc:hover, #fav-list .card.tc:hover{
+    background:#3D804C0f; box-shadow:inset 0 0 0 1px #CFE3D5; }
+  #tenders-list .card.tc.sel, #fav-list .card.tc.sel{
+    background:var(--accent-soft); box-shadow:inset 3px 0 0 var(--accent); }
+  #tenders-list .card.tc.new, #fav-list .card.tc.new{
+    background:color-mix(in srgb, var(--accent) 6%, var(--surface)); }
+  .card.tc .tc-gavel{ width:24px; height:24px; color:var(--accent); display:flex;
+    align-items:center; justify-content:center; }
+  .card.tc .tc-gavel svg{ width:20px; height:20px; }
+  .card.tc .tc-body{ min-width:0; }
+  .card.tc .tc-title{ display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
+    overflow:hidden; font-size:13px; font-weight:700; line-height:1.4; color:var(--text); }
+  .card.tc .tc-meta{ display:block; font-size:10px; color:var(--text-dim); margin-top:3px;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .card.tc .tc-city{ display:block; font-size:10px; color:var(--text-faint); margin-top:2px; }
+  .card.tc .tc-right{ display:flex; flex-direction:column; align-items:flex-end; gap:2px;
+    text-align:right; min-width:72px; }
+  .card.tc .tc-accept{ font-size:10px; color:var(--text-dim); }
+  .card.tc .tc-deadline{ font-size:12px; font-weight:700; color:var(--accent);
+    font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .card.tc .tc-deadline.urgent{ color:var(--urgent); }
+  .card.tc .tc-right .fav{ margin-top:6px; border:none; background:transparent; cursor:pointer;
+    color:var(--text-faint); padding:2px; line-height:0; }
+  .card.tc .tc-right .fav.on{ color:var(--accent); }
+  .card.tc .new-badge{ position:absolute; top:6px; right:10px; }
+  #tenders-list .card.tc, #fav-list .card.tc{ position:relative; }
 </style>
 <style id="nf-brand-20260918">
 /* Shared turquoise brand: artwork only, no changes to header positioning/safe-area. */
@@ -1595,7 +1629,7 @@ header.app .app-name { font-weight:800; font-size:15px; line-height:1.08; letter
 header.app .app-sub { display:none; }
 @media (max-width:360px) { .brand .brand-name { font-size:13px; } }
 </style>
-<link rel="stylesheet" href="theme-copper.css?v=5">
+<link rel="stylesheet" href="theme-copper.css?v=7">
 </head>
 <body data-pane="tenders">
   <script>
@@ -1654,7 +1688,7 @@ header.app .app-sub { display:none; }
             <stop offset="0" stop-color="#9FB0BD" stop-opacity=".38"/><stop offset="1" stop-color="#9FB0BD" stop-opacity="0"/>
           </radialGradient>
           <radialGradient id="lamp" cx=".5" cy=".5" r=".5">
-            <stop offset="0" stop-color="#E9F7F6"/><stop offset=".35" stop-color="#8C3B22" stop-opacity=".9"/><stop offset="1" stop-color="#8C3B22" stop-opacity="0"/>
+            <stop offset="0" stop-color="#E9F7F6"/><stop offset=".35" stop-color="#3D804C" stop-opacity=".9"/><stop offset="1" stop-color="#3D804C" stop-opacity="0"/>
           </radialGradient>
           <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
@@ -1773,8 +1807,8 @@ header.app .app-sub { display:none; }
     }
     // цвет окна Telegram задаётся отдельно от страницы: пока здесь стоял
     // старый #070d0b, рамка Mini App была темнее и зеленее самой страницы
-    raw('web_app_set_background_color', {color:'#141B20'});
-    raw('web_app_set_header_color', {color:'#141B20'});
+    raw('web_app_set_background_color', {color:'#FFFFFF'});
+    raw('web_app_set_header_color', {color:'#FFFFFF'});
     raw('web_app_ready');
     raw('web_app_expand');
     // живой фон заставки — только на компьютере: на телефоне заставки нет
@@ -1814,9 +1848,10 @@ header.app .app-sub { display:none; }
          увела бы окно Mini App на лендинг без пути назад, поэтому там
          открываем сайт снаружи; в браузере это простой переход. -->
     <a class="app-home" href="../" aria-label="На главную страницу сайта">
+      <span class="app-emblem"><img src="emblem-original.png" width="52" height="52" alt="" decoding="async"></span>
       <div>
-        <div class="app-name">ОТХОДЫ<br>В ДОХОДЫ</div>
-        <div class="app-sub">НЕФТЕПРОДУКТЫ · МЕТАЛЛОЛОМ · ТРУБЫ · ЗАДВИЖКИ · КАБЕЛИ</div>
+        <div class="app-name">Отходы<br>в доходы</div>
+        <div class="app-sub">ПРОМЫШЛЕННЫЙ РЫНОК</div>
       </div>
     </a>
   </header>
@@ -1984,6 +2019,11 @@ header.app .app-sub { display:none; }
       <div class="pane-head"><h2>Избранное</h2><span class="count" id="fav-count"></span></div>
       <div id="fav-list"></div>
     </section>
+    <section class="pane" id="pane-invite">
+      <div class="pane-head"><h2>Приглашайте друзей</h2></div>
+      <div class="ehint" id="invite-intro" style="margin-bottom:14px">Делитесь ссылкой — когда приглашённый оформит подписку, вам на кошелёк вернётся <b>10%</b> с каждой его оплаты. А приглашённому за ваш код — <b>7 дней</b> бесплатного периода вместо трёх. Деньги кошелька можно тратить на свой тариф.</div>
+      <!-- сюда во время загрузки переезжают #wallet-group и #ref-group (были в «Настройках») -->
+    </section>
     <section class="pane" id="pane-profile">
       <div class="pane-head"><h2>Настройки</h2></div>
       <button id="share-btn" class="sharebtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Поделиться приложением</button>
@@ -2148,6 +2188,7 @@ header.app .app-sub { display:none; }
       <button class="tab-plus" id="label-new" type="button" title="Новая подборка" aria-label="Новая подборка">＋</button>
     </div>
     <div class="tab-subs" id="tab-subs"></div>
+    <button data-tab="invite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8S10.5 3 8 3a2.5 2.5 0 0 0 0 5h4zM12 8s1.5-5 4-5a2.5 2.5 0 0 1 0 5h-4z"/></svg>Пригласить</button>
     <button data-tab="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9c.3.6.9 1 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>Настройки</button>
     <button type="button" id="prof-logout"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M9 6H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h3"/><path d="M15 16l4-4-4-4M19 12H9"/></svg>Выход</button>
   </nav>
@@ -2252,9 +2293,9 @@ try {
     try { tg.ready(); } catch(_){}
     try { tg.expand(); } catch(_){}
     // окно Telegram в нашу кремово-медную гамму (шапка/фон/нижняя панель)
-    try { if (tg.setHeaderColor) tg.setHeaderColor('#F6F2EB'); } catch(_){}
-    try { if (tg.setBackgroundColor) tg.setBackgroundColor('#FAF9F6'); } catch(_){}
-    try { if (tg.setBottomBarColor) tg.setBottomBarColor('#FAF9F6'); } catch(_){}
+    try { if (tg.setHeaderColor) tg.setHeaderColor('#FFFFFF'); } catch(_){}
+    try { if (tg.setBackgroundColor) tg.setBackgroundColor('#FFFFFF'); } catch(_){}
+    try { if (tg.setBottomBarColor) tg.setBottomBarColor('#FFFFFF'); } catch(_){}
     try {
       applyTheme(); tg.onEvent('themeChanged', applyTheme);
     } catch(_){}
@@ -2338,12 +2379,10 @@ function card(t){
   const favCls=on?(hot?' fav-hot':' fav-mark'):'';
   const cd=hot?`<span class="dleft">${dLeft===0?'сегодня последний день':'осталось '+dLeft+' '+plural(dLeft,'день','дня','дней')}</span>`:'';
   const city=cityOf(t);
-  return `<article class="card${nw?' new':''}${favCls}" data-key="${kk}">${nw?'<span class="new-badge">Новый</span>':''}<div class="c-top"><span class="chip">${escH(t.site_title||PLATFORMS[t.site]||t.site)}</span>${also}${cd}<span class="deadline ${dl.cls}"><span class="dot"></span>${dl.txt}</span></div>
-  <h3>${escH(cleanTitle(t.title))}</h3>
-  ${city?`<div class="city"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>Вывоз: ${escH(city)}</div>`:''}
-  ${t.volume?`<div class="vol">📦 ${escH(t.volume)}</div>`:''}
-  ${t.seller?`<div class="seller"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>${escH(t.seller)}</div>`:''}
-  <div class="c-foot">${price?`<span class="price">${escH(price)}</span>`:'<span class="price none">Цена не указана</span>'}<span class="c-act"><button class="fav ${on?'on':''}" title="В избранное" data-k="${kk}">${heart(on)}</button><a class="iact" title="Открыть на площадке" href="${safeUrl(t.url)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M9 7h8v8"/></svg></a><button class="iact send-btn" title="На почту" data-send="${encodeURIComponent(key(t))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></button></span></div></article>`;
+  // Компактная карточка-«молоток» (ТЗ §7.3): слева молоток, по центру название +
+  // площадка·объём + город отгрузки, справа «Приём заявок» + срок и избранное.
+  // Цена, продавец, регион, документы, переход — в правой панели (openTender).
+  return `<article class="card tc${nw?' new':''}${favCls}" data-key="${kk}">${nw?'<span class="new-badge">Новый</span>':''}<span class="tc-gavel" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m13 3 8 8M11 5l8 8M12 4 6 10l7 7 6-6M5 11l7 7M10 14l-7 7M14 21h8"/></svg></span><div class="tc-body"><strong class="tc-title">${escH(cleanTitle(t.title))}</strong><small class="tc-meta">${escH(t.site_title||PLATFORMS[t.site]||t.site)}${t.volume?' · '+escH(t.volume):''}</small><small class="tc-city">Город отгрузки: ${t.city?escH(t.city):'не указан'}</small></div><div class="tc-right"><small class="tc-accept">Приём заявок</small><span class="tc-deadline ${dl.cls}">${dl.txt}</span><button class="fav ${on?'on':''}" title="В избранное" data-k="${kk}">${heart(on)}</button></div></article>`;
 }
 // модалка тендера: краткое описание + Перейти / Отправить документы
 let _modalT=null;
@@ -4500,6 +4539,10 @@ renderInstallHelp();
 // сверить недавно завершённую оплату (вебхук мог опоздать), затем показать статус
 api('/api/pay/status',{}).catch(function(){}).then(function(){ loadSubscription(); });
 loadBilling().then(billRefFromLink);
+// реферал — в свой раздел «Пригласить» (виднее, чем в глубине «Настроек»);
+// переносим сами узлы (id и обработчики сохраняются), данные грузит loadBilling
+(function(){ var pv=document.getElementById('pane-invite'); if(!pv) return;
+  ['wallet-group','ref-group'].forEach(function(id){ var el=document.getElementById(id); if(el) pv.appendChild(el); }); })();
 loadPlatforms().then(function(){ try{ lbPaintSites(); }catch(_){} });
 notesLoad();
 tgState();
