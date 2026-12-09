@@ -103,3 +103,16 @@
   .header nav#main-nav button:hover,.header nav#main-nav a:hover{background:#f1f6ee}
   .header nav#main-nav .nav-cab-m{display:block;margin-top:6px;background:#3D804C;color:#fff;text-align:center;font-weight:700}
 }
+
+/* --- Центрирование заголовков секций (как первый экран) + узкая карточка надёжности --- */
+#trust>.card-eyebrow,#trust>.check-h2,#trust>.verif-lead,
+#reviews>.card-eyebrow,#reviews>#reviews-title{display:block;text-align:center;margin-left:auto;margin-right:auto}
+#trust>.verif-lead{max-width:680px}
+#reviews .review-switcher{justify-content:center}
+.check-card{max-width:800px;margin-left:auto;margin-right:auto}
+.check-main{grid-template-columns:1.3fr 1fr}
+.check-left{padding:24px 26px}
+.check-right{padding:24px 20px 26px}
+.dossier-rows .d-row{padding:13px 2px}
+#pricing .pricing-heading{flex-direction:column;align-items:center;text-align:center;gap:12px}
+#pricing .pricing-heading>div{display:flex;flex-direction:column;align-items:center}
