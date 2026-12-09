@@ -117,3 +117,7 @@ body.nav-collapsed .app-emblem, nav.tabbar.collapsed .app-emblem{ display:inline
   nav.tabbar .tabpill::after{ display:none; }
   nav.tabbar #prof-logout{ color:var(--text-dim); }
 }
+
+/* карточки тарифов в кабинете — подсветка при наведении (запрос 09.12) */
+.tariff{ transition:background .15s ease, box-shadow .18s ease, transform .15s ease; }
+.tariff:hover{ box-shadow:0 0 0 1px rgba(255,255,255,.55), 0 10px 22px -8px rgba(20,50,30,.4); transform:translateY(-1px); }
