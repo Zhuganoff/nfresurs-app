@@ -125,6 +125,7 @@ body{background:radial-gradient(ellipse 65% 530px at 6% 0%,#FFF3CD78,transparent
    не затрагивается, всё только в .m-* и @media(max-width:760px).
    ====================================================================== */
 .m-only{display:none}
+.hero-cta-m{display:none!important}             /* .button (a.button) перебивает .m-only — гасим адресно */
 .m-burger{display:none}
 .m-collapse-header{display:none}               /* инжектится всегда, но виден только на телефоне */
 html,body{touch-action:manipulation}          /* §6/§42: без случайного double-tap zoom */
@@ -166,7 +167,7 @@ html,body{touch-action:manipulation}          /* §6/§42: без случайн
   .reference-hero .hero-text{width:100%;padding:18px 16px 16px;background:linear-gradient(180deg,#ffffffe8 0%,#ffffffe8 62%,#ffffff85 100%)}
   .reference-hero h1{font-size:clamp(28px,8vw,34px);margin-bottom:8px}
   .hero-sub-m{font-size:16px;line-height:1.4;color:#41513f;margin:0 0 14px}
-  .hero-cta-m{display:flex;width:100%;min-height:48px;margin:0}
+  .hero-cta-m{display:flex!important;width:100%;min-height:48px;margin:0}
   .hero-trial-m{display:block;text-align:center;font-size:13px;color:#6b7a6f;margin-top:8px}
 
   /* ——— Направления 2+3 ——— */
