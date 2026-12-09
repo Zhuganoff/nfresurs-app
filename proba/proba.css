@@ -30,8 +30,10 @@
 }
 
 /* --- §4 Проверка продавца: чистая демо-справка о контрагенте (без иконок-квадратов) --- */
-.verif-lead{max-width:760px;margin:10px 0 22px;font-size:16px;line-height:1.5;color:#51635a}
-.dossier{max-width:640px;background:#fff;border:1px solid #DDE6D7;border-radius:16px;padding:6px 24px 18px;box-shadow:0 14px 40px -26px rgba(20,50,30,.3)}
+.verif-lead{max-width:860px;margin:10px 0 24px;font-size:16px;line-height:1.55;color:#51635a}
+.check-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:stretch}
+.check-grid>.dossier,.check-grid>.reputation-glass{margin:0;height:100%;box-sizing:border-box}
+.dossier{background:#fff;border:1px solid #DDE6D7;border-radius:16px;padding:6px 24px 18px;box-shadow:0 14px 40px -26px rgba(20,50,30,.3)}
 .dossier-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 12px;border-bottom:1px solid #EDF1E8;flex-wrap:wrap}
 .dossier-name strong{font-size:17px;color:#2D4231;letter-spacing:-.2px}
 .dossier-name span{margin-left:10px;font-size:13px;color:#8A948C}
@@ -43,6 +45,9 @@
 .dossier-rows dd{margin:0;font-size:14.5px;line-height:1.4;color:#2D4231}
 .dossier-rows .d-yes{margin-left:8px;font-style:normal;font-size:12px;color:#2f7d44;vertical-align:1px}
 .dossier-note{margin:14px 0 0;font-size:12.5px;line-height:1.5;color:#9aa49c}
+@media(max-width:860px){
+  .check-grid{grid-template-columns:1fr;gap:16px}
+}
 @media(max-width:760px){
   .dossier{padding:4px 16px 16px}
   .dossier-rows .d-row{grid-template-columns:116px 1fr;gap:12px}
