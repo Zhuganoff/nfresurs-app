@@ -1631,7 +1631,7 @@ header.app .app-name { font-weight:800; font-size:15px; line-height:1.08; letter
 header.app .app-sub { display:none; }
 @media (max-width:360px) { .brand .brand-name { font-size:13px; } }
 </style>
-<link rel="stylesheet" href="theme-copper.css?v=15">
+<link rel="stylesheet" href="theme-copper.css?v=16">
 </head>
 <body data-pane="tenders">
   <script>
@@ -2685,7 +2685,7 @@ function renderSimilar(t){
   }).join('');
 }
 var _detCache={};
-var SHIP_RE=/отгруз|вывоз|погруз|самовывоз|поставк|логист|оплат|ндс|задаток|обеспеч|\bшаг\b|комисс|осмотр|контакт|телефон|почт|e-?mail|начал|заверш|\bторг|приём|прием|подач|заяв|участ|требован|срок/i;
+var SHIP_RE=/отгруз|вывоз|погруз|самовывоз|поставк|доставк|логист|оплат|ндс|задаток|обеспеч|\bшаг\b|комисс|осмотр|контакт|телефон|почт|e-?mail|начал|заверш|\bторг|приём|прием|подач|заяв|участ|требован|срок/i;
 function renderDetails(t){
   var aEl=document.getElementById('modal-about'), sEl=document.getElementById('modal-ship'); if(!aEl||!sEl) return;
   var k=t.site+':'+t.number;
@@ -2874,10 +2874,12 @@ document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ if(docume
     function close(){ menu.hidden=true; btn.setAttribute('aria-expanded','false'); document.removeEventListener('click',onDoc,true); document.removeEventListener('keydown',onKey,true); }
     function onDoc(e){ if(!menu.contains(e.target) && e.target!==btn && !btn.contains(e.target)) close(); }
     function onKey(e){ if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); close(); btn.focus(); } }
-    function open(){ menu.hidden=false; btn.setAttribute('aria-expanded','true');
-      var r=btn.getBoundingClientRect(), mw=menu.offsetWidth, mh=menu.offsetHeight;
-      var left=Math.min(r.left, window.innerWidth-mw-8); var top=r.bottom+6; if(top+mh>window.innerHeight-8) top=r.top-mh-6;
-      menu.style.left=Math.max(8,left)+'px'; menu.style.top=Math.max(8,top)+'px';
+    function open(){ menu.style.visibility='hidden'; menu.style.left='-9999px'; menu.style.top='0px'; menu.hidden=false;
+      var mw=menu.offsetWidth, mh=menu.offsetHeight, r=btn.getBoundingClientRect();
+      var left=Math.min(r.right-mw, window.innerWidth-mw-8); left=Math.max(8,left);
+      var top=r.bottom+6; if(top+mh>window.innerHeight-8) top=Math.max(8,r.top-mh-6);
+      menu.style.left=left+'px'; menu.style.top=top+'px'; menu.style.visibility='';
+      btn.setAttribute('aria-expanded','true');
       setTimeout(function(){ document.addEventListener('click',onDoc,true); document.addEventListener('keydown',onKey,true); },0);
     }
     btn.addEventListener('click', function(e){ e.stopPropagation(); if(menu.hidden) open(); else close(); });
