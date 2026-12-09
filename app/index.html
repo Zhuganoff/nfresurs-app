@@ -1587,7 +1587,7 @@
 
   /* ——— Компактная карточка тендера «.tc» (дизайн Фаблу, ТЗ §7.3) ——— */
   #tenders-list .card.tc, #fav-list .card.tc{
-    display:grid; grid-template-columns:24px minmax(0,1fr) auto; gap:10px;
+    display:grid; grid-template-columns:24px minmax(0,1fr); gap:10px;
     align-items:start; padding:16px 10px; margin:0; border:none;
     border-top:1px solid var(--hair); border-radius:11px; background:var(--surface);
     box-shadow:none; cursor:pointer; transition:background .15s ease, box-shadow .15s ease; }
@@ -1602,21 +1602,24 @@
     align-items:center; justify-content:center; }
   .card.tc .tc-gavel svg{ width:20px; height:20px; }
   .card.tc .tc-body{ min-width:0; }
+  /* строка заголовка: название (до 2 строк) + сердце справа вверху (§23) */
+  .card.tc .tc-head{ display:flex; align-items:flex-start; justify-content:space-between; gap:8px; }
   .card.tc .tc-title{ display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
-    overflow:hidden; font-size:13px; font-weight:700; line-height:1.4; color:var(--text); }
+    overflow:hidden; font-size:13px; font-weight:700; line-height:1.4; color:var(--text); min-width:0; }
+  .card.tc .tc-head-r{ display:flex; align-items:center; gap:6px; flex:0 0 auto; }
+  .card.tc .tc-head-r .fav{ border:none; background:transparent; cursor:pointer;
+    color:var(--text-faint); padding:2px; line-height:0; }
+  .card.tc .tc-head-r .fav.on{ color:var(--accent); }
   .card.tc .tc-meta{ display:block; font-size:10px; color:var(--text-dim); margin-top:3px;
     white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .card.tc .tc-city{ display:block; font-size:10px; color:var(--text-faint); margin-top:2px; }
-  .card.tc .tc-right{ display:flex; flex-direction:column; align-items:flex-end; gap:2px;
-    text-align:right; min-width:72px; }
-  .card.tc .tc-accept{ font-size:10px; color:var(--text-dim); }
-  .card.tc .tc-deadline{ font-size:12px; font-weight:700; color:var(--accent);
+  /* нижняя строка: город слева + срок справа; срок больше не отнимает ширину у названия */
+  .card.tc .tc-foot{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-top:5px; }
+  .card.tc .tc-city{ font-size:10px; color:var(--text-faint); min-width:0; overflow:hidden;
+    text-overflow:ellipsis; white-space:nowrap; }
+  .card.tc .tc-deadline{ font-size:11.5px; font-weight:700; color:var(--accent); flex:0 0 auto;
     font-variant-numeric:tabular-nums; white-space:nowrap; }
   .card.tc .tc-deadline.urgent{ color:var(--urgent); }
-  .card.tc .tc-right .fav{ margin-top:6px; border:none; background:transparent; cursor:pointer;
-    color:var(--text-faint); padding:2px; line-height:0; }
-  .card.tc .tc-right .fav.on{ color:var(--accent); }
-  .card.tc .new-badge{ position:absolute; top:6px; right:10px; }
+  .card.tc .new-badge{ position:static; flex:0 0 auto; }
   #tenders-list .card.tc, #fav-list .card.tc{ position:relative; }
 </style>
 <style id="nf-brand-20260918">
@@ -1631,7 +1634,7 @@ header.app .app-name { font-weight:800; font-size:15px; line-height:1.08; letter
 header.app .app-sub { display:none; }
 @media (max-width:360px) { .brand .brand-name { font-size:13px; } }
 </style>
-<link rel="stylesheet" href="theme-copper.css?v=23">
+<link rel="stylesheet" href="theme-copper.css?v=24">
 </head>
 <body data-pane="tenders">
   <script>
@@ -1871,6 +1874,7 @@ header.app .app-sub { display:none; }
           <button data-cat="valve" aria-label="Задвижки" data-tip="Задвижки"><svg class="ci ci-valve" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="wheel"><circle cx="12" cy="5.2" r="3.2"/><path d="M12 2v6.4M8.8 5.2h6.4"/></g><path d="M12 8.4v3.2"/><rect x="2.5" y="12.5" width="3.5" height="7" rx="1"/><rect x="18" y="12.5" width="3.5" height="7" rx="1"/><path d="M6 14h12v4H6z"/></svg><span class="cs-l">Задвижки</span></button>
           <button data-cat="cable" aria-label="Кабели" data-tip="Кабели"><svg class="ci ci-cable" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3v3.5M19 3v3.5M13 6.5h8v3a4 4 0 0 1-8 0z"/><path class="wire" d="M17 13.5v2.5c0 2.5-2.2 4.5-5 4.5H3"/><circle class="spark" cx="3" cy="20.5" r="1.2" fill="currentColor" stroke="none"/></svg><span class="cs-l">Кабели</span></button>
         </div>
+        <div class="cat-current" id="cat-current">Нефтепродукты</div>
         <div class="toolbar">
           <input id="search" class="search" type="search" placeholder="Поиск по названию…" autocomplete="off">
           <button id="filters-btn" class="filters-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 5h18M6 12h12M10 19h4"/></svg>Фильтры</button>
@@ -2577,7 +2581,7 @@ function card(t){
   // Компактная карточка-«молоток» (ТЗ §7.3): слева молоток, по центру название +
   // площадка·объём + город отгрузки, справа «Приём заявок» + срок и избранное.
   // Цена, продавец, регион, документы, переход — в правой панели (openTender).
-  return `<article class="card tc${nw?' new':''}${favCls}" data-key="${kk}">${nw?'<span class="new-badge">Новый</span>':''}<span class="tc-gavel" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m13 3 8 8M11 5l8 8M12 4 6 10l7 7 6-6M5 11l7 7M10 14l-7 7M14 21h8"/></svg></span><div class="tc-body"><strong class="tc-title">${escH(cleanTitle(t.title))}</strong><small class="tc-meta">${escH(t.site_title||PLATFORMS[t.site]||t.site)}${t.volume?' · '+escH(t.volume):''}</small><small class="tc-city">Город отгрузки: ${t.city?escH(t.city):'не указан'}</small></div><div class="tc-right"><small class="tc-accept">Приём заявок</small><span class="tc-deadline ${dl.cls}">${dl.txt}</span><button class="fav ${on?'on':''}" title="В избранное" data-k="${kk}">${heart(on)}</button></div></article>`;
+  return `<article class="card tc${nw?' new':''}${favCls}" data-key="${kk}"><span class="tc-gavel" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m13 3 8 8M11 5l8 8M12 4 6 10l7 7 6-6M5 11l7 7M10 14l-7 7M14 21h8"/></svg></span><div class="tc-body"><div class="tc-head"><strong class="tc-title">${escH(cleanTitle(t.title))}</strong><span class="tc-head-r">${nw?'<span class="new-badge">Новый</span>':''}<button class="fav ${on?'on':''}" title="В избранное" data-k="${kk}">${heart(on)}</button></span></div><small class="tc-meta">${escH(t.site_title||PLATFORMS[t.site]||t.site)}${t.volume?' · '+escH(t.volume):''}</small><div class="tc-foot"><small class="tc-city">Город отгрузки: ${t.city?escH(t.city):'не указан'}</small><span class="tc-deadline ${dl.cls}">${dl.txt}</span></div></div></article>`;
 }
 // модалка тендера: краткое описание + Перейти / Отправить документы
 let _modalT=null;
@@ -3569,7 +3573,9 @@ document.addEventListener('click',e=>{
     saveFavs(); favToggleServer(k, включаем); if(tg&&tg.HapticFeedback)tg.HapticFeedback.selectionChanged(); var mf=document.getElementById('modal-fav'),isf=favs.has(k); mf.innerHTML=heart(isf); mf.classList.toggle('on',isf); render(); return; }
   if(e.target.closest('#f-reset')){ resetFilters(); return; }
   var cseg=e.target.closest('#catseg button');
-  if(cseg){ FILT.cat=cseg.dataset.cat; document.querySelectorAll('#catseg button').forEach(function(b){b.classList.toggle('on',b===cseg);}); document.querySelector('main').scrollTop=0; render(); return; }
+  if(cseg){ FILT.cat=cseg.dataset.cat; document.querySelectorAll('#catseg button').forEach(function(b){b.classList.toggle('on',b===cseg);});
+    var cc=document.getElementById('cat-current'); if(cc) cc.textContent=cseg.getAttribute('aria-label')||'';
+    document.querySelector('main').scrollTop=0; render(); return; }
   if(e.target.closest('#adf-reset')){
     ADFILT={region:'', q:'', cat:'', status:'', sort: ADTAB==='mine'?'new':'new'};
     var q=document.getElementById('ad-q'); if(q) q.value='';

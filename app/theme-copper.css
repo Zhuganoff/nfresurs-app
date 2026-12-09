@@ -174,9 +174,10 @@ body.nav-collapsed header.app{ flex-direction:column; align-items:center; gap:10
 
 /* Счётчик Избранного: в развёрнутом — справа строки (как раньше); в свёрнутом — в углу сердца, виден */
 nav.tabbar button{ position:relative; }
-body.nav-collapsed nav.tabbar .badge{ display:flex !important; position:absolute; top:7px; right:16px;
+body.nav-collapsed nav.tabbar .badge{ display:flex !important; position:absolute; top:3px; right:6px;
   left:auto; margin:0; order:0; min-width:16px; height:16px; padding:0 4px; font-size:10px;
-  align-items:center; justify-content:center; box-shadow:0 0 0 2px var(--panel,#fff); }
+  align-items:center; justify-content:center; box-shadow:0 0 0 2px var(--surface); }
+:root[data-theme="dark"] body.nav-collapsed nav.tabbar .badge{ box-shadow:0 0 0 2px #202124; }
 
 /* «Подборки» — стрелка раскрытия списка подборок */
 .tab-caret{ flex:0 0 auto; width:30px; display:inline-flex; align-items:center; justify-content:center;
@@ -465,6 +466,14 @@ body:not(.in-telegram) #modal-share{ display:none !important; }
 .sim-chev{ width:18px; height:18px; color:var(--text-faint); transition:transform .2s ease; flex:0 0 auto; }
 .sim-toggle[aria-expanded="true"] .sim-chev{ transform:rotate(180deg); }
 .sim-list{ margin-top:10px; }
+
+/* направления: пять равных иконок в один ряд + подпись выбранной под рядом (§3/§22) */
+#catseg{ display:flex !important; gap:8px; overflow:visible !important; }
+#catseg button{ flex:1 1 0 !important; min-width:0; height:44px; padding:0 !important; border-radius:12px; }
+#catseg button .cs-l{ display:none !important; }
+#catseg button.on{ padding:0 !important; box-shadow:0 6px 18px -8px var(--accent); }
+.cat-current{ margin:2px 0 12px; display:inline-flex; align-items:center; padding:6px 14px;
+  border-radius:999px; background:var(--accent); color:#fff; font-size:13px; font-weight:600; }
 .modal-card .det-k{ padding:9px 16px; font-size:13.5px; color:var(--text-dim); }
 .modal-card .det-v{ padding:9px 16px; font-size:14px; color:var(--text); overflow-wrap:anywhere; }
 .modal-card .det-row:nth-child(odd){ background:var(--surface-2); }
@@ -516,13 +525,19 @@ body:not(.in-telegram) #modal-share{ display:none !important; }
     align-items:center; column-gap:4px; height:44px; }
   body:not(.nav-collapsed) nav.tabbar .tab-row > button[data-tab="labels"]{
     height:44px; display:flex; align-items:center; }
-  nav.tabbar .tab-plus, nav.tabbar .tab-caret{
+  body:not(.nav-collapsed) nav.tabbar .tab-plus, body:not(.nav-collapsed) nav.tabbar .tab-caret{
     width:32px !important; height:32px !important; display:grid !important;
     place-items:center; padding:0 !important; box-sizing:border-box; border-radius:10px;
     background:none; border:none; cursor:pointer; }
   nav.tabbar .tab-plus svg, nav.tabbar .tab-caret svg{
     width:18px !important; height:18px !important; display:block; }
   nav.tabbar #labels-caret svg{ transform-origin:center; }
+  /* свёрнуто: «+» и стрелка убраны совсем, у «Подборок» одна центрированная бирка (§5) */
+  body.nav-collapsed nav.tabbar .tab-plus,
+  body.nav-collapsed nav.tabbar .tab-caret,
+  body.nav-collapsed nav.tabbar #labels-caret{ display:none !important; }
+  body.nav-collapsed nav.tabbar .tab-row{ justify-content:center !important; }
+  body.nav-collapsed nav.tabbar .tab-row > button[data-tab="labels"]{ justify-content:center !important; width:auto !important; }
 }
 
 
