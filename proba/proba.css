@@ -29,27 +29,59 @@
   .pricing-included ul{grid-template-columns:1fr;gap:9px}
 }
 
-/* --- §4 Проверка продавца: чистая демо-справка о контрагенте (без иконок-квадратов) --- */
-.verif-lead{max-width:860px;margin:10px 0 24px;font-size:16px;line-height:1.55;color:#51635a}
-.check-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:stretch}
-.check-grid>.dossier,.check-grid>.reputation-glass{margin:0;height:100%;box-sizing:border-box}
-.dossier{background:#fff;border:1px solid #DDE6D7;border-radius:16px;padding:6px 24px 18px;box-shadow:0 14px 40px -26px rgba(20,50,30,.3)}
-.dossier-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 12px;border-bottom:1px solid #EDF1E8;flex-wrap:wrap}
-.dossier-name strong{font-size:17px;color:#2D4231;letter-spacing:-.2px}
-.dossier-name span{margin-left:10px;font-size:13px;color:#8A948C}
-.dossier-demo{font-size:10.5px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;color:#99794a;background:#FBF3E3;border:1px solid #ECDCBE;border-radius:999px;padding:4px 10px}
-.dossier-rows{margin:0;padding:0}
-.dossier-rows .d-row{display:grid;grid-template-columns:140px 1fr;gap:16px;align-items:baseline;padding:11px 0;border-bottom:1px solid #F1F4EE}
+/* --- §4 Проверка продавца: единая карточка по эталону (09.12) --- */
+.check-h2{margin:0 0 8px}
+.verif-lead{max-width:720px;margin:0 0 26px;font-size:17px;line-height:1.55;color:#51635a}
+.check-card{background:#fff;border:1px solid #E3E9DE;border-radius:24px;overflow:hidden;box-shadow:0 22px 54px -30px rgba(20,50,30,.35)}
+.check-main{display:grid;grid-template-columns:1.45fr 1fr}
+.check-left{padding:26px 32px}
+.check-right{padding:26px 24px 30px;background:#F3F8F2;border-left:1px solid #E6EDE2;display:flex;flex-direction:column;align-items:center;text-align:center}
+/* шапка слева */
+.dossier-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dossier-name{font-size:30px;font-weight:800;color:#1f2b22;letter-spacing:-.6px;line-height:1.1}
+.dossier-demo{flex:0 0 auto;font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#9a7a3f;background:#F6E8C8;border:1px solid #ECD9AE;border-radius:999px;padding:6px 15px}
+.dossier-inn{margin:7px 0 16px;font-size:16px;color:#9aa49c;letter-spacing:1px}
+/* строки справки */
+.dossier-rows{margin:0;padding:0;border-top:1px solid #EEF2EA}
+.dossier-rows .d-row{display:grid;grid-template-columns:190px 1fr;gap:16px;align-items:center;padding:15px 2px;border-bottom:1px solid #EEF2EA}
 .dossier-rows .d-row:last-child{border-bottom:0}
-.dossier-rows dt{font-size:13.5px;font-weight:600;color:#6E7D71}
-.dossier-rows dd{margin:0;font-size:14.5px;line-height:1.4;color:#2D4231}
-.dossier-rows .d-yes{margin-left:8px;font-style:normal;font-size:12px;color:#2f7d44;vertical-align:1px}
-.dossier-note{margin:14px 0 0;font-size:12.5px;line-height:1.5;color:#9aa49c}
+.dossier-rows dt{font-size:17px;font-weight:700;color:#2a382d}
+.dossier-rows dd{margin:0;font-size:17px;color:#2a382d;display:flex;align-items:center;gap:9px}
+.dossier-rows .d-yes{font-style:normal;color:#2f9e44;font-size:18px;font-weight:700;line-height:1}
+/* правая колонка — спидометр */
+.check-right h3{margin:0 0 10px;font-size:25px;font-weight:800;color:#1f2b22;letter-spacing:-.3px}
+.check-right .rating-gauge{width:240px;max-width:100%;margin:4px auto 0}
+.check-right .rating-gauge svg{width:100%;height:auto;display:block;overflow:visible}
+.check-right .gauge-track{stroke:#E7EAE2;stroke-width:12;fill:none;stroke-linecap:round}
+.check-right .gauge-band{stroke:url(#rating-gradient);stroke-width:12;fill:none;stroke-linecap:round}
+.check-right .gauge-ticks path{stroke:#BFC8BB;stroke-width:2;fill:none;stroke-linecap:round}
+.check-right .gauge-needle path{fill:#2a382d}
+.check-right .gauge-needle circle{fill:#2a382d;stroke:#fff;stroke-width:2}
+.rating-gauge .gauge-value,.rating-gauge .gauge-limit{display:none}
+.rating-gauge #rating-start{stop-color:#E6C34A!important}
+.rating-gauge #rating-end{stop-color:#3DA13F!important}
+.score-big{margin-top:-4px;font-size:54px;font-weight:800;color:#1f2b22;line-height:1;letter-spacing:-1.5px}
+.score-big span{font-size:30px;font-weight:600;color:#9aa49c;margin-left:6px}
+.score-label{margin-top:8px;font-size:19px;font-weight:700;color:#2f9e44}
+.score-upd{margin-top:5px;font-size:15px;color:#9aa49c}
+.rating-demo[hidden]{display:none}
+/* нижняя плашка */
+.check-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 32px;border-top:1px solid #EEF2EA;background:#fff}
+.check-src{font-size:14.5px;color:#8A948C}
+.check-links{display:flex;gap:28px;flex-wrap:wrap}
+.check-links a{font-size:15px;font-weight:600;color:#2f7d44;text-decoration:none;white-space:nowrap}
+.check-links a:hover{text-decoration:underline}
+.check-demo-cap{margin:14px 0 0;font-size:14px;color:#9aa49c}
 @media(max-width:860px){
-  .check-grid{grid-template-columns:1fr;gap:16px}
+  .check-main{grid-template-columns:1fr}
+  .check-right{border-left:0;border-top:1px solid #E6EDE2}
 }
-@media(max-width:760px){
-  .dossier{padding:4px 16px 16px}
-  .dossier-rows .d-row{grid-template-columns:116px 1fr;gap:12px}
-  .dossier-rows dd{font-size:14px}
+@media(max-width:600px){
+  .dossier-name{font-size:24px}
+  .dossier-rows .d-row{grid-template-columns:120px 1fr;gap:10px;padding:12px 0}
+  .dossier-rows dt,.dossier-rows dd{font-size:15px}
+  .check-left{padding:20px}
+  .check-foot{padding:14px 20px;gap:8px}
+  .check-links{gap:16px}
+  .score-big{font-size:46px}
 }
