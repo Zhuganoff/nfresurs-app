@@ -99,22 +99,13 @@ header.app .app-sub{ display:block !important; text-transform:uppercase; letter-
 /* в свёрнутом меню эмблема остаётся видимой (ТЗ §7.2) */
 body.nav-collapsed .app-emblem, nav.tabbar.collapsed .app-emblem{ display:inline-flex !important; }
 
-/* ——— мобильная нижняя навигация под Фаблу (ТЗ §8): единый зелёный,
-       мягкий пилюля-индикатор, без неонового свечения и бегущего блика ——— */
+/* ——— мобильная нижняя навигация (ТЗ Fablu «Меню.html», §1–4): стеклянная
+       капсула + подвижная линза по теме приложения — всё оформление и
+       геометрию ведут инлайновые правила index.html. Здесь ничего не
+       переопределяем, чтобы не перебивать стекло линзы (ties выигрывает
+       эта таблица, т.к. грузится позже). Остаётся только то, что не трогает
+       материал меню. ——— */
 @media (max-width:1023px){
-  nav.tabbar button[data-tab="tenders"],
-  nav.tabbar button[data-tab="fav"],
-  nav.tabbar button[data-tab="ads"],
-  nav.tabbar button[data-tab="labels"],
-  nav.tabbar button[data-tab="invite"],
-  nav.tabbar button[data-tab="profile"]{ --tab-c: var(--accent); --pill-c: var(--accent); }
-  nav.tabbar{ border-top:1px solid var(--hair); }
-  nav.tabbar button.active{ color:var(--accent); }
-  nav.tabbar button.active svg{ filter:none; }
-  nav.tabbar .tabpill{ background:var(--accent-soft);
-    border:1px solid color-mix(in srgb, var(--accent) 28%, transparent);
-    -webkit-backdrop-filter:none; backdrop-filter:none; box-shadow:none; }
-  nav.tabbar .tabpill::after{ display:none; }
   nav.tabbar #prof-logout{ color:var(--text-dim); }
 }
 
@@ -307,13 +298,16 @@ nav.tabbar .tab-sub .lb-dot{ width:8px !important; height:8px !important; border
 :root[data-theme="dark"] body{ background:var(--app-bg) !important; color:var(--text); }
 :root[data-theme="dark"] main{ background:var(--app-bg2); }
 /* меню — плоский графит вместо кремово-зелёного градиента */
-:root[data-theme="dark"] header.app,
-:root[data-theme="dark"] nav.tabbar{ background:#202124 !important; }
-:root[data-theme="dark"] nav.tabbar{ border-right-color:var(--hair); }
+:root[data-theme="dark"] header.app{ background:#202124 !important; }
 :root[data-theme="dark"] header.app .app-name{ color:#ECEDEF !important; -webkit-text-fill-color:#ECEDEF !important; }
-/* активный пункт/категория — зелёный остаётся */
-:root[data-theme="dark"] nav.tabbar button.active{ background:var(--accent) !important; color:#fff !important; box-shadow:none !important; }
-:root[data-theme="dark"] nav.tabbar button.active svg{ color:#fff !important; }
+/* nav.tabbar в тёмной теме: графит + зелёный активный пункт — ТОЛЬКО для
+   десктопного сайдбара. На мобиле нижнее меню — стеклянная капсула с линзой
+   (index.html, §3 ТЗ): здесь его фон и активный цвет НЕ переопределяем. */
+@media (min-width:1024px){
+  :root[data-theme="dark"] nav.tabbar{ background:#202124 !important; border-right-color:var(--hair); }
+  :root[data-theme="dark"] nav.tabbar button.active{ background:var(--accent) !important; color:#fff !important; box-shadow:none !important; }
+  :root[data-theme="dark"] nav.tabbar button.active svg{ color:#fff !important; }
+}
 /* карточки, таблицы, секции — серые поверхности */
 :root[data-theme="dark"] .card,
 :root[data-theme="dark"] #tenders-list,
