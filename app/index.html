@@ -2,6 +2,8 @@
 <html lang="ru" data-theme="light">
 <head>
 <meta charset="utf-8">
+<script>/* ранняя установка темы до отрисовки — без белой вспышки при тёмной теме */
+(function(){try{var t=localStorage.getItem('theme')||'auto';var d=(t==='dark')||(t!=='light'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',d?'dark':'light');}catch(_){}})();</script>
 <title>Отходы в доходы — приложение</title>
 <!-- превью ссылки в Telegram и мессенджерах: без этих тегов показывался
      только заголовок «приложение» (28.10.2026) -->
@@ -1629,7 +1631,7 @@ header.app .app-name { font-weight:800; font-size:15px; line-height:1.08; letter
 header.app .app-sub { display:none; }
 @media (max-width:360px) { .brand .brand-name { font-size:13px; } }
 </style>
-<link rel="stylesheet" href="theme-copper.css?v=13">
+<link rel="stylesheet" href="theme-copper.css?v=14">
 </head>
 <body data-pane="tenders">
   <script>
@@ -2028,6 +2030,14 @@ header.app .app-sub { display:none; }
     </section>
     <section class="pane" id="pane-profile">
       <div class="pane-head"><h2>Настройки</h2></div>
+      <div class="group" id="theme-group-m">
+        <div class="label">Оформление</div>
+        <div id="theme-seg-m" role="radiogroup" aria-label="Оформление">
+          <button type="button" class="theme-seg-btn" data-theme-opt="light" role="radio" aria-checked="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></svg>Светлое</button>
+          <button type="button" class="theme-seg-btn" data-theme-opt="dark" role="radio" aria-checked="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>Тёмное</button>
+          <button type="button" class="theme-seg-btn" data-theme-opt="auto" role="radio" aria-checked="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Как на устройстве</button>
+        </div>
+      </div>
       <button id="share-btn" class="sharebtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>Поделиться приложением</button>
       <div id="stats-line" style="display:none; margin:0 0 14px; padding:11px 14px; border-radius:12px; background:var(--glass); border:1px solid var(--glass-hair); font-size:13px; color:var(--text-dim); text-align:center"></div>
       <button id="export-btn" class="sharebtn" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3v12M8 11l4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>Выгрузить пользователей на почту</button>
@@ -2190,6 +2200,12 @@ header.app .app-sub { display:none; }
       <button class="tab-plus" id="label-new" type="button" title="Новая подборка" aria-label="Новая подборка">＋</button><button class="tab-caret" id="labels-caret" type="button" title="Свернуть подборки" aria-label="Свернуть подборки" aria-expanded="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button>
     </div>
     <div class="tab-subs" id="tab-subs"></div>
+    <button type="button" class="theme-row" id="theme-toggle" aria-haspopup="true" aria-expanded="false" title="Оформление">
+      <svg class="theme-ic" id="theme-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg>
+      <span class="theme-label">Оформление</span>
+      <span class="theme-val" id="theme-val">Системное</span>
+      <svg class="theme-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
+    </button>
     <div class="nav-sep" aria-hidden="true"></div>
     <button data-tab="verify" title="Проверка контрагента"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3l7 3v5c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Проверка контрагента</button>
     <button data-tab="profile" title="Настройки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9c.3.6.9 1 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>Настройки</button>
@@ -2256,20 +2272,26 @@ function tgRaw(type, data){
 tgRaw('web_app_ready');
 tgRaw('web_app_expand');
 
+// Тема: 3 режима — 'light' / 'dark' / 'auto' (как на устройстве).
+// Пакет «Тёмная тема» 09.12.2026: графитовая тёмная тема включена.
 var themePref = 'auto';
 try { themePref = localStorage.getItem('theme') || 'auto'; } catch(_){}
-// редизайн 05.12.2026: единая светлая медно-кремовая тема. Ранее сохранённый
-// выбор 'dark' (напр. из старых настроек) сбрасываем — иначе приложение мигало
-// светлым и возвращалось к старой тёмной теме после applyTheme().
-if (themePref === 'dark') { themePref = 'auto'; try { localStorage.removeItem('theme'); } catch(_){} }
+if (themePref !== 'light' && themePref !== 'dark' && themePref !== 'auto') themePref = 'auto';
+function systemDark(){
+  try { if (window.tg && typeof window.tg.colorScheme === 'string') return window.tg.colorScheme === 'dark'; } catch(_){}
+  try { return !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches); } catch(_){ return false; }
+}
+function effTheme(){ return (themePref === 'light' || themePref === 'dark') ? themePref : (systemDark() ? 'dark' : 'light'); }
 function applyTheme(){
-  var root = document.documentElement;
-  if (themePref === 'light' || themePref === 'dark') { root.setAttribute('data-theme', themePref); return; }
-  // auto: единая СВЕТЛАЯ медно-кремовая палитра на ВСЕХ устройствах
-  // (редизайн 05.12.2026, утверждённый макет кабинета). Единая палитра
-  // везде, чтобы кабинет не выглядел по-разному. Явный выбор пользователя
-  // (светлая/тёмная) по-прежнему сильнее и не сбрасывается.
-  root.setAttribute('data-theme', 'light');
+  var eff = effTheme();
+  document.documentElement.setAttribute('data-theme', eff);
+  try {
+    var c = eff === 'dark' ? '#191A1C' : '#FFFFFF';
+    var ms = document.querySelectorAll('meta[name="theme-color"]'); for (var i=0;i<ms.length;i++) ms[i].setAttribute('content', c);
+    if (window.tg && window.tg.setHeaderColor) window.tg.setHeaderColor(c);
+    if (window.tg && window.tg.setBackgroundColor) window.tg.setBackgroundColor(c);
+  } catch(_){}
+  try { themeSyncUI(); } catch(_){}
 }
 /* Логотип ведёт на лендинг. Внутри Telegram обычный переход увёл бы окно
    Mini App на сайт, и вернуться в приложение было бы нечем — поэтому там
@@ -2288,6 +2310,79 @@ document.addEventListener('click', function(e){
 
 function setTheme(v){ themePref = v; try { localStorage.setItem('theme', v); } catch(_){} applyTheme(); }
 applyTheme();
+// система сменила тему — реагируем только в авто-режиме, ручной выбор не трогаем
+try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function(){ if (themePref === 'auto') applyTheme(); }); } catch(_){}
+// синхронизация выбора между вкладками одного origin
+try { window.addEventListener('storage', function(e){ if (e.key === 'theme'){ themePref = e.newValue || 'auto'; applyTheme(); } }); } catch(_){}
+
+/* ——— Переключатель оформления (строка «Оформление» в меню) ——— */
+var THEME_OPTS = [
+  {v:'light', label:'Светлое', icon:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/>'},
+  {v:'dark',  label:'Тёмное',  icon:'<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/>'},
+  {v:'auto',  label:'Системное', icon:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>'}
+];
+function themeOptBy(v){ for(var i=0;i<THEME_OPTS.length;i++) if(THEME_OPTS[i].v===v) return THEME_OPTS[i]; return THEME_OPTS[2]; }
+function themeSyncUI(){
+  var o = themeOptBy(themePref);
+  var ic = document.getElementById('theme-ic'); if (ic) ic.innerHTML = o.icon;
+  var val = document.getElementById('theme-val'); if (val) val.textContent = o.label;
+  var btn = document.getElementById('theme-toggle');
+  if (btn){ var t = 'Оформление: ' + o.label.toLowerCase(); btn.setAttribute('aria-label', t); }
+  // зеркало в мобильном экране настроек
+  var mval = document.getElementById('theme-val-m'); if (mval) mval.textContent = o.label;
+  var msel = document.querySelectorAll('#theme-seg-m [data-theme-opt]');
+  for (var j=0;j<msel.length;j++){ msel[j].classList.toggle('on', msel[j].getAttribute('data-theme-opt')===themePref); msel[j].setAttribute('aria-checked', msel[j].getAttribute('data-theme-opt')===themePref ? 'true':'false'); }
+}
+(function(){
+  var btn = document.getElementById('theme-toggle'); if (!btn) return;
+  var menu = null;
+  function close(){ if(!menu) return; menu.remove(); menu=null; btn.setAttribute('aria-expanded','false');
+    document.removeEventListener('click', onDoc, true); document.removeEventListener('keydown', onKey, true); btn.focus(); }
+  function onDoc(e){ if(menu && !menu.contains(e.target) && e.target!==btn) close(); }
+  function onKey(e){
+    if(!menu) return;
+    var items = Array.prototype.slice.call(menu.querySelectorAll('[data-theme-opt]'));
+    var idx = items.indexOf(document.activeElement);
+    if(e.key==='Escape'){ e.preventDefault(); close(); }
+    else if(e.key==='ArrowDown'){ e.preventDefault(); items[(idx+1+items.length)%items.length].focus(); }
+    else if(e.key==='ArrowUp'){ e.preventDefault(); items[(idx-1+items.length)%items.length].focus(); }
+    else if(e.key==='Enter'||e.key===' '){ e.preventDefault(); if(document.activeElement && document.activeElement.getAttribute){ var v=document.activeElement.getAttribute('data-theme-opt'); if(v){ setTheme(v); close(); } } }
+  }
+  function open(){
+    if(menu){ close(); return; }
+    menu = document.createElement('div'); menu.className='theme-menu'; menu.setAttribute('role','menu'); menu.setAttribute('aria-label','Оформление');
+    THEME_OPTS.forEach(function(o){
+      var it=document.createElement('button'); it.type='button'; it.className='theme-opt'+(o.v===themePref?' on':'');
+      it.setAttribute('role','menuitemradio'); it.setAttribute('aria-checked', o.v===themePref?'true':'false'); it.setAttribute('data-theme-opt', o.v);
+      it.innerHTML='<svg class="theme-opt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+o.icon+'</svg><span class="theme-opt-l">'+o.label+'</span><svg class="theme-opt-ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4 10-10"/></svg>';
+      it.addEventListener('click', function(ev){ ev.stopPropagation(); setTheme(o.v); close(); });
+      menu.appendChild(it);
+    });
+    document.body.appendChild(menu);
+    var r = btn.getBoundingClientRect();
+    var mw = menu.offsetWidth, mh = menu.offsetHeight;
+    var collapsed = document.body.classList.contains('nav-collapsed');
+    var left, top;
+    if (collapsed){ left = r.right + 11; top = r.top + r.height/2 - mh/2; }
+    else { left = r.left; top = r.top - mh - 8; if (top < 8){ top = r.bottom + 8; } }
+    left = Math.max(8, Math.min(left, window.innerWidth - mw - 8));
+    top = Math.max(8, Math.min(top, window.innerHeight - mh - 8));
+    menu.style.left = left+'px'; menu.style.top = top+'px';
+    btn.setAttribute('aria-expanded','true');
+    var cur = menu.querySelector('.theme-opt.on') || menu.querySelector('[data-theme-opt]'); if(cur) cur.focus();
+    setTimeout(function(){ document.addEventListener('click', onDoc, true); document.addEventListener('keydown', onKey, true); }, 0);
+  }
+  btn.addEventListener('click', function(e){ e.stopPropagation(); open(); });
+})();
+/* мобильный сегмент выбора темы в «Настройках» */
+(function(){
+  var seg = document.getElementById('theme-seg-m'); if(!seg) return;
+  seg.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('[data-theme-opt]'); if(!b) return;
+    setTheme(b.getAttribute('data-theme-opt'));
+  });
+})();
+try { themeSyncUI(); } catch(_){}
 
 var tg = null;
 try {
@@ -2295,12 +2390,11 @@ try {
   if (tg) {
     try { tg.ready(); } catch(_){}
     try { tg.expand(); } catch(_){}
-    // окно Telegram в нашу кремово-медную гамму (шапка/фон/нижняя панель)
-    try { if (tg.setHeaderColor) tg.setHeaderColor('#FFFFFF'); } catch(_){}
-    try { if (tg.setBackgroundColor) tg.setBackgroundColor('#FFFFFF'); } catch(_){}
-    try { if (tg.setBottomBarColor) tg.setBottomBarColor('#FFFFFF'); } catch(_){}
+    // цвет окна Telegram (шапка/фон/низ) задаёт applyTheme по активной теме
     try {
-      applyTheme(); tg.onEvent('themeChanged', applyTheme);
+      applyTheme();
+      try { if (tg.setBottomBarColor) tg.setBottomBarColor(document.documentElement.getAttribute('data-theme')==='dark' ? '#202124' : '#FFFFFF'); } catch(_){}
+      tg.onEvent('themeChanged', function(){ if (themePref === 'auto') applyTheme(); });
     } catch(_){}
   }
 } catch(_) { tg = null; }
@@ -2384,6 +2478,7 @@ try {
   }
   document.querySelectorAll('nav.tabbar button[data-tab]').forEach(bind);
   var lg=document.getElementById('prof-logout'); if(lg) bind(lg);
+  var th=document.getElementById('theme-toggle'); if(th) bind(th);
   var nc=document.getElementById('nav-collapse'); if(nc) bind(nc);
   document.addEventListener('keydown', function(e){ if(e.key==='Escape') hide(); });
 })();
