@@ -350,7 +350,8 @@ nav.tabbar .theme-row{ display:flex; align-items:center; gap:14px; position:rela
 @media (min-width:1024px){ nav.tabbar .theme-row{ margin-top:auto; } nav.tabbar .nav-sep{ margin-top:0; } }
 /* на телефоне выбор темы — в экране «Настройки» (#theme-group-m), а не 6-й кнопкой нижнего меню */
 @media (max-width:1023px){ nav.tabbar .theme-row{ display:none !important; }
-  nav.tabbar #prof-logout{ display:none !important; } }   /* выход — в экране «Настройки», меню ровно 5 пунктов (§4) */
+  nav.tabbar #prof-logout{ display:none !important; }
+  nav.tabbar button.tab-caret{ display:none !important; } }   /* выход и стрелка подборок — не в баре; меню ровно 5 пунктов (§4) */
 @media (min-width:1024px){ #prof-logout-m{ display:none !important; } }
 body.in-telegram #prof-logout-m{ display:none !important; }
 #prof-logout-m{ color:#d4744f; }
