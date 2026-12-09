@@ -1631,7 +1631,7 @@ header.app .app-name { font-weight:800; font-size:15px; line-height:1.08; letter
 header.app .app-sub { display:none; }
 @media (max-width:360px) { .brand .brand-name { font-size:13px; } }
 </style>
-<link rel="stylesheet" href="theme-copper.css?v=18">
+<link rel="stylesheet" href="theme-copper.css?v=19">
 </head>
 <body data-pane="tenders">
   <script>
@@ -3517,6 +3517,20 @@ try { if(document.fonts && document.fonts.ready) document.fonts.ready.then(funct
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', function(){ tabPill(false); });
 else tabPill(false);
 window.addEventListener('load', function(){ tabPill(false); });
+
+/* §7 Клавиатура: при фокусе в текстовом поле временно прячем нижнее меню
+   (чтобы не всплывало поверх формы). Сигнал — фокус редактируемого поля,
+   а не любой resize. Прокрутку и введённый текст не трогаем. */
+(function(){
+  function isText(el){ if(!el) return false; var t=el.tagName;
+    if(t==='TEXTAREA') return true;
+    if(t==='INPUT'){ var ty=(el.getAttribute('type')||'text').toLowerCase();
+      return ['text','search','email','tel','url','number','password','']. indexOf(ty)>=0; }
+    return !!el.isContentEditable; }
+  document.addEventListener('focusin', function(e){ if(isText(e.target)) document.body.classList.add('kb-open'); });
+  document.addEventListener('focusout', function(e){ if(isText(e.target)) setTimeout(function(){
+    if(!isText(document.activeElement)) document.body.classList.remove('kb-open'); }, 80); });
+})();
 
 document.addEventListener('click',e=>{
   // модалка тендера

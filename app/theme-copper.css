@@ -481,3 +481,15 @@ body:not(.in-telegram) #modal-share{ display:none !important; }
     width:18px !important; height:18px !important; display:block; }
   nav.tabbar #labels-caret svg{ transform-origin:center; }
 }
+
+
+/* ======================================================================
+   МОБИЛЬНОЕ (§6, §7): без случайного двойного зума + скрытие нижнего
+   меню при экранной клавиатуре. Pinch-zoom двумя пальцами и прокрутка
+   сохраняются (manipulation отключает только double-tap-zoom).
+   ====================================================================== */
+html, body { touch-action: manipulation; }
+@media (max-width:1023px){
+  body.kb-open nav.tabbar{ transform: translateY(130%); transition: transform .2s ease; }
+  body.kb-open nav.tabbar .tabpill{ opacity: 0; }
+}
