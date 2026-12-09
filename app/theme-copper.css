@@ -189,3 +189,91 @@ body.nav-collapsed .tab-caret{ display:none; }
 
 /* Проверка контрагента — только десктоп-сайдбар; мобильное нижнее меню = 5 пунктов */
 @media (max-width:1023px){ nav.tabbar button[data-tab="verify"]{ display:none; } .tab-caret{ display:none; } }
+
+
+/* ======================================================================
+   БОКОВОЕ МЕНЮ — реализация по ТЗ «Меню_для_Фабла_2026-12-09» (09.12)
+   Приоритетный блок: идёт последним в файле, перекрывает прежние правила.
+   ====================================================================== */
+
+/* Разделитель нижней служебной группы (§4). На мобиле нижнего сайдбара нет. */
+.nav-sep{ flex:0 0 auto; height:1px; background:var(--hair); margin:12px 10px 8px; border:0; }
+@media (max-width:1023px){ .nav-sep{ display:none; } }
+
+@media (min-width:1024px){
+  /* --- Шапка (§4): высота 104, отступ сверху до эмблемы 28, имя 20/22 --- */
+  header.app{ height:104px !important; padding:0 18px !important; gap:14px !important;
+    align-items:flex-start !important; justify-content:flex-start !important;
+    overflow:visible !important; position:fixed; }
+  header.app .app-home{ display:flex !important; align-items:center !important; gap:14px !important;
+    margin-top:28px !important; text-decoration:none; }
+  header.app .app-emblem{ width:40px !important; height:48px !important; flex:0 0 auto;
+    display:inline-flex; align-items:center; justify-content:center; }
+  header.app .app-emblem img{ width:auto !important; height:auto !important;
+    max-width:40px !important; max-height:48px !important; object-fit:contain; display:block; }
+  header.app .app-name{ font-size:20px !important; line-height:22px !important; font-weight:700 !important;
+    letter-spacing:0 !important; text-transform:none !important;
+    color:#293A2E !important; -webkit-text-fill-color:#293A2E !important; }
+
+  nav.tabbar{ top:104px !important; }
+
+  /* --- Кнопка сворачивания (§5): 32×32, на правой границе панели,
+         центр на высоте 52px, половина выступает в зазор. Едет с границей. --- */
+  #nav-collapse{ position:absolute !important; top:36px !important; right:-16px !important; left:auto !important;
+    margin:0 !important; width:32px !important; height:32px !important; padding:0 !important;
+    border-radius:10px !important; background:#fff !important; border:1px solid #cfe3cf !important;
+    color:#5C6F62 !important; z-index:20 !important; box-shadow:0 2px 8px rgba(40,70,45,.10) !important;
+    display:inline-flex !important; align-items:center; justify-content:center; }
+  #nav-collapse svg{ width:18px !important; height:18px !important; }
+  #nav-collapse:hover{ color:var(--accent) !important; border-color:var(--accent) !important; }
+  #nav-collapse:focus-visible{ outline:2px solid #2F9E44; outline-offset:2px; }
+
+  /* Свёрнутое состояние: эмблема на той же высоте/центре, имя скрыто --- */
+  body.nav-collapsed header.app{ flex-direction:row !important; align-items:flex-start !important;
+    justify-content:flex-start !important; padding:0 !important; }
+  body.nav-collapsed header.app .app-home{ margin:28px auto 0 !important; gap:0 !important; justify-content:center; }
+  body.nav-collapsed header.app .app-home > div{ display:none !important; }
+
+  /* --- Нижняя группа прижата к низу: разделитель забирает свободное место --- */
+  nav.tabbar button[data-tab="profile"]{ margin-top:0 !important; }
+  nav.tabbar .nav-sep{ margin-top:auto; }
+
+  /* --- Подборки (§7): Г-образная линия + точка 8px + «⋯» --- */
+  nav.tabbar .tab-sub{ position:relative; padding-left:36px !important; }
+  nav.tabbar .tab-sub::before{ content:''; position:absolute; left:20px; top:-2px; bottom:50%;
+    width:1.5px; background:#cfe1cf; }
+  nav.tabbar .tab-sub:not(:last-child)::before{ bottom:-2px; }
+  nav.tabbar .tab-sub::after{ content:''; position:absolute; left:20px; top:50%;
+    width:10px; height:1.5px; background:#cfe1cf; }
+  body.nav-collapsed nav.tabbar .tab-sub::before,
+  body.nav-collapsed nav.tabbar .tab-sub::after{ display:none; }
+}
+
+/* Точка подборки 8px и кнопка «⋯» (все подходящие режимы) */
+nav.tabbar .tab-sub .lb-dot{ width:8px !important; height:8px !important; border-radius:50%; flex:0 0 auto; }
+.tab-sub .sb-dots{ margin-left:auto; flex:0 0 auto; width:28px; height:28px; padding:0; border:none;
+  background:none; color:var(--text-faint); font-size:17px; line-height:1; letter-spacing:1px;
+  cursor:pointer; border-radius:8px; display:inline-flex; align-items:center; justify-content:center; }
+.tab-sub .sb-dots:hover{ background:var(--surface); color:var(--text); }
+
+/* Меню действий подборки (кнопка «⋯») */
+.sub-menu{ position:fixed; z-index:400; min-width:184px; padding:6px;
+  background:var(--panel,#fff); border:1px solid var(--hair); border-radius:12px;
+  box-shadow:0 12px 34px rgba(20,40,25,.18); }
+.sub-menu-item{ display:block; width:100%; text-align:left; padding:10px 12px; border:none;
+  background:none; border-radius:8px; font-size:14px; color:var(--text); cursor:pointer; }
+.sub-menu-item:hover{ background:var(--surface); }
+.sub-menu-item.danger{ color:#d4744f; }
+
+/* Всплывающая подсказка свёрнутого меню (§8) */
+.nav-tip{ position:fixed; z-index:600; display:none; white-space:nowrap; max-width:260px;
+  background:#1f5130; color:#fff; font-size:13.5px; font-weight:600; line-height:1;
+  padding:8px 12px; border-radius:8px; box-shadow:0 6px 20px rgba(20,40,25,.28);
+  opacity:0; transform:translateX(-5px); transition:opacity .13s ease, transform .13s ease; pointer-events:auto; }
+.nav-tip.on{ opacity:1; transform:translateX(0); }
+.nav-tip::before{ content:''; position:absolute; left:-5px; top:50%; transform:translateY(-50%);
+  border:5px solid transparent; border-right-color:#1f5130; border-left:0; }
+
+@media (prefers-reduced-motion:reduce){
+  body, header.app, nav.tabbar, #nav-collapse svg, .nav-tip, .tab-caret svg, #labels-caret svg{ transition:none !important; }
+}
