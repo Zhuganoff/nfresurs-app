@@ -161,20 +161,24 @@ if('IntersectionObserver' in window){
 showReview(0);
 syncReviewPause();
 
-// Illustrative score only; no live external rating is implied.
+// Ползунок-пример убран (сверка 09.12): на лендинге оценка — статичный пример 4,8/5.
+// Блок сохранён с guard'ом на случай возврата ползунка в другой сборке.
 const ratingExample=document.querySelector('#rating-example');
-function updateRatingGauge(){
- const value=Number(ratingExample.value),ratio=(value-1)/4,hue=8+ratio*136;
- const formatted=value.toFixed(1).replace('.',',');
- const gauge=document.querySelector('.rating-gauge');
- gauge.querySelector('.gauge-needle').style.transform='rotate('+(-90+ratio*180)+'deg)';
- gauge.querySelector('#rating-start').setAttribute('stop-color','hsl('+Math.max(0,hue-16)+' 60% 56%)');
- gauge.querySelector('#rating-end').setAttribute('stop-color','hsl('+(hue+10)+' 52% 37%)');
- gauge.querySelector('.gauge-value').textContent=formatted;
- gauge.setAttribute('aria-label','Пример рейтинга: '+formatted+' из 5');
- ratingExample.setAttribute('aria-valuetext',formatted+' из 5');
- document.querySelector('#rating-output').textContent=formatted+' / 5';
- document.querySelector('.rating-demo').style.setProperty('--rating-hue',String(hue));
+if(ratingExample){
+ const updateRatingGauge=function(){
+  const value=Number(ratingExample.value),ratio=(value-1)/4,hue=8+ratio*136;
+  const formatted=value.toFixed(1).replace('.',',');
+  const gauge=document.querySelector('.rating-gauge');
+  if(!gauge)return;
+  const needle=gauge.querySelector('.gauge-needle'); if(needle)needle.style.transform='rotate('+(-90+ratio*180)+'deg)';
+  const gs=gauge.querySelector('#rating-start'); if(gs)gs.setAttribute('stop-color','hsl('+Math.max(0,hue-16)+' 60% 56%)');
+  const ge=gauge.querySelector('#rating-end'); if(ge)ge.setAttribute('stop-color','hsl('+(hue+10)+' 52% 37%)');
+  const gv=gauge.querySelector('.gauge-value'); if(gv)gv.textContent=formatted;
+  gauge.setAttribute('aria-label','Пример рейтинга: '+formatted+' из 5');
+  ratingExample.setAttribute('aria-valuetext',formatted+' из 5');
+  const ro=document.querySelector('#rating-output'); if(ro)ro.textContent=formatted+' / 5';
+  const rd=document.querySelector('.rating-demo'); if(rd)rd.style.setProperty('--rating-hue',String(hue));
+ };
+ ratingExample.addEventListener('input',updateRatingGauge);
+ updateRatingGauge();
 }
-ratingExample.addEventListener('input',updateRatingGauge);
-updateRatingGauge();
