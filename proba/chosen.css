@@ -1,0 +1,48 @@
+/* Selected SF system typography and frosted hero. */
+body,button,input,select,textarea{font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-optical-sizing:auto}
+.reference-hero{padding:20px;min-height:0;height:auto;display:flex;align-items:stretch;border-radius:24px;background-image:url("assets/hero-industrial-panorama.png");background-color:#a6b6ad;background-repeat:no-repeat;background-size:cover;background-position:center}
+.hero-text{width:56%;min-height:0;height:auto;padding:30px 38px;display:flex;flex-direction:column;justify-content:center;border:1px solid #ffffffc9;border-radius:23px;background:linear-gradient(120deg,#ffffffb8 0%,#f1f7f499 53%,#ffffff55 100%);backdrop-filter:blur(24px) saturate(.8);-webkit-backdrop-filter:blur(24px) saturate(.8);box-shadow:inset 0 1px 0 #ffffff,inset -1px 0 0 #ffffff88,0 18px 45px #16342220;isolation:isolate}
+.hero-text:before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(125deg,#ffffff66,transparent 30%,transparent 75%,#ffffff22);z-index:-1}
+.hero-kicker{color:#467158;margin-bottom:18px}.hero-text h1{font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-size:clamp(36px,4.1vw,56px);line-height:1.09;font-weight:600;letter-spacing:-.035em;margin:0 0 28px}.equal-slogan>.slogan-line{display:block;color:inherit}.equal-slogan>.slogan-accent{color:#2e8050}.equal-slogan .slogan-line>span{display:inline-block;width:max-content;white-space:nowrap;transform-origin:left center;color:inherit}.equal-slogan>.slogan-line+.slogan-line{margin-top:.16em}.hero-actions{margin-top:0}.hero-actions .outline{background:#ffffff8c;border-color:#ffffffde;box-shadow:inset 0 1px #ffffff}
+@media(max-width:900px){.reference-hero{padding:16px;min-height:0}.hero-text{width:82%;min-height:0;padding:28px}.hero-text h1{font-size:43px}}
+@media(max-width:600px){.reference-hero{padding:12px;min-height:0;height:auto;background-position:right center}.hero-text{width:100%;min-height:0;padding:25px 17px;border-radius:17px;background:linear-gradient(120deg,#ffffffc2,#f1f7f499);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}.hero-text h1{font-size:clamp(25px,7vw,37px);line-height:1.14;letter-spacing:-.035em;margin-bottom:30px}.hero-kicker{max-width:260px;font-size:8px;letter-spacing:1px}.hero-actions{display:flex;gap:8px}.hero-actions .button{padding:12px 13px;min-height:45px;font-size:12px}}
+
+.resource-life{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;padding:26px 0;margin-top:32px;margin-bottom:36px;border-top:1px solid #ccdbd2;border-bottom:1px solid #ccdbd2;scroll-margin-top:28px}.resource-life .card-eyebrow{color:#2e8050}.resource-life h2{font-size:clamp(24px,2.7vw,34px);font-weight:600;line-height:1.2;letter-spacing:-.035em;margin:9px 0 0}.resource-life p{font-size:15px;line-height:1.7;color:#5a6e62;margin:0}@media(max-width:650px){.resource-life{grid-template-columns:1fr;gap:16px;padding:22px 0;margin-top:24px;margin-bottom:24px}}
+
+/* ссылки-кнопки (лендинг) */
+a.button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+
+/* ховер строк тендеров в ленте входа — зелёный */
+.tender-list button{border-radius:12px;cursor:pointer;transition:background-color .2s ease,box-shadow .2s ease,transform .2s ease}
+.tender-list button:hover,.tender-list button:focus-visible{background:#3d804c0f;box-shadow:0 6px 18px #16342219,inset 0 0 0 1px #cfe3d5;transform:translateY(-2px)}
+@media(prefers-reduced-motion:reduce){.tender-list button{transition:none}.tender-list button:hover,.tender-list button:focus-visible{transform:none}}
+
+/* ——— вход поверх лендинга (#login-modal) — зелёная гамма ——— */
+.lg-ov{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(22,52,34,.42);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.lg-ov[hidden]{display:none}
+body.lg-open{overflow:hidden}
+.lg-card{position:relative;width:100%;max-width:min(420px, calc(100vw - 32px));background:#fff;border-radius:22px;padding:34px 30px 26px;box-shadow:0 30px 80px rgba(22,52,34,.26);display:flex;flex-direction:column;gap:14px;color:#293A2E;box-sizing:border-box}
+.lg-x{position:absolute;top:14px;right:16px;width:34px;height:34px;border:none;background:transparent;font-size:26px;line-height:1;color:#6B7B6F;cursor:pointer;border-radius:10px}
+.lg-x:hover{background:#EDF3EA;color:#293A2E}
+.lg-title{font-size:23px;font-weight:700;letter-spacing:-.02em}
+.lg-msg{font-size:14px;color:#617065;line-height:1.4}
+.lg-msg.is-err{color:#C1443B}
+.lg-msg a{color:#3D804C}
+.auth-field{display:flex;flex-direction:column;gap:6px;font-size:13px;color:#617065}
+.auth-field[hidden]{display:none}
+.auth-field input{padding:13px 14px;border-radius:13px;border:1px solid #DDE6D7;background:#F7F9F6;font-size:15px;color:#293A2E;outline:none;transition:border-color .18s,box-shadow .18s}
+.auth-field input:focus{border-color:#3D804C;box-shadow:0 0 0 3px rgba(61,128,76,.16)}
+.auth-field input.is-bad{border-color:#C1443B;box-shadow:0 0 0 3px rgba(193,68,59,.14)}
+.lg-btn{width:100%;margin-top:4px}
+.lg-links{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px}
+.lg-links a{color:#3D804C;text-decoration:none}
+.lg-links a[hidden]{display:none}
+.lg-links a:hover{text-decoration:underline}
+.lg-consent{font-size:11.5px;color:#8A948C;line-height:1.4}
+.lg-consent a{color:#3D804C}
+.lg-card.shake{animation:lgShake .4s}
+@keyframes lgShake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+@media(max-width:520px){.lg-ov{padding:16px}.lg-card{border-radius:18px;padding:28px 20px 22px}}
+
+/* нет горизонтальной прокрутки на узких экранах */
+html,body{overflow-x:clip;max-width:100%}
