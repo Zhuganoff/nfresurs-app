@@ -1631,7 +1631,7 @@ header.app .app-name { font-weight:800; font-size:15px; line-height:1.08; letter
 header.app .app-sub { display:none; }
 @media (max-width:360px) { .brand .brand-name { font-size:13px; } }
 </style>
-<link rel="stylesheet" href="theme-copper.css?v=22">
+<link rel="stylesheet" href="theme-copper.css?v=23">
 </head>
 <body data-pane="tenders">
   <script>
@@ -2227,6 +2227,7 @@ header.app .app-sub { display:none; }
 
   <div id="modal" class="modal-ov" style="display:none">
     <div class="modal" role="dialog">
+      <div class="modal-head" id="modal-head">
       <div class="modal-topbar" id="modal-topbar">
         <div class="mtb-left">
           <div class="modal-chips" id="modal-chips"></div>
@@ -2245,6 +2246,8 @@ header.app .app-sub { display:none; }
           <button type="button" class="mbtn mbtn-out" id="modal-send-btn" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3 2 10.5l6.5 2.2M22 3l-3 18-8-6.3M22 3 8.5 14.7"/></svg><span>Отправить</span><svg class="mbtn-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
         </div>
       </div>
+      </div>
+      <div class="modal-scroll" id="modal-scroll">
       <div class="modal-strip" id="modal-strip"></div>
       <section class="modal-card"><div class="modal-card-h">О лоте</div><div class="det-rows" id="modal-about"></div></section>
       <section class="modal-card"><div class="modal-card-h">Отгрузка и участие</div><div class="det-rows" id="modal-ship"></div></section>
@@ -2253,14 +2256,18 @@ header.app .app-sub { display:none; }
         <div class="modal-docs" id="modal-docs"></div>
         <button type="button" class="pdf-btn" id="modal-pdf">Скачать карточку PDF<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></button>
       </section>
-      <div class="note-box" id="note-box">
-        <div class="note-head"><span>📝 Моя заметка</span><span class="note-state" id="note-state"></span></div>
-        <textarea id="note-text" rows="2" maxlength="2000" placeholder="Например: звонил, ждут КП до пятницы"></textarea>
-      </div>
-      <div class="modal-foot">
-        <button type="button" class="modal-hide" id="modal-hide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.4 5.1A9 9 0 0 1 21 12a9.3 9.3 0 0 1-1.6 2.3M6.1 6.1A9.3 9.3 0 0 0 3 12a9 9 0 0 0 11 6.9"/></svg>Скрыть из ленты</button>
+      <div class="note-wrap" id="note-wrap">
+        <div class="note-row">
+          <button type="button" class="note-toggle" id="note-toggle" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg><span id="note-toggle-l">Добавить заметку</span></button>
+          <button type="button" class="modal-hide" id="modal-hide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.4 5.1A9 9 0 0 1 21 12a9.3 9.3 0 0 1-1.6 2.3M6.1 6.1A9.3 9.3 0 0 0 3 12a9 9 0 0 0 11 6.9"/></svg>Скрыть из ленты</button>
+        </div>
+        <div class="note-edit" id="note-edit" hidden>
+          <textarea id="note-text" rows="2" maxlength="2000" placeholder="Например: звонил, ждут КП до пятницы"></textarea>
+          <span class="note-state" id="note-state"></span>
+        </div>
       </div>
       <div class="modal-similar" id="modal-similar"></div>
+      </div>
       <div class="send-menu" id="send-menu" role="menu" hidden>
         <button type="button" class="send-item" id="modal-send" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3 2 10.5l6.5 2.2M22 3l-3 18-8-6.3M22 3 8.5 14.7"/></svg>Карточку в Telegram</button>
         <button type="button" class="send-item" id="modal-mail" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Карточку на почту</button>
@@ -2679,11 +2686,11 @@ function renderSimilar(t){
   var rest=same.filter(function(x){ return bySeller.indexOf(x)<0 && byRegion.indexOf(x)<0; });
   var list=bySeller.concat(byRegion, rest).slice(0,6);
   if(!list.length){ box.innerHTML=''; return; }
-  var catName={oil:'нефтепродукты',metal:'металлолом',pipe:'трубы',valve:'задвижки',cable:'кабели'}[cat]||cat;
-  box.innerHTML='<div class="sim-head">Похожие лоты · '+catName+'</div>'+list.map(function(x){
+  var items=list.map(function(x){
     var dl=dlInfo(x.deadline), price=fmtPrice(x.price), reg=regionOf(x)||cityOf(x)||'';
     return '<div class="sim" data-key="'+encodeURIComponent(key(x))+'"><div class="sim-top"><span class="chip">'+escH(x.site_title||PLATFORMS[x.site]||x.site)+'</span><span class="deadline '+dl.cls+'"><span class="dot"></span>'+dl.txt+'</span></div><div class="sim-title">'+escH(cleanTitle(x.title))+'</div><div class="sim-meta">'+(reg?'<span>'+escH(reg)+'</span>':'')+(price?'<span class="sim-price">'+escH(price)+'</span>':'')+'</div></div>';
   }).join('');
+  box.innerHTML='<button type="button" class="sim-toggle" id="sim-toggle" aria-expanded="false"><span>Похожие предложения · '+list.length+'</span><svg class="sim-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="sim-list" id="sim-list" hidden>'+items+'</div>';
 }
 var _detCache={};
 var SHIP_RE=/отгруз|вывоз|погруз|самовывоз|поставк|доставк|логист|оплат|ндс|задаток|обеспеч|\bшаг\b|комисс|осмотр|контакт|телефон|почт|e-?mail|начал|заверш|\bторг|приём|прием|подач|заяв|участ|требован|срок/i;
@@ -2725,6 +2732,9 @@ function notePaint(t){
   if(!поле) return;
   поле.value = NOTES[key(t)] || '';
   if(метка) метка.textContent = поле.value ? 'сохранено' : '';
+  var lbl=document.getElementById('note-toggle-l'), tog=document.getElementById('note-toggle');
+  if(lbl) lbl.textContent = поле.value ? 'Заметка' : 'Добавить заметку';
+  if(tog) tog.classList.toggle('has-note', !!поле.value);
 }
 
 function noteSave(){
@@ -2744,6 +2754,15 @@ document.addEventListener('input', function(e){
     if(_noteT) clearTimeout(_noteT);
     _noteT = setTimeout(noteSave, 900);       // сохраняем, когда человек замолчал
   }
+});
+/* заметка и «похожие» раскрываются по нажатию (§12) */
+document.addEventListener('click', function(e){
+  if(!e.target.closest) return;
+  var nt=e.target.closest('#note-toggle');
+  if(nt){ var ed=document.getElementById('note-edit'); if(ed){ var op=ed.hidden; ed.hidden=!op; nt.setAttribute('aria-expanded', op?'true':'false');
+      if(op){ var ta=document.getElementById('note-text'); if(ta){ try{ta.focus();}catch(_){ } } } } return; }
+  var si=e.target.closest('#sim-toggle');
+  if(si){ var sl=document.getElementById('sim-list'); if(sl){ var o=sl.hidden; sl.hidden=!o; si.setAttribute('aria-expanded', o?'true':'false'); } return; }
 });
 
 /* ——— История просмотров ———
@@ -2840,6 +2859,10 @@ function openTender(t){
   document.querySelectorAll('.card[data-key="'+encodeURIComponent(kk)+'"]').forEach(function(c){ c.classList.add('sel'); });
   notePaint(t); seenLog(t); recentPaint();   // список недавних обновляем сразу
   ['modal-send','modal-mail','modal-docs-dl'].forEach(function(id){ var b=document.getElementById(id); if(b){ b.classList.remove('sent'); b.style.opacity=''; b.dataset.busy=''; } });
+  /* новый лот — правая область начинается сверху, заметка свёрнута (§8/§12) */
+  var ne=document.getElementById('note-edit'), ntg=document.getElementById('note-toggle');
+  if(ne) ne.hidden=true; if(ntg) ntg.setAttribute('aria-expanded','false');
+  var msc=document.getElementById('modal-scroll'); if(msc) msc.scrollTop=0;
   document.getElementById('modal').style.display='flex';
   try{ if(tg&&tg.HapticFeedback&&tg.HapticFeedback.impactOccurred) tg.HapticFeedback.impactOccurred('light'); }catch(_){}
 }
