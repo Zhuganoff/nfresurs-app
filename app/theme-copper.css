@@ -181,7 +181,7 @@ body.nav-collapsed nav.tabbar .badge{ display:flex !important; position:absolute
 /* «Подборки» — стрелка раскрытия списка подборок */
 .tab-caret{ flex:0 0 auto; width:30px; display:inline-flex; align-items:center; justify-content:center;
   border:none; background:none; color:var(--text-faint); cursor:pointer; padding:0; }
-.tab-caret svg{ width:18px; height:18px; transition:transform .25s ease; }
+nav.tabbar .tab-caret svg{ width:18px !important; height:18px !important; flex:0 0 auto; transition:transform .25s ease; }
 .tab-caret:hover{ color:var(--accent); }
 body.labels-collapsed #tab-subs{ display:none; }
 body.labels-collapsed #labels-caret svg{ transform:rotate(-90deg); }
