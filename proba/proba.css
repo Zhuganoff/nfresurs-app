@@ -8,3 +8,25 @@
 @media(max-width:760px){
   .hero-sub{font-size:14px;margin-bottom:18px;max-width:none}
 }
+
+/* --- §3 Три кратких преимущества вместо двух длинных абзацев --- */
+.service-advantages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:34px auto}
+.service-advantages .adv-card{background:#fff;border:1px solid #DDE6D7;border-radius:16px;padding:22px 22px 20px;text-align:left}
+.service-advantages .adv-card h3{margin:0 0 8px;font-size:18px;font-weight:700;color:#2D4231;letter-spacing:-.2px}
+.service-advantages .adv-card p{margin:0;font-size:15px;line-height:1.5;color:#51635a;hyphens:none;-webkit-hyphens:none}
+@media(max-width:760px){
+  .service-advantages{grid-template-columns:1fr;gap:12px;margin:22px auto}
+  .service-advantages .adv-card{padding:16px 16px 15px;text-align:left}
+  .service-advantages .adv-card p{text-align:left;word-spacing:normal}
+}
+
+/* --- §5 Общий компактный список состава подписки (не в каждой карточке) --- */
+.pricing-included{max-width:900px;margin:18px auto 0;background:#F7FAF4;border:1px solid #E1E8CE;border-radius:16px;padding:18px 22px}
+.pricing-included .pi-title{display:block;font-size:13px;font-weight:700;letter-spacing:.2px;color:#3B7243;margin-bottom:10px;text-transform:uppercase}
+.pricing-included ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 24px}
+.pricing-included li{position:relative;padding-left:24px;font-size:14.5px;line-height:1.4;color:#43523f}
+.pricing-included li::before{content:'';position:absolute;left:2px;top:6px;width:11px;height:7px;border-left:2px solid #3D804C;border-bottom:2px solid #3D804C;transform:rotate(-45deg)}
+@media(max-width:760px){
+  .pricing-included{margin-top:14px;padding:15px 16px}
+  .pricing-included ul{grid-template-columns:1fr;gap:9px}
+}
