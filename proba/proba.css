@@ -1,0 +1,10 @@
+/* ===== ПРОБНАЯ ВЕРСИЯ /proba/ — доработки по ТЗ от 09.12.2026 =====
+   Эти правила живут ТОЛЬКО в пробной версии и не влияют на боевой сайт.
+   Структурные правки — в proba/index.html, точечный стиль — здесь. */
+
+/* --- §1 Первый экран: пробный заголовок + одна короткая строка-подзаголовок --- */
+.hero-h1{margin:0 0 14px}
+.hero-sub{font-size:clamp(15px,1.5vw,18px);line-height:1.38;color:#3f5a42;margin:0 0 24px;max-width:34ch;text-wrap:balance}
+@media(max-width:760px){
+  .hero-sub{font-size:14px;margin-bottom:18px;max-width:none}
+}

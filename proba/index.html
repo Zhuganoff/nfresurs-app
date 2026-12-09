@@ -1,0 +1,281 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><script>(function(){try{var tg=location.hash.indexOf("tgWebAppData")>=0;var sa=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;if(tg||sa)location.replace("/app/"+location.search+location.hash);}catch(_){}})();</script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Отходы в доходы — тендеры на продажу нефтепродуктов, металлолома, труб, задвижек и кабелей</title><meta name="description" content="Лоты на продажу нефтепродуктов, металлолома, труб и деталей трубопроводов, задвижек и кабелей с площадок России. Только реализация, без закупок. Приложение в Telegram и в браузере."><link rel="canonical" href="https://xn-----elcgda8dafa0bybh2fi.xn--p1ai/"><meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Отходы в доходы"><meta property="og:url" content="https://xn-----elcgda8dafa0bybh2fi.xn--p1ai/"><meta property="og:title" content="Отходы в доходы — торги и маркетплейс промышленных ресурсов"><meta property="og:description" content="Торги предприятий и прямые продажи: нефтепродукты, металлолом, трубы, задвижки, кабели. Только реализация."><meta property="og:image" content="https://xn-----elcgda8dafa0bybh2fi.xn--p1ai/og.png?v=20261028"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#FFFFFF"><link rel="manifest" href="../manifest.webmanifest"><link rel="icon" href="../icons/favicon-emblem-64.png?v=green" sizes="64x64" type="image/png"><link rel="icon" href="../icons/favicon-emblem-32.png?v=green" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../icons/apple-touch-emblem-180.png?v=green"><link rel="stylesheet" href="../styles.css?v=green1"><link rel="stylesheet" href="../reference.css?v=green1"><link rel="stylesheet" href="../premium.css?v=green1"><link rel="stylesheet" href="../chosen.css?v=green1"><link rel="stylesheet" href="../nature.css?v=green1"><link rel="stylesheet" href="../leaf.css?v=green1"><link rel="stylesheet" href="../calm.css?v=green1"><link rel="stylesheet" href="../sunny.css?v=green4"><link rel="stylesheet" href="proba.css?v=1"><meta name="robots" content="noindex"></head><body data-light="seawater"><div id="login-modal" class="lg-ov auth-screen" hidden role="dialog" aria-modal="true" aria-labelledby="lg-title"><div class="lg-card"><button type="button" class="lg-x auth-close" aria-label="Закрыть">×</button><div class="lg-title" id="lg-title">Отходы в доходы</div><div class="lg-msg" id="lg-msg">Войдите по почте и паролю, чтобы открыть тендеры</div><label class="auth-field"><span>Электронная почта</span><input id="lg-email" type="email" inputmode="email" autocomplete="email" placeholder="name@example.ru"></label><label class="auth-field"><span>Пароль</span><input id="lg-pass" type="password" autocomplete="current-password" placeholder="Введите пароль"></label><label class="auth-field" hidden><span>Повторите пароль</span><input id="lg-pass2" type="password" autocomplete="new-password" placeholder="Повторите пароль" hidden></label><label class="auth-field" hidden><span>Код из письма</span><input id="lg-code" type="text" inputmode="numeric" maxlength="6" placeholder="6 цифр" hidden></label><button type="button" class="button lg-btn" id="lg-btn">Войти</button><div class="lg-links"><a href="#" id="lg-to-reset">Забыли пароль?</a><a href="#" id="lg-to-code">Войти по коду на почту</a><a href="#" id="lg-to-reg" hidden>Регистрация</a><a href="#" id="lg-to-login" hidden>Уже есть аккаунт — войти</a></div><div class="lg-consent">Нажимая кнопку, вы соглашаетесь на обработку персональных данных согласно <a href="../privacy.html">Политике конфиденциальности</a>.</div></div></div>
+
+<header class="header wrap"><a class="brand" href="#" aria-label="Отходы в доходы — наверх"><span class="solar-logo"><img class="brand-emblem" src="../assets/emblem-original.png" alt=""></span><span class="brand-title">Отходы<br>в доходы</span></a><nav aria-label="Главное меню"><button data-mode="tenders">Торги</button><button data-mode="goods">Товары</button><button data-profile>Продавцы</button><a href="#trust">Как это работает</a><a href="#pricing">Тарифы</a><a href="#resource-life">Сохраним природу</a></nav><a class="button small outline" href="/app/">Личный кабинет</a></header>
+<main>
+<section class="reference-hero"><div class="sunbeam" aria-hidden="true"></div><div class="hero-text"><h1 class="equal-slogan hero-h1"><span>Неликвиды: торги</span><br><span class="slogan-accent">и прямые продажи.</span></h1><p class="hero-sub">Находите промышленные материалы на торгах и напрямую у продавцов</p><div class="hero-actions"><a class="button" href="/app/">Найти торги</a><a class="button outline" href="/app/">Смотреть товары</a></div></div></section>
+<section class="platforms wrap" aria-label="Площадки-источники"><div class="platforms-label"><span>Торговые площадки и корпоративные источники</span><button id="motion-toggle" type="button" aria-pressed="false">Приостановить движение</button></div><div id="platform-rows"></div></section>
+<section class="service-story wrap" aria-label="О сервисе"><p>Предприятия по всей России продают нефтепродукты и масла, металлолом, трубы и детали трубопроводов, задвижки и кабели. Мы круглосуточно отслеживаем торговые площадки, отделяем реализацию от закупок и собираем подходящие лоты в одной ленте. О новых предложениях по вашим подборкам сообщаем в выбранный вами мессенджер или на электронную почту.</p><p><strong>На маркетплейсе — продажи от компаний, предпринимателей и частных продавцов.</strong> Сравнивайте предложения, изучайте сведения о продавцах и отзывы по подтверждённому взаимодействию, связывайтесь с продавцами напрямую.</p></section>
+<section id="offers" class="entry-grid wrap"><article class="entry-card"><span class="card-eyebrow">С торговых площадок</span><h2>Найти торги</h2><p class="entry-intro">Актуальные торги по промышленным товарам</p><div class="tender-list"><button data-product="scrap" data-preview-tender><span class="gavel" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 3 8 8M11 5l8 8M12 4 6 10l7 7 6-6M5 11l7 7M10 14l-7 7M14 21h8"/></svg></span><span><strong>Металлолом (стальной, 1–3А)</strong><small>Лот №Т-1047 · 120 т</small><small>Город отгрузки: не указан</small></span><span class="deadline">До окончания:<b>2 дн. 14 ч.</b></span></button><button data-product="pipe" data-preview-tender><span class="gavel" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 3 8 8M11 5l8 8M12 4 6 10l7 7 6-6M5 11l7 7M10 14l-7 7M14 21h8"/></svg></span><span><strong>Трубы б/у (Ø 159–530 мм)</strong><small>Лот №Т-1048 · 86 т</small><small>Город отгрузки: не указан</small></span><span class="deadline">До окончания:<b>4 дн. 6 ч.</b></span></button><button data-product="oil" data-preview-tender><span class="gavel" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 3 8 8M11 5l8 8M12 4 6 10l7 7 6-6M5 11l7 7M10 14l-7 7M14 21h8"/></svg></span><span><strong>Нефтепродукты (отработанные)</strong><small>Лот №Т-1049 · 24 т</small><small>Город отгрузки: не указан</small></span><span class="deadline">До окончания:<b>5 дн. 11 ч.</b></span></button></div><a class="button" href="/app/">Смотреть торги</a></article>
+<article class="entry-card"><span class="card-eyebrow">Напрямую от компаний</span><h2>Купить у продавца</h2><p class="entry-intro">Готовые предложения от компаний с проверенными реквизитами</p><div class="mp-carousel" id="mp-carousel"><div class="mp-viewport"><div class="mp-track">
+<button class="featured-product" data-product="pipe"><img class="mp-photo" src="../assets/pipe.webp" alt="Трубы б/у" loading="lazy"><span class="featured-copy"><strong>Трубы б/у Ø 219 мм, сталь</strong><span>Продавец А</span><small class="verified">☑ Реквизиты проверены</small><span class="rating">★ <b>4,8</b> <small>(27 отзывов)</small></span><b class="featured-price">от 52 000 ₽ / т</b><small>В наличии: 58 т</small></span></button>
+<button class="featured-product" data-product="oil"><img class="mp-photo" src="../assets/oil.webp" alt="Нефтепродукты" loading="lazy"><span class="featured-copy"><strong>Масло отработанное И-20А</strong><span>Продавец Б</span><small class="verified">☑ Реквизиты проверены</small><span class="rating">★ <b>4,7</b> <small>(19 отзывов)</small></span><b class="featured-price">от 14 500 ₽ / т</b><small>В наличии: 32 т</small></span></button>
+<button class="featured-product" data-product="scrap"><img class="mp-photo" src="../assets/scrap.webp" alt="Металлолом" loading="lazy"><span class="featured-copy"><strong>Лом стальной 3А, габарит</strong><span>Продавец В</span><small class="verified">☑ Реквизиты проверены</small><span class="rating">★ <b>4,9</b> <small>(41 отзыв)</small></span><b class="featured-price">от 21 000 ₽ / т</b><small>В наличии: 140 т</small></span></button>
+<button class="featured-product" data-product="valve"><img class="mp-photo" src="../assets/valve.webp" alt="Задвижки" loading="lazy"><span class="featured-copy"><strong>Задвижки стальные Ду 100–300</strong><span>Продавец Г</span><small class="verified">☑ Реквизиты проверены</small><span class="rating">★ <b>4,6</b> <small>(12 отзывов)</small></span><b class="featured-price">от 3 200 ₽ / шт</b><small>В наличии: 85 шт</small></span></button>
+<button class="featured-product" data-product="cable"><img class="mp-photo" src="../assets/cable.webp" alt="Кабели" loading="lazy"><span class="featured-copy"><strong>Кабель силовой б/у АВВГ 4×50</strong><span>Продавец Д</span><small class="verified">☑ Реквизиты проверены</small><span class="rating">★ <b>4,8</b> <small>(23 отзыва)</small></span><b class="featured-price">от 180 ₽ / м</b><small>В наличии: 2 400 м</small></span></button>
+</div></div><div class="mp-dots" aria-label="Листать объявления"><button class="mp-dot on" type="button" aria-label="Объявление 1"></button><button class="mp-dot" type="button" aria-label="Объявление 2"></button><button class="mp-dot" type="button" aria-label="Объявление 3"></button><button class="mp-dot" type="button" aria-label="Объявление 4"></button><button class="mp-dot" type="button" aria-label="Объявление 5"></button></div></div><a class="button" href="/app/">Открыть товары</a></article></section>
+<section class="directions-title wrap"><span class="card-eyebrow">Ваш профиль — наше направление</span><h2>Сделано для тех, кто профессионально<br class="desktop-br"> покупает промышленное сырьё</h2></section>
+<section class="direction-grid wrap" aria-label="Направления"><button data-direction="oil"><span class="sample-photo direction-photo oil" role="img" aria-label="Бочки и образцы нефтепродуктов"></span><strong>Нефтепродукты</strong></button><button data-direction="scrap"><span class="sample-photo direction-photo scrap" role="img" aria-label="Промышленный металлолом"></span><strong>Металлолом</strong></button><button data-direction="pipe"><span class="sample-photo direction-photo pipe" role="img" aria-label="Стальные трубы"></span><strong>Трубы</strong></button><button data-direction="valve"><span class="sample-photo direction-photo valve" role="img" aria-label="Фланцевые задвижки"></span><strong>Задвижки</strong></button><button data-direction="cable"><span class="sample-photo direction-photo cable" role="img" aria-label="Кабельный барабан"></span><strong>Кабели</strong></button></section>
+<section id="resource-life" class="resource-life wrap" aria-labelledby="resource-life-title"><span class="card-eyebrow">ПРИРОДА — НАША ОБЩАЯ ЦЕННОСТЬ</span><h2 id="resource-life-title">Сохраним природу вместе.</h2><p>Давайте материалам вторую жизнь: используйте повторно,<br>направляйте на переработку и выбирайте ответственную утилизацию.</p><div class="eco-actions"><a class="button" href="/app/">Найти материалы</a><a class="button eco-secondary" href="/app/">Предложить материалы</a></div><div class="eco-path"><span>Повторное использование</span><span>Переработка</span><span>Ответственная утилизация</span></div><p class="eco-foot">«Отходы в доходы» помогает покупателям и продавцам находить друг друга.</p></section>
+<section id="catalog-section" class="offers section wrap" hidden><div class="section-heading"><h2>Примеры предложений</h2><button class="text-link" data-hide-catalog>Свернуть список</button></div><div class="catalog-top"><div class="segmented" role="tablist" aria-label="Источник предложений"><button id="goods-tab" role="tab" aria-selected="true" data-tab="goods" aria-controls="catalog">Товары компаний</button><button id="tenders-tab" role="tab" aria-selected="false" data-tab="tenders" aria-controls="catalog" tabindex="-1">Торги</button></div><div class="search"><label class="sr-only" for="search">Найти товар</label><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Например, труба или задвижка"></div></div><div id="categories" class="categories" aria-label="Вид товара"></div><div class="result-line"><span id="results" aria-live="polite"></span><span>Демонстрационные предложения</span></div><div id="catalog" class="product-grid" role="tabpanel" aria-labelledby="goods-tab"></div><div class="catalog-bottom"><p id="catalog-note"></p></div></section>
+<section id="trust" class="verification-section wrap"><span class="card-eyebrow">Прозрачность до первого контакта</span><h2>Что мы проверяем</h2><div class="verification-steps"><button data-check="company"><svg viewBox="0 0 40 44" aria-hidden="true"><path d="M7 39V12h12V4h14v35M3 40h35M12 17v3m0 5v3m0 5v6M24 10v3m5-3v3m-5 5v3m5-3v3m-5 5v3m5-3v3m-6 5v7m6-7v7"/></svg><span><strong>Компания</strong><small>Проверяем реквизиты<br>и статус юридического лица</small></span></button><button data-check="person"><svg viewBox="0 0 40 44" aria-hidden="true"><circle cx="20" cy="12" r="8"/><path d="M6 40V31c0-12 28-12 28 0v9Z"/></svg><span><strong>Представитель</strong><small>Подтверждаем полномочия<br>на размещение товаров</small></span></button><button data-check="stock"><svg viewBox="0 0 40 44" aria-hidden="true"><path d="M9 40V4h16l8 8v28ZM25 4v9h8M15 20h12m-12 7h12m-12 7h8"/></svg><span><strong>Документы по обращению</strong><small>Сверяем ключевые документы<br>по конкретному товару</small></span></button></div></section>
+<section class="external-reputation wrap" aria-labelledby="external-rating-title"><div class="reputation-copy"><span class="card-eyebrow">Больше информации о продавце</span><h2 id="external-rating-title">Рейтинг компании<br>из открытых источников</h2><p>У продавцов, которые размещают товары напрямую, в профиле покажем рейтинг их компании из источников в интернете. Вы сможете увидеть оценку, перейти к первоисточнику и узнать, когда данные обновлялись.</p><button class="text-link" data-rating-info>Как будет устроен рейтинг</button></div><div class="reputation-glass"><div class="reputation-heading"><h3>Репутация<br>без догадок</h3><div class="rating-gauge" role="img" aria-label="Пример рейтинга: 4,8 из 5"><svg viewBox="0 0 160 110" aria-hidden="true"><defs><linearGradient id="rating-gradient" x1="0%" y1="100%" x2="100%" y2="0%"><stop id="rating-start" offset="0%" stop-color="#579953"/><stop id="rating-end" offset="100%" stop-color="#278369"/></linearGradient></defs><path class="gauge-track" d="M18 80 A62 62 0 0 1 142 80"/><path class="gauge-band" d="M18 80 A62 62 0 0 1 142 80"/><g class="gauge-ticks"><path d="M29 80h7M44 44l5 5M80 29v7M116 44l-5 5M131 80h-7"/></g><g class="gauge-needle"><path d="M77 80 80 37 83 80Z"/><circle cx="80" cy="80" r="5"/></g><text x="17" y="101" class="gauge-limit">1</text><text x="143" y="101" class="gauge-limit">5</text><text x="80" y="107" class="gauge-value">4,8</text></svg></div></div><div class="rating-demo"><label for="rating-example">Пример рейтинга <output id="rating-output" for="rating-example">4,8 / 5</output></label><input id="rating-example" type="range" min="1" max="5" step="0.1" value="4.8" aria-valuetext="4,8 из 5"></div><ul><li><span>Оценка компании</span><small>В исходной шкале каждого источника</small></li><li><span>Ссылка на первоисточник</span><small>Чтобы изучить отзывы самостоятельно</small></li><li><span>Дата обновления</span><small>Чтобы понимать актуальность оценки</small></li></ul><p>Отзывы нашего маркетплейса — отдельно.<br>Если внешней оценки нет, покажем «Нет данных».</p></div></section>
+<section id="pricing" class="pricing-section wrap" aria-labelledby="pricing-title">
+<div class="pricing-heading"><div><span class="card-eyebrow">ПОДПИСКА НА СЕРВИС</span><h2 id="pricing-title">Выберите удобный срок.</h2><p>Первые 3 дня — бесплатно. Все возможности поиска — в каждом тарифе.</p></div><span class="pricing-trial">3 дня бесплатно</span></div>
+<div class="pricing-grid">
+<article class="pricing-card"><h3>1 месяц</h3><p class="pricing-price"><strong>1 299 ₽</strong><span>/ мес</span></p><p class="pricing-total">За весь период <b>1 299 ₽</b></p><p class="pricing-saving">Оплата за один месяц</p><a class="button outline" href="/app/">Выбрать 1 месяц</a></article>
+<article class="pricing-card"><h3>3 месяца</h3><p class="pricing-old"><s>1 299 ₽ / мес</s></p><p class="pricing-price"><strong>999 ₽</strong><span>/ мес</span></p><p class="pricing-total">За весь период <b>2 997 ₽</b></p><p class="pricing-saving">Экономия 900 ₽</p><a class="button outline" href="/app/">Выбрать 3 месяца</a></article>
+<article class="pricing-card pricing-best"><span class="pricing-badge">Выгоднее всего</span><h3>6 месяцев</h3><p class="pricing-old"><s>1 299 ₽ / мес</s></p><p class="pricing-price"><strong>699 ₽</strong><span>/ мес</span></p><p class="pricing-total">За весь период <b>4 194 ₽</b></p><p class="pricing-saving">Экономия 3 600 ₽</p><a class="button" href="/app/">Выбрать 6 месяцев</a></article>
+</div></section>
+<section id="referral-promo" class="wrap" aria-labelledby="referral-title" style="max-width:1060px;margin:0 auto;padding:clamp(24px,4vw,48px) 20px">
+  <div style="background:linear-gradient(160deg,#F0F6E9,#E6F4ED);border:1px solid #DDE6D7;border-radius:24px;padding:clamp(24px,4vw,44px);display:flex;flex-direction:column;gap:16px">
+    <span style="font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#3D804C">Партнёрская программа</span>
+    <h2 id="referral-title" style="margin:0;font-size:clamp(24px,4vw,34px);font-weight:800;color:#293A2E;line-height:1.12">Приглашайте коллег —<br>получайте <span style="color:#3D804C">10%</span> с их оплат</h2>
+    <p style="margin:0;font-size:16px;line-height:1.5;color:#4b5a4f;max-width:660px">У каждого подписчика в личном кабинете своя ссылка-приглашение. Пригласили коллегу — когда он оформит подписку, вам на внутренний кошелёк вернётся <b>10%</b> с каждой его оплаты. А коллеге за ваш код — <b>7 дней</b> бесплатного периода вместо трёх. Деньги кошелька можно тратить на свой тариф.</p>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:4px">
+      <a href="/app/" style="display:inline-flex;align-items:center;gap:8px;background:#3D804C;color:#fff;font-weight:700;font-size:15px;padding:13px 26px;border-radius:999px;text-decoration:none">Войти и пригласить →</a>
+      <span style="font-size:14px;color:#6E8374">Ссылка — в разделе «Пригласить» личного кабинета</span>
+    </div>
+  </div>
+</section>
+<section id="nature-support" class="future-impact wrap" aria-labelledby="impact-heading"><div><span class="impact-mark">ВМЕСТЕ ДЛЯ ПРИРОДЫ</span><h2 id="impact-heading">Сервис с заботой о природе</h2><p>Помогайте промышленным материалам возвращаться в оборот.</p></div><div><span class="impact-status">Программа готовится к запуску</span><div class="impact-counter" aria-label="Демонстрационный счётчик перечислений"><span class="counter-demo">ДЕМОНСТРАЦИЯ · НЕ РЕАЛЬНЫЕ ПЕРЕЧИСЛЕНИЯ</span><strong><span data-impact-counter>0</span> ₽</strong><span>Пример суммы поддержки природы</span><small>Тестовые данные. Фонд ещё не выбран, перечисления по этой программе не начались.</small></div></div></section>
+<section id="reviews" class="reference-reviews wrap" aria-labelledby="reviews-title"><span class="card-eyebrow">Репутация, за которой стоят факты</span><h2 id="reviews-title">Отзывы по подтверждённым сделкам</h2><div class="review-switcher" role="group" aria-label="Отзывы по направлениям"></div><div class="review-liquid"><div class="review-strip" aria-live="off"><div><div class="review-score"><small class="review-demo-label">Демонстрационный отзыв · <span id="review-category" class="review-category">Нефтепродукты</span></small><span id="review-stars" aria-label="5 из 5 звёзд">★★★★★</span> <b id="review-rating">5,0</b></div><h3 id="review-title" class="review-title">Отработанное масло</h3><p id="review-body" class="review-body"></p><small>Покупатель · вымышленный пример</small></div><div><div class="response"><strong>Ответ продавца</strong><p id="review-reply" class="review-reply"></p></div><small>Продавец · демонстрационный ответ</small><button class="text-link" data-review-rules>Правила проверки и обжалования</button></div></div></div><div class="review-controls"><span id="review-position">1 / 5</span><div class="review-control-buttons"><button id="review-prev" aria-label="Предыдущий отзыв">‹</button><button id="review-pause" aria-pressed="false">Пауза</button><button id="review-next" aria-label="Следующий отзыв">›</button></div></div><span id="review-announcement" class="sr-only" aria-live="polite"></span></section>
+<section class="reference-seller"><div><h2>Продаёте промышленный товар?</h2><p>Размещайте прямые предложения<br>для компаний и предпринимателей</p><a class="button" href="/app/">Стать продавцом</a></div></section>
+</main><footer class="reference-footer wrap"><span>Примеры лотов и отзывов на этой странице — демонстрационные. Реальные торги и предложения открываются в приложении после входа. Проверка продавцов — в разработке.</span><a href="https://t.me/nfresursbot" target="_blank" rel="noopener">Действующее приложение в Telegram</a></footer><dialog id="modal"><button class="close" aria-label="Закрыть окно">×</button><div id="modal-content"></div></dialog><script src="../app.js?v=green1"></script><script src="../chosen.js?v=green1"></script><script>
+/* Вход/регистрация поверх лендинга: код на почту → сессия в localStorage
+   (тот же origin, что и /app/) → переход в приложение. */
+(function(){
+  var API_BASE = (function(){
+  // хосты, которые обслуживает наш nginx, ходят в свой /api/;
+  // остальные (GitHub Pages на кириллическом домене) — через прокси,
+  // пока старый адрес не переведён на тот же сервер
+  var h = location.hostname;
+  var свой = h === 'promlots.ru' || h === 'www.promlots.ru'
+    || h.indexOf('nip.io') >= 0 || h === '127.0.0.1' || h === 'localhost';
+  return свой ? '' : 'https://soft-snowflake-37cc.zhuganoff.workers.dev';
+})();
+  function SESS_COOKIE(){
+    try {
+      var m = document.cookie.match(/(?:^|; )ovd_sid=([^;]+)/);
+      return m ? decodeURIComponent(m[1]) : '';
+    } catch (_) { return ''; }
+  }
+  function SESS_SAVE(t){
+    if (!t) return;
+    try { localStorage.setItem('session', t); } catch (_) {}
+    // запасной путь: в части браузеров (встроенные, приватный режим) хранилище
+    // закрыто — тогда сессия жила бы только до перехода и вход «зависал»
+    try { document.cookie = 'ovd_sid=' + encodeURIComponent(t) + '; path=/; max-age=2592000; SameSite=Lax'; } catch (_) {}
+  }
+  function SESS(){
+    try { var v = localStorage.getItem('session'); if (v) return v; } catch (_) {}
+    return SESS_COOKIE();
+  }
+  function api(path, body){
+    var ctrl=window.AbortController?new AbortController():null;
+    var to=ctrl?setTimeout(function(){ try{ctrl.abort();}catch(_){} },12000):null;
+    return fetch(API_BASE+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({initData:'',session:SESS()},body||{})),signal:ctrl&&ctrl.signal})
+      .then(function(r){ if(to)clearTimeout(to); return r.json().catch(function(){return {};}).then(function(d){ if(!r.ok){ var e=new Error(d.error||('ошибка '+r.status)); e.status=r.status; throw e; } return d; }); },
+            function(){ if(to)clearTimeout(to); var e=new Error('Сервер недоступен — возможно, VPN блокирует. Отключите VPN и повторите.'); e.status=0; throw e; });
+  }
+  // код приглашения лежит в общем с приложением хранилище; спрашиваем
+  // сервер, настоящий ли он, и только тогда обещаем 7 дней вместо 3
+  var TRIAL_REF = false;
+  function trialCheck(после){
+    var код = '';
+    try { код = new URLSearchParams(location.search).get('ref') ||
+                localStorage.getItem('ovd_ref') || ''; } catch(_){}
+    if(!код) return;
+    api('/api/referral/check', {code: код}).then(function(d){
+      if(d && d.valid){ TRIAL_REF = true; if(typeof после==='function') после(); }
+    }).catch(function(){});
+  }
+  var ov=document.getElementById('login-modal'); if(!ov) return;
+  var btn=document.getElementById('lg-btn'), em=document.getElementById('lg-email'),
+      pw=document.getElementById('lg-pass'), pw2=document.getElementById('lg-pass2'),
+      cd=document.getElementById('lg-code'), msg=document.getElementById('lg-msg'),
+      title=document.getElementById('lg-title');
+  var lnkReset=document.getElementById('lg-to-reset'), lnkCode=document.getElementById('lg-to-code'),
+      lnkReg=document.getElementById('lg-to-reg'), lnkLogin=document.getElementById('lg-to-login');
+  // режимы: login | reg | reset | code (старый вход по одноразовому коду)
+  var mode='login', stage='start';
+
+  function show(el, on){ if(!el) return; el.hidden=!on; if(el.parentElement.classList.contains('auth-field')) el.parentElement.hidden=!on; }
+  function render(){
+    var reg = mode==='reg', reset = mode==='reset', code = mode==='code';
+    title.textContent = reg ? 'Регистрация' : (reset ? 'Новый пароль' : 'Вход');
+    msg.classList.remove('is-err');
+    [em, pw, pw2, cd].forEach(function(i){ if (i) i.classList.remove('is-bad'); });
+    show(pw, !code && !(reset && stage==='start'));
+    show(pw2, reg && stage==='start');
+    show(cd, stage==='confirm');
+    show(lnkReset, mode==='login');
+    show(lnkCode, mode==='login');
+    show(lnkReg, mode!=='reg');
+    show(lnkLogin, mode!=='login');
+    pw.setAttribute('autocomplete', reg||reset ? 'new-password' : 'current-password');
+    pw.placeholder = reg || reset ? 'Не менее 8 символов' : 'Введите пароль';
+    if (stage==='confirm') {
+      btn.textContent = reg ? 'Подтвердить и войти'
+        : (code ? 'Войти' : 'Сменить пароль и войти');
+      msg.textContent = 'Код отправлен на ' + (em.value||'').trim();
+    } else if (code) {
+      btn.textContent = 'Получить код';
+      msg.textContent = 'Пришлём одноразовый код на почту';
+    } else if (reg) {
+      btn.textContent = 'Зарегистрироваться';
+      // 7 дней обещаем только если сервер подтвердил приглашение
+      msg.textContent = TRIAL_REF ? 'Почта и пароль. По приглашению — 7 дней бесплатно'
+        : 'Почта и пароль. Первые 3 дня бесплатно';
+    } else if (reset) {
+      btn.textContent = 'Прислать код';
+      msg.textContent = 'Пришлём код, чтобы задать новый пароль';
+    } else {
+      btn.textContent = 'Войти';
+      msg.textContent = 'Войдите по почте и паролю, чтобы открыть тендеры';
+    }
+    btn.disabled=false;
+    if (errText) showErr();
+  }
+  function setMode(m){ mode=m; stage='start'; cd.value=''; pw2.value=''; errText=''; render(); }
+  trialCheck(function(){ render(); });
+
+  // адаптивный диапазон — тот же, что у всего мобильного и планшетного
+  // оформления: там окно открывается сразу, без анимации появления
+  function адаптив(){
+    try { return matchMedia('(max-width: 1024px), (max-width: 1366px) and (hover: none) and (pointer: coarse)').matches; }
+    catch (_) { return false; }
+  }
+  function тише(){
+    try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (_) { return false; }
+  }
+  function open(m){
+    setMode(m==='reg' ? 'reg' : 'login');
+    ov.classList.remove('closing'); ov.hidden=false; document.body.classList.add('lg-open');
+    var card = ov.querySelector('.lg-card');
+    if (card) {
+      card.classList.remove('shown', 'anim');
+      if (!адаптив() && !тише()) {
+        card.classList.add('anim');                                   // прежняя анимация появления
+        setTimeout(function(){ card.classList.add('shown'); }, 800);  // страховка: поля видны в любом случае
+      } else {
+        card.classList.add('shown');
+      }
+    }
+    if (адаптив() || тише()) { try { em.focus({preventScroll:true}); } catch(_) { em.focus(); } }
+    else setTimeout(function(){ try{ em.focus(); }catch(_){} }, 700);
+  }
+  function close(){
+    if(ov.hidden) return;
+    if (адаптив() || тише()) {
+      ov.hidden=true; ov.classList.remove('closing'); document.body.classList.remove('lg-open');
+      return;
+    }
+    ov.classList.add('closing');                                       // прежнее закрытие, 360 мс
+    setTimeout(function(){ ov.hidden=true; ov.classList.remove('closing'); document.body.classList.remove('lg-open'); }, 360);
+  }
+  ov.querySelector('.lg-x').addEventListener('click', close);
+  ov.addEventListener('click', function(e){ if(e.target===ov) close(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape') close(); });
+  function link(el, m){ if(el) el.addEventListener('click', function(e){ e.preventDefault(); setMode(m); }); }
+  link(lnkReset,'reset'); link(lnkCode,'code'); link(lnkReg,'reg'); link(lnkLogin,'login');
+
+  Array.prototype.forEach.call(document.querySelectorAll('a[href^="app/"], a[href^="/app/"], a.mobile-nav-account[href^="/app/"]'), function(a){
+    a.addEventListener('click', function(e){
+      // вошедшего никуда не переспрашиваем — он просто идёт в приложение,
+      // даже если нажал «Попробовать бесплатно»
+      if(SESS()) return;
+      // «Попробовать бесплатно» и ссылки с #reg открывают именно регистрацию,
+      // а не вход: переключаться вручную человек не должен
+      var reg = a.getAttribute('href').indexOf('#reg') >= 0 || a.hasAttribute('data-reg');
+      e.preventDefault(); open(reg ? 'reg' : 'login');
+    });
+  });
+  if(location.hash==='#login') open('login'); else if(location.hash==='#reg') open('reg');
+
+  /* Ошибку показываем ПОСЛЕ перерисовки: render() пишет в то же поле
+     подсказку режима и раньше затирал сообщение сервера — пользователь
+     жал «Войти» и видел прежний текст, будто ничего не произошло. */
+  var errText = '';
+  function showErr(){
+    msg.textContent = errText;
+    msg.classList.add('is-err');
+    // подсвечиваем поле, к которому относится ошибка
+    var bad = [];
+    if (/логин|почт|e-mail/i.test(errText)) bad.push(em);
+    if (/парол/i.test(errText)) bad.push(pw);
+    if (/совпада/i.test(errText)) bad.push(pw2);
+    if (/код/i.test(errText) && stage==='confirm') bad.push(cd);
+    bad.forEach(function(i){ if (i) i.classList.add('is-bad'); });
+    var card = msg.closest && msg.closest('.lg-card');
+    if (card) { card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake'); }
+    // аккаунты, заведённые до паролей, входят по коду; сервер намеренно
+    // отвечает одинаково на неверный пароль и на незнакомую почту, поэтому
+    // второй путь подсказываем прямо здесь
+    if (mode==='login' && stage==='start' && /парол/i.test(errText)) {
+      msg.appendChild(document.createElement('br'));
+      var a = document.createElement('a');
+      a.href = '#';
+      a.textContent = 'Пароль ещё не задан? Войти по коду на почту';
+      a.style.cssText = 'color:var(--accent);font-size:13px';
+      a.addEventListener('click', function(ev){ ev.preventDefault(); setMode('code'); });
+      msg.appendChild(a);
+    }
+  }
+  function fail(e){
+    errText = (e && e.message) || 'Ошибка';
+    // сервер отвечает одинаково на чужую почту и неверный пароль — так и пишем
+    if (e && e.status===401 && mode==='login' && stage==='start') errText = 'Неверный логин или пароль';
+    render();
+  }
+  // начал исправлять — красное убираем, возвращаем обычную подсказку
+  [em, pw, pw2, cd].forEach(function(i){
+    if (i) i.addEventListener('input', function(){ if (errText) { errText = ''; render(); } });
+  });
+  function done(d){
+    SESS_SAVE(d.session);
+    btn.disabled=true; btn.textContent='Готово';
+    msg.textContent='Вход выполнен, открываем приложение…';
+    // без задержки: часть браузеров теряет переход, если ждать таймер
+    try { location.assign('/app/'); } catch (_) { location.href = '/app/'; }
+  }
+  btn.addEventListener('click', function(){
+    var email=(em.value||'').trim(), pass=pw.value||'', code=(cd.value||'').trim();
+    errText=''; if(email.indexOf('@')<0){ errText='Введите корректный e-mail'; showErr(); return; }
+    btn.disabled=true; btn.textContent='Секунду…';
+    if(stage==='confirm'){
+      if(mode==='reg'){
+        api('/api/auth/register/confirm',{email:email,code:code}).then(done).catch(fail);
+      } else if(mode==='code'){
+        api('/api/auth/verify',{email:email,code:code}).then(done).catch(fail);
+      } else {
+        if(pass.length<8){ errText='Пароль короче 8 символов'; render(); return; }
+        api('/api/auth/reset/confirm',{email:email,code:code,password:pass}).then(done).catch(fail);
+      }
+      return;
+    }
+    if(mode==='login'){
+      api('/api/auth/login',{email:email,password:pass}).then(done).catch(fail);
+    } else if(mode==='reg'){
+      if(pass.length<8){ errText='Пароль короче 8 символов'; render(); return; }
+      if(pass!==(pw2.value||'')){ errText='Пароли не совпадают'; render(); return; }
+      api('/api/auth/register/start',{email:email,password:pass,password2:pw2.value})
+        .then(function(){ stage='confirm'; render(); cd.focus(); }).catch(fail);
+    } else if(mode==='reset'){
+      api('/api/auth/reset/start',{email:email})
+        .then(function(){ stage='confirm'; render(); cd.focus(); }).catch(fail);
+    } else {  // старый вход по одноразовому коду
+      api('/api/auth/request',{email:email})
+        .then(function(){ stage='confirm'; render();
+                          btn.textContent='Войти'; msg.textContent='Код отправлен на '+email;
+                          cd.focus(); }).catch(fail);
+    }
+  });
+  // отдельная ветка подтверждения для режима «код на почту»
+  cd.addEventListener('keydown', function(e){ if(e.key==='Enter') btn.click(); });
+  [em,pw,pw2].forEach(function(i){ i.addEventListener('keydown', function(e){ if(e.key==='Enter') btn.click(); }); });
+  render();
+})();
+</script>
+<script>/* карусель объявлений: автопрокрутка каждые 2с, клик по точке — показать объявление */
+(function(){var c=document.getElementById('mp-carousel');if(!c)return;var track=c.querySelector('.mp-track');var dots=[].slice.call(c.querySelectorAll('.mp-dot'));var n=dots.length;if(!track||!n)return;var i=0,timer=null;function go(k){i=(k%n+n)%n;track.style.transform='translateX(-'+(i*100)+'%)';for(var j=0;j<n;j++)dots[j].classList.toggle('on',j===i);}function start(){stop();timer=setInterval(function(){go(i+1);},2000);}function stop(){if(timer){clearInterval(timer);timer=null;}}for(var j=0;j<n;j++){(function(idx){dots[idx].addEventListener('click',function(e){e.preventDefault();e.stopPropagation();go(idx);start();});})(j);}c.addEventListener('mouseenter',stop);c.addEventListener('mouseleave',start);go(0);start();})();</script>
+</body></html>
