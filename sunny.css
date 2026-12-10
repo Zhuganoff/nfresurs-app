@@ -459,3 +459,23 @@ body.m-menu-open{overflow:hidden}
   #platform-rows{gap:4px!important}
   #platform-rows .platform-track{height:38px!important}
 }
+
+/* Компактизация, добор 4 (2026-12-10, green16): подвал/отзывы/тарифы — финальная
+   подгонка к целевым высотам. Только десктоп. */
+@media(min-width:761px){
+  /* Подвал 125→~90: бренд в одну строку, поля плотнее */
+  footer.reference-footer{padding-top:10px!important;padding-bottom:12px!important;gap:8px!important}
+  .footer-brand{white-space:nowrap;font-size:15px!important}
+  .footer-brand img{width:28px!important;height:28px!important}
+  .footer-note{font-size:10.5px!important}
+
+  /* Отзывы 490→~450: ужать поля ответа, подписи и панель управления */
+  #reviews{padding-top:20px!important;padding-bottom:20px!important}
+  #reviews .response{padding:10px 14px!important;margin-bottom:0!important}
+  #reviews .review-reply{margin:4px 0 6px!important}
+  #reviews .review-controls{margin-top:10px!important}
+
+  /* Тарифы 398→~375 */
+  #pricing .pricing-grid{gap:18px!important}
+  #pricing .pricing-card{padding-left:20px!important;padding-right:20px!important}
+}
