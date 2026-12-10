@@ -397,3 +397,36 @@ body.m-menu-open{overflow:hidden}
   footer.reference-footer{padding-top:16px!important;padding-bottom:18px!important}
   .footer-note{font-size:11px!important}
 }
+
+/* Компактизация, добор 2 (2026-12-10, green14): добиваем остаточную высоту до
+   ~3800 — продавец/тарифы/отзывы/площадки/услуги. Только десктоп. */
+@media(min-width:761px){
+  /* §10 Продавец 255→~160: внутр. div несёт свой min-height:255 + padding 36 */
+  .reference-seller>div{min-height:0!important;padding-top:22px!important;padding-bottom:22px!important}
+
+  /* §8 Тарифы 438→~375: убрать 46px-распор у 1-й карточки, ужать заголовок */
+  #pricing .pricing-card:first-child h3{margin-bottom:24px!important}
+  #pricing .pricing-card h3{margin-bottom:14px!important}
+  #pricing .pricing-saving{margin-bottom:16px!important}
+  #pricing .pricing-heading{margin-bottom:16px!important}
+  #pricing .pricing-heading h2{margin:6px 0!important}
+
+  /* §10 Отзывы 583→~470: ужать вертикальные поля карточки и текст */
+  #reviews .review-strip{padding-top:16px!important;padding-bottom:16px!important}
+  #reviews .review-body{font-size:14px!important;line-height:1.5!important}
+  #reviews .review-title{margin:4px 0 6px!important;font-size:18px!important}
+  #reviews .review-liquid{margin-top:12px!important}
+  #reviews .response{padding:14px 16px!important}
+
+  /* §4 Площадки 177→~120: тоньше бегущие ряды (оба ряда сохранены — в них разные
+     источники), меньше значки/шрифт, плотнее между рядами */
+  #platform-rows{gap:6px!important}
+  #platform-rows .platform-track{height:42px!important}
+  #platform-rows .platform-name{font-size:13px!important}
+  #platform-rows .platform-icon img{width:22px!important;height:22px!important}
+  .platforms .platforms-label{margin-bottom:10px!important}
+
+  /* §5 Услуги-карточки 536→~500: ужать внутр. padding и вводный абзац */
+  #offers .entry-card{padding-top:20px!important;padding-bottom:20px!important}
+  #offers .entry-intro{margin-bottom:12px!important}
+}
