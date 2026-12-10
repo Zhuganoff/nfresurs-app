@@ -319,3 +319,81 @@ html,body{touch-action:manipulation}          /* §6/§42: без случайн
 .m-menu-nav a{padding:14px 10px;font-size:17px;font-weight:600;color:#293A2E;border-bottom:1px solid #eef3ef}
 .m-menu-account{color:#3D804C!important}
 body.m-menu-open{overflow:hidden}
+
+/* ======================================================================
+   КОМПАКТИЗАЦИЯ ДЕСКТОПА ПО ЭТАЛОНУ ФАБЛУ (пакет 2026-12-10). Весь блок —
+   @media(min-width:761px), чтобы не задеть мобильную вёрстку (её правила в
+   @media(max-width:760px) выше по файлу). Цель: 5355→~3800, честными отступами.
+   ====================================================================== */
+@media(min-width:761px){
+  /* §6 Направления: убрать eyebrow над заголовком, ужать верх */
+  .directions-title{padding-top:28px!important;padding-bottom:0!important}
+  .directions-title .card-eyebrow{display:none!important}
+  .directions-title h2{font-size:clamp(28px,2.6vw,33px);line-height:1.18;margin:0}
+  .direction-grid{padding-top:18px!important}
+
+  /* §2 Главные заголовки секций 30-34 (не 36-42), строки ужать */
+  #resource-life h2{font-size:clamp(26px,2.6vw,32px)!important;margin:0 0 10px!important}
+  #trust h2{font-size:clamp(26px,2.4vw,32px)}
+  #reviews h2{font-size:clamp(26px,2.4vw,32px)}
+  .pricing-heading h2{font-size:clamp(26px,2.4vw,32px)!important}
+
+  /* §7 Озеро 335→~250: одна кнопка, без 3 плашек, ужать padding */
+  #resource-life{padding:22px 42px!important}
+  #resource-life .eco-secondary{display:none!important}
+  #resource-life .eco-path{display:none!important}
+  #resource-life .eco-actions{margin-top:14px!important}
+  #resource-life .eco-foot{margin-top:10px!important}
+
+  /* §7 Проверка: ужать верхний padding 69→30 */
+  #trust{padding-top:30px!important;padding-bottom:6px!important}
+
+  /* Рейтинг: ужать внешний отступ */
+  .external-reputation{margin-top:28px!important}
+
+  /* §8 Тарифы: ужать внешние поля 64→32 */
+  #pricing.pricing-section{margin-top:32px!important;margin-bottom:32px!important}
+  #pricing .pricing-heading{margin-bottom:20px!important}
+
+  /* §4 Площадки 190→~90 + вводный текст ужать */
+  .platforms{margin-top:22px!important;padding-bottom:8px!important}
+  .service-story{padding-top:18px!important;padding-bottom:18px!important}
+
+  /* §9 Реферал — узкая горизонтальная полоса (~135) */
+  .ref-bar{margin:0 auto!important;padding:14px 20px!important}
+  .ref-bar-in{display:flex;align-items:center;gap:22px;
+    background:linear-gradient(160deg,#F0F6E9,#E6F4ED);border:1px solid #DDE6D7;
+    border-radius:20px;padding:20px 26px}
+  .ref-bar-ic{flex:0 0 44px;width:44px;height:44px;color:#3D804C}
+  .ref-bar-ic svg{width:44px;height:44px}
+  .ref-bar-tx{flex:1;min-width:0}
+  .ref-bar-tx h2{margin:0 0 4px;font-size:clamp(20px,2.1vw,24px);font-weight:700;color:#293A2E;line-height:1.2}
+  .ref-bar-tx h2 span{color:#3D804C}
+  .ref-bar-tx p{margin:0;font-size:15px;line-height:1.45;color:#4b5a4f;max-width:760px}
+  .ref-bar-btn{flex:0 0 auto;background:#3D804C;color:#fff;font-weight:700;font-size:15px;
+    padding:12px 26px;border-radius:999px;text-decoration:none;white-space:nowrap}
+  .ref-bar-btn:hover{background:#316C40}
+
+  /* §9 Природа — узкая горизонтальная полоса (~135), тонкий счётчик справа */
+  #nature-support.future-impact{display:flex!important;align-items:center;gap:28px;
+    margin:16px auto!important;padding:22px 28px!important}
+  #nature-support>div:first-child{flex:1;min-width:0}
+  #nature-support .impact-mark{font-size:11px}
+  #nature-support #impact-heading{font-size:clamp(20px,2.1vw,26px)!important;margin:0 0 4px!important}
+  #nature-support>div:first-child>p{margin:0;font-size:15px;line-height:1.45}
+  #nature-support>div:last-child{flex:0 0 auto;border-left:1px solid #DDE6D7;padding-left:28px}
+  #nature-support .impact-status{display:none!important}
+  #nature-support .impact-counter{margin:0!important;padding:0!important;border:0!important;background:none!important;gap:2px!important}
+  #nature-support .impact-counter strong{font-size:28px!important}
+  #nature-support .impact-counter small{display:none!important}
+  #nature-support .impact-counter>span:not(.counter-demo){font-size:13px!important}
+
+  /* §10 Отзывы 651→~390: ужать внешние поля и пустоты */
+  #reviews{padding-top:30px!important;padding-bottom:32px!important}
+  #reviews .review-liquid{margin-top:14px}
+
+  /* §10 Продавец 255→~175, подвал 151→~80 */
+  .reference-seller{min-height:0!important}
+  footer.reference-footer{padding-top:16px!important;padding-bottom:18px!important}
+  .footer-note{font-size:11px!important}
+}
