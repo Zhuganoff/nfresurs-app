@@ -617,10 +617,10 @@ body.m-menu-open{overflow:hidden}
   /* 09 Четыре раскрытия — равные ряды, зелёные контурные значки, без квадратов;
      шеврон закрытых ВПРАВО (раскрытие → вниз), у «Проверки» (#trust) ВНИЗ → поворот */
   [data-m-collapse]{margin:0 auto 8px!important;border-color:#D4DED7!important}
-  .m-collapse-header{min-height:50px!important;padding:10px 12px!important;font-size:15.5px!important;font-weight:700!important;color:#1B301E!important}
-  .m-collapse-header .m-ch-ic{background:none!important;color:#1B7A34!important;flex:0 0 25px!important;width:25px!important;height:25px!important}
-  .m-collapse-header .m-ch-ic svg{width:25px!important;height:25px!important;stroke-width:2!important}
-  .m-collapse-header .m-ch-tx{font-size:15.5px!important;font-weight:700!important;color:#1B301E!important}
+  .m-collapse-header{min-height:50px!important;padding:10px!important;font-size:13.5px!important;font-weight:700!important;color:#1B301E!important}
+  .m-collapse-header .m-ch-ic{background:none!important;color:#1B7A34!important;flex:0 0 22px!important;width:22px!important;height:22px!important}
+  .m-collapse-header .m-ch-ic svg{width:22px!important;height:22px!important;stroke-width:2!important}
+  .m-collapse-header .m-ch-tx{font-size:13.5px!important;font-weight:700!important;color:#1B301E!important;line-height:1.15!important}
   .m-collapse-header .m-ch-ar{color:#4a5a4f!important}
   .m-collapse-header[aria-expanded="true"] .m-ch-ar{transform:rotate(90deg)}
   .m-collapse-header[aria-expanded="true"] .m-ch-ar--trust{transform:rotate(180deg)}
