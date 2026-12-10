@@ -1673,7 +1673,7 @@ header.app .app-name { font-weight:800; font-size:15px; line-height:1.08; letter
 header.app .app-sub { display:none; }
 @media (max-width:360px) { .brand .brand-name { font-size:13px; } }
 </style>
-<link rel="stylesheet" href="theme-copper.css?v=25">
+<link rel="stylesheet" href="theme-copper.css?v=26">
 </head>
 <body data-pane="tenders">
   <script>
@@ -2573,6 +2573,13 @@ function pDateMs(d){ if(!d)return null; var s=String(d),m=s.match(/(\d{4})-(\d{2
   else{m=s.match(/(\d{2})\.(\d{2})\.(\d{4})(?:\s+(\d{2}):(\d{2}))?/);if(!m)return null;dd=+m[1];mo=+m[2];y=+m[3];hh=m[4]!=null?+m[4]:23;mm=m[5]!=null?+m[5]:59;}
   return Date.UTC(y,mo-1,dd,hh-3,mm); }
 function dlInfo(d){var ms=pDateMs(d);if(ms==null)return{txt:'срок в описании',cls:''};var now=Date.now();var tm=dlTime(d);var lab=new Date(ms).toLocaleDateString('ru-RU',{day:'numeric',month:'short',timeZone:'Europe/Moscow'});if(ms<now)return{txt:'завершён',cls:''};var days=Math.floor((ms-now)/864e5);if(days<=2)return{txt:`до ${lab}${tm} · ${days===0?'сегодня':days+' дн.'}`,cls:'urgent'};return{txt:`до ${lab}${tm}`,cls:days<=14?'':'fresh'};}
+// короткий срок для КАРТОЧКИ ленты (эталон Фаблу §1/§4): «До 10 дек., 12:15»
+// — срочный с временем и красным; обычный только дата и зелёным. Полный
+// срок с (МСК) и «сегодня» остаётся в правой панели (dlInfo).
+function dlShort(d){var ms=pDateMs(d);if(ms==null)return{txt:'срок в описании',cls:''};var now=Date.now();var lab=new Date(ms).toLocaleDateString('ru-RU',{day:'numeric',month:'short',timeZone:'Europe/Moscow'});if(ms<now)return{txt:'Завершён',cls:''};var days=Math.floor((ms-now)/864e5);var mt=String(d||'').match(/(?:T|\s)(\d{2}):(\d{2})/);var hm=(mt&&!(mt[1]==='00'&&mt[2]==='00'))?', '+mt[1]+':'+mt[2]:'';if(days<=2)return{txt:'До '+lab+hm,cls:'urgent'};return{txt:'До '+lab,cls:''};}
+// значение ячейки «Приём заявок до» в сводке правой панели (эталон §5):
+// «10 дек., 12:15 (МСК)» — без дублирующего «до», без «· сегодня».
+function dlStrip(d){var ms=pDateMs(d);if(ms==null)return'Уточняется';if(ms<Date.now())return'Завершён';var lab=new Date(ms).toLocaleDateString('ru-RU',{day:'numeric',month:'short',timeZone:'Europe/Moscow'});var mt=String(d||'').match(/(?:T|\s)(\d{2}):(\d{2})/);return (mt&&!(mt[1]==='00'&&mt[2]==='00'))?lab+', '+mt[1]+':'+mt[2]+' (МСК)':lab;}
 const heart=f=>f?'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20s-7-4.5-9.3-9A5 5 0 0 1 12 5.5 5 5 0 0 1 21.3 11C19 15.5 12 20 12 20Z"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20s-7-4.5-9.3-9A5 5 0 0 1 12 5.5 5 5 0 0 1 21.3 11C19 15.5 12 20 12 20Z"/></svg>';
 
 function key(t){return t.site+':'+(t.url||t.title);}
@@ -2622,7 +2629,7 @@ function card(t){
   // Компактная карточка-«молоток» (ТЗ §7.3): слева молоток, по центру название +
   // площадка·объём + город отгрузки, справа «Приём заявок» + срок и избранное.
   // Цена, продавец, регион, документы, переход — в правой панели (openTender).
-  return `<article class="card tc${nw?' new':''}${favCls}" data-key="${kk}"><span class="tc-gavel" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m13 3 8 8M11 5l8 8M12 4 6 10l7 7 6-6M5 11l7 7M10 14l-7 7M14 21h8"/></svg></span><div class="tc-body"><div class="tc-head"><strong class="tc-title">${escH(cleanTitle(t.title))}</strong><span class="tc-head-r"><button class="fav ${on?'on':''}" title="В избранное" data-k="${kk}">${heart(on)}</button></span></div><small class="tc-meta">${escH(t.site_title||PLATFORMS[t.site]||t.site)}${nw?' · <span class="tc-new">Новый</span>':''}${t.volume?' · '+escH(t.volume):''}</small><div class="tc-foot"><small class="tc-city">Город отгрузки: ${t.city?escH(t.city):'не указан'}</small><span class="tc-deadline ${dl.cls}">${dl.txt}</span></div></div></article>`;
+  return `<article class="card tc${nw?' new':''}${favCls}" data-key="${kk}"><span class="tc-gavel" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m13 3 8 8M11 5l8 8M12 4 6 10l7 7 6-6M5 11l7 7M10 14l-7 7M14 21h8"/></svg></span><div class="tc-body"><div class="tc-head"><strong class="tc-title">${escH(cleanTitle(t.title))}</strong><span class="tc-head-r"><button class="fav ${on?'on':''}" title="В избранное" data-k="${kk}">${heart(on)}</button></span></div><small class="tc-meta">${escH(t.site_title||PLATFORMS[t.site]||t.site)}${nw?' · <span class="tc-new">Новый</span>':''}${t.volume?' · '+escH(t.volume):''}</small><div class="tc-foot"><small class="tc-city">${city?escH(city):'Отгрузка: уточняется'}</small><span class="tc-deadline ${dlShort(t.deadline).cls}">${dlShort(t.deadline).txt}</span></div></div></article>`;
 }
 // модалка тендера: краткое описание + Перейти / Отправить документы
 let _modalT=null;
@@ -2885,7 +2892,7 @@ function openTender(t){
     cell('Цена лота', price||'Не указана') +
     cell('Объём', t.volume||'Не указан') +
     cell('Место отгрузки', city||'Не указано') +
-    cell('Приём заявок до', dl.txt);
+    cell('Приём заявок до', dlStrip(t.deadline));
   function drow(k,v){ return v?'<div class="det-row"><div class="det-k">'+escH(k)+'</div><div class="det-v">'+escH(String(v)).replace(/\n/g,'<br>')+'</div></div>':''; }
   var aboutBase = drow('Номер процедуры', t.number||'') + drow('Продавец и организатор', t.seller||'') + drow('Материал и категория', cat);
   var shipBase = drow('Область', regionOf(t)||'');

@@ -545,3 +545,90 @@ html, body { touch-action: manipulation; }
   body.kb-open nav.tabbar{ transform: translateY(130%); transition: transform .2s ease; }
   body.kb-open nav.tabbar .tabpill{ opacity: 0; }
 }
+
+
+/* ======================================================================
+   ЛЕНТА «РЕАЛИЗАЦИЯ» НА ДЕСКТОПЕ — отдельные карточки по эталону Фаблу
+   (пакет 2026-12-10). Блок последний → выигрывает тай-брейки. Правит ТОЛЬКО
+   вид карточек ленты и ширину колонок; разметку/JS не трогает. РАСКЛАДКА —
+   для обеих тем; ЦВЕТА — светлые по эталону (§8.4) + тёмные отдельным блоком.
+   ====================================================================== */
+@media (min-width:1024px){
+  /* --- Колонки (§2): меню ~298, колонка ленты ~430 (=--list+--list-pad+12) --- */
+  :root, :root[data-theme="light"], :root[data-theme="dark"]{ --side:298px; --list:390px; }
+
+  /* --- Светлая рабочая область: убрать зелёный градиент и фоновую сетку (§2);
+         гаснет и верхняя полоса. Тёмную тему не трогаем. --- */
+  :root:not([data-theme="dark"]) body::before,
+  :root:not([data-theme="dark"]) body::after{ display:none !important; }
+  :root:not([data-theme="dark"]) main{ background:#FFFFFF; }
+
+  /* ---------- РАСКЛАДКА (обе темы) ---------- */
+  #tenders-list, #fav-list{ display:flex !important; flex-direction:column; gap:6px;
+    background:transparent !important; border:0 !important; }
+  #tenders-list .spinner, #tenders-list .empty, #fav-list .empty{ align-self:stretch; }
+  #tenders-list .card.tc, #fav-list .card.tc{
+    display:grid; grid-template-columns:22px minmax(0,1fr); gap:12px; align-items:start;
+    border-radius:12px !important; border-top-width:1px !important;
+    padding:11px 14px !important; margin:0 !important; box-shadow:none !important;
+    -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+    transition:background .15s ease, border-color .15s ease; }
+  #tenders-list .card.tc:first-child, #fav-list .card.tc:first-child,
+  #tenders-list .card.tc:last-child, #fav-list .card.tc:last-child{ border-radius:12px !important; }
+  /* гасим медно-золотые/синие рамки-переливы избранного и нового (эталон их не содержит) */
+  #tenders-list .card.tc.fav-mark::after, #fav-list .card.tc.fav-mark::after,
+  #tenders-list .card.tc.fav-hot::after, #fav-list .card.tc.fav-hot::after,
+  #tenders-list .card.tc.new::after, #fav-list .card.tc.new::after{ content:none !important; display:none !important; }
+  /* типографика-размеры (обе темы) §3 */
+  .card.tc .tc-gavel{ width:22px; } .card.tc .tc-gavel svg{ width:19px; height:19px; }
+  .card.tc .tc-title{ font-size:16px !important; line-height:20px !important; font-weight:680 !important; -webkit-line-clamp:2; }
+  .card.tc .tc-head-r .fav{ padding:6px !important; } .card.tc .tc-head-r .fav svg{ width:19px; height:19px; }
+  .card.tc .tc-meta{ font-size:13px !important; margin-top:4px; }
+  .card.tc .tc-foot{ margin-top:6px; flex-wrap:wrap; column-gap:8px; row-gap:2px; }  /* срок уходит на отдельную строку при нехватке места (§1) */
+  .card.tc .tc-city{ font-size:13px !important; }
+  .card.tc .tc-deadline{ font-size:13px !important; font-weight:700; margin-left:auto; }
+
+  /* ---------- ЦВЕТА — СВЕТЛАЯ ТЕМА (§1/§3) ---------- */
+  :root:not([data-theme="dark"]) #tenders-list .card.tc,
+  :root:not([data-theme="dark"]) #fav-list .card.tc{ background:#FFFFFF !important; border:1px solid #D5DBDA !important; }
+  :root:not([data-theme="dark"]) #tenders-list .card.tc:hover,
+  :root:not([data-theme="dark"]) #fav-list .card.tc:hover{ background:#F5F8F6 !important; border-color:#D5DBDA !important; }
+  :root:not([data-theme="dark"]) #tenders-list .card.tc.sel,
+  :root:not([data-theme="dark"]) #fav-list .card.tc.sel,
+  :root:not([data-theme="dark"]) #tenders-list .card.tc.fav-mark.sel,
+  :root:not([data-theme="dark"]) #fav-list .card.tc.fav-mark.sel{ background:#ECF5ED !important; border-color:#28743C !important; }
+  :root:not([data-theme="dark"]) #tenders-list .card.tc.new,
+  :root:not([data-theme="dark"]) #fav-list .card.tc.new{ background:#EEF6EC !important; border-color:#D5DBDA !important; }
+  :root:not([data-theme="dark"]) #tenders-list .card.tc.new.sel,
+  :root:not([data-theme="dark"]) #fav-list .card.tc.new.sel{ background:#ECF5ED !important; border-color:#28743C !important; }
+  :root:not([data-theme="dark"]) #tenders-list .card.tc.fav-mark,
+  :root:not([data-theme="dark"]) #fav-list .card.tc.fav-mark,
+  :root:not([data-theme="dark"]) #tenders-list .card.tc.fav-hot,
+  :root:not([data-theme="dark"]) #fav-list .card.tc.fav-hot{ background:#FFFFFF !important; border-color:#D5DBDA !important; }
+  :root:not([data-theme="dark"]) #tenders-list .card.tc:focus-visible,
+  :root:not([data-theme="dark"]) #fav-list .card.tc:focus-visible{ outline:2px solid #28743C; outline-offset:2px; }
+  :root:not([data-theme="dark"]) .card.tc .tc-title{ color:#101315 !important; }
+  :root:not([data-theme="dark"]) .card.tc .tc-gavel svg{ color:var(--accent); }
+  :root:not([data-theme="dark"]) .card.tc .tc-meta{ color:#59636B !important; }
+  :root:not([data-theme="dark"]) .card.tc .tc-city{ color:#59636B !important; }
+  :root:not([data-theme="dark"]) .card.tc .tc-deadline{ color:#276137 !important; }
+  :root:not([data-theme="dark"]) .card.tc .tc-deadline.urgent{ color:#AC332B !important; }
+
+  /* ---------- ЦВЕТА — ТЁМНАЯ ТЕМА: отдельные серые карточки, зелёный контур у выбранной ---------- */
+  :root[data-theme="dark"] #tenders-list .card.tc,
+  :root[data-theme="dark"] #fav-list .card.tc{ background:var(--surface) !important; border:1px solid var(--hair) !important; }
+  :root[data-theme="dark"] #tenders-list .card.tc:hover,
+  :root[data-theme="dark"] #fav-list .card.tc:hover{ background:#2A2C30 !important; border-color:var(--hair) !important; }
+  :root[data-theme="dark"] #tenders-list .card.tc.sel,
+  :root[data-theme="dark"] #fav-list .card.tc.sel,
+  :root[data-theme="dark"] #tenders-list .card.tc.fav-mark.sel,
+  :root[data-theme="dark"] #fav-list .card.tc.fav-mark.sel{ background:#303337 !important; border-color:var(--tab-c) !important; box-shadow:none !important; }
+  :root[data-theme="dark"] #tenders-list .card.tc.new,
+  :root[data-theme="dark"] #fav-list .card.tc.new{ background:var(--surface-2) !important; border-color:var(--hair) !important; }
+  :root[data-theme="dark"] #tenders-list .card.tc.fav-mark,
+  :root[data-theme="dark"] #fav-list .card.tc.fav-mark,
+  :root[data-theme="dark"] #tenders-list .card.tc.fav-hot,
+  :root[data-theme="dark"] #fav-list .card.tc.fav-hot{ background:var(--surface) !important; border-color:var(--hair) !important; }
+  :root[data-theme="dark"] .card.tc .tc-deadline{ color:var(--accent) !important; }
+  :root[data-theme="dark"] .card.tc .tc-deadline.urgent{ color:var(--urgent) !important; }
+}
