@@ -596,10 +596,11 @@ body.m-menu-open{overflow:hidden}
   /* 07 Тарифы — одна сетка колонок: цена/итог ВЛЕВО на одной вертикали во всех трёх строках */
   .m-pricing-head h2{color:#1B301E!important;font-weight:720!important;font-size:23px!important}
   .m-pricing-head p{color:#41494B!important;font-size:14px!important}
-  .m-tar{display:grid!important;grid-template-columns:20px 90px 1fr 58px;align-items:center;column-gap:12px;min-height:50px!important;padding:6px 12px!important;border-color:#D4DED7!important;border-radius:10px!important}
+  .m-tar{display:grid!important;grid-template-columns:20px 78px 1fr 50px;align-items:center;column-gap:8px;min-height:50px!important;padding:6px 12px!important;border-color:#D4DED7!important;border-radius:10px!important}
   .m-tar-rd{flex:none!important}
   .m-tar-term{flex:none!important;font-size:15px!important;font-weight:650!important;color:#111713!important}
-  .m-tar-price{position:relative;display:flex!important;flex-wrap:wrap;align-items:baseline;justify-content:flex-start!important;gap:1px 3px!important;line-height:1.1!important;text-align:left!important;padding-left:14px;grid-column:3}
+  .m-tar-price{position:relative;display:flex!important;flex-wrap:wrap;align-items:baseline;justify-content:flex-start!important;gap:1px 3px!important;line-height:1.1!important;text-align:left!important;padding-left:10px;grid-column:3}
+  .m-tar-price b,.m-tar-price small{flex:0 0 auto}
   .m-tar-price::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:1px;height:18px;background:#D4DED7}
   .m-tar-price b{font-size:20px!important;font-weight:700!important;color:#111713!important;line-height:1.1!important}
   .m-tar-price small{font-size:13px!important;font-weight:450!important;color:#505A56!important}
@@ -647,7 +648,7 @@ body.m-menu-open{overflow:hidden}
   .direction-grid button:nth-child(n+4){gap:2px!important;padding:0 1px!important}
   .direction-grid button:nth-child(n+4) .m-dir-ic,.direction-grid button:nth-child(n+4) .m-dir-ic svg{flex:0 0 17px!important;width:17px!important;height:17px!important}
   .direction-grid button:nth-child(n+4) strong{font-size:11px!important}
-  .m-tar{grid-template-columns:18px 78px 1fr 50px!important;column-gap:8px!important}
-  .m-tar-price{padding-left:10px!important}
+  .m-tar{grid-template-columns:18px 72px 1fr 46px!important;column-gap:6px!important}
+  .m-tar-price{padding-left:8px!important}
   .direction-grid button:nth-child(-n+2) strong{font-size:11.5px!important}
 }
