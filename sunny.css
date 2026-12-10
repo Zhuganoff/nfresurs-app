@@ -542,113 +542,117 @@ body.m-menu-open{overflow:hidden}
   /* А. Шрифт — системный Apple стек; базовые цвета ролей */
   body{font-family:-apple-system,BlinkMacSystemFont,system-ui,"Segoe UI",Roboto,Arial,sans-serif}
 
-  /* 01 Шапка: одна горизонталь, без разделительной полосы */
+  /* 01 Шапка по эталону: лого 30×32, «Войти» контур #C8DACB 13/620, бургер #16251A 21×2 */
   .header{border-bottom:0!important}
-  .brand-title{color:#1B301E!important;font-size:16px!important;line-height:1.05!important;font-weight:700!important}
-  .brand .solar-logo,.brand-emblem{width:30px!important;height:30px!important}
-  .header .m-login.button,a.m-login{background:#fff!important;color:#227331!important;border:1px solid #D4DED7!important;font-size:14px!important;font-weight:620!important;box-shadow:none!important}
-  .m-burger{border:0!important;background:none!important;width:44px;height:44px}
-  .m-burger span{background:#1B301E}
-  .m-burger:focus-visible{outline:2px solid #227331;outline-offset:2px;border-radius:6px}
+  .brand-title{color:#17271b!important;font-size:14px!important;line-height:1!important;font-weight:730!important;letter-spacing:-.04em!important}
+  .brand .solar-logo,.brand-emblem{width:30px!important;height:32px!important;object-fit:contain!important}
+  .header .m-login.button,a.m-login{background:#fff!important;color:#256731!important;border:1px solid #C8DACB!important;font-size:13px!important;font-weight:620!important;padding:7px 12px!important;border-radius:6px!important;box-shadow:none!important}
+  .m-burger{border:0!important;background:none!important;width:32px;height:36px}
+  .m-burger span{background:#16251a;height:2px}
+  .m-burger:focus-visible{outline:2px solid #266b31;outline-offset:2px;border-radius:6px}
 
-  /* 02 H1 — три строки одного тёмного цвета; подзаголовок на всю ширину */
-  .reference-hero h1{color:#1B301E!important;font-size:clamp(30px,8.2vw,34px)!important;line-height:1.05!important;letter-spacing:-.025em!important;font-weight:730!important;margin-bottom:10px!important}
-  .equal-slogan .slogan-accent,.equal-slogan .slogan-accent>span{color:#1B301E!important}
-  .hero-sub-m{max-width:none!important;width:100%;color:#41494B!important;font-size:16px;line-height:1.25;margin:0 0 10px}
+  /* 02 H1 — три строки 32/720, один цвет #17271B; подзаголовок 15/#434D47 */
+  .reference-hero h1{color:#17271b!important;font-size:32px!important;line-height:.99!important;letter-spacing:-.046em!important;font-weight:720!important;margin:7px 0 5px!important}
+  .equal-slogan .slogan-accent,.equal-slogan .slogan-accent>span{color:#17271b!important}
+  .hero-sub-m{max-width:none!important;width:100%;color:#434d47!important;font-size:15px!important;line-height:1.24!important;letter-spacing:-.018em!important;margin:0 0 11px!important}
 
-  /* 03 Фото склада + CTA + пробный период */
-  .hero-photo-m{height:98px!important;margin:0 0 8px!important;border-radius:12px;background-position:67% 46%!important;background-size:cover!important}
-  .hero-cta-m{background:#227331!important;color:#fff!important;font-size:16px!important;font-weight:680!important;min-height:46px;border-radius:8px}
-  .hero-trial-m{color:#505A56!important;font-size:13px;margin-top:7px}
+  /* 03 Фото склада (3.83:1, радиус 8) + CTA (градиент 100deg) + пробный период */
+  .hero-photo-m{height:auto!important;aspect-ratio:3.83!important;margin:0 0 8px!important;border-radius:8px!important;background-position:58% 52%!important;background-size:cover!important}
+  .hero-cta-m{background:linear-gradient(100deg,#2d7337,#286731)!important;color:#fff!important;font-size:16px!important;font-weight:650!important;min-height:41px;border-radius:6px}
+  .hero-trial-m{color:#46524b!important;font-size:12px;margin:4px 0 9px}
 
-  /* 04 Площадки — одна полоса без надстрочной надписи и без кнопки паузы (как в эталоне) */
+  /* 04 Площадки — полоса #F3F7F3 радиус7, по трети на источник, лого 17, подпись 12/600,
+     тонкие вертикальные разделители #CBD7CF (без надписи и кнопки паузы отдельной строкой) */
   .platforms .platforms-label{display:none!important}
-  .m-one-row{height:44px!important}
-  .m-one-row .platform-track{height:44px!important}
-  .m-one-row .platform-name{border:0!important;background:none!important;box-shadow:none!important;padding:0!important;color:#111713!important;font-weight:650!important;gap:10px!important;min-height:0!important}
-  .m-one-row .platform-name::after{content:""!important;display:inline-block;width:1px;height:16px;background:#D4DED7;border-radius:1px;margin-left:10px}
+  .platforms #platform-rows,.m-one-row{background:#f3f7f3!important;border-radius:7px!important}
+  .m-one-row{height:34px!important;padding-block:7px!important}
+  .m-one-row .platform-track{height:20px!important}
+  .m-one-row .platform-name{border:0!important;background:none!important;box-shadow:none!important;padding:0 !important;color:#101812!important;font-weight:600!important;font-size:12px!important;letter-spacing:-.035em!important;gap:4px!important;min-height:0!important}
+  .m-one-row .platform-name::after{content:""!important;display:inline-block;width:1px;height:14px;background:#cbd7cf;border-radius:0;margin-left:10px}
   .m-one-row .platform-icon{background:none!important;border-radius:0!important}
-  .m-one-row .platform-icon img{width:20px!important;height:20px!important}
+  .m-one-row .platform-icon img{width:17px!important;height:17px!important}
 
-  /* 05 Пять направлений — кнопки ПО ШИРИНЕ ТЕКСТА (как в эталоне): крупный зелёный
-     контурный знак + жирная чёрная подпись целиком; перенос 2+3 задаёт .m-dir-break.
-     Контентная ширина = подпись никогда не обрезается, поэтому знак/шрифт полноразмерны. */
+  /* 05 Пять направлений — 3+2 по эталону Фаблу: верх Нефтепродукты(39%)/Металлолом(34.5%)/
+     Трубы(26.5%), низ Задвижки/Кабели по 50%; знак 23, подпись 12/550, контент по центру ячейки */
   .direction-grid{display:flex!important;flex-wrap:wrap!important;gap:5px!important;justify-content:flex-start!important}
-  .direction-grid button{flex:0 0 auto!important;width:auto!important;display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;gap:5px!important;padding:0 6px!important;min-height:50px!important;border:1px solid #D4DED7!important;border-radius:11px!important;background:#fff!important;overflow:visible!important}
-  .direction-grid .m-dir-ic{flex:0 0 20px!important;width:20px!important;height:20px!important;color:#1B7A34!important}
-  .direction-grid .m-dir-ic svg{width:20px!important;height:20px!important;stroke-width:2!important}
-  .direction-grid strong{flex:0 0 auto!important;min-width:0!important;font-size:12px!important;font-weight:700!important;color:#1B301E!important;letter-spacing:-.01em!important;line-height:1.1!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important}
-  .direction-grid .m-dir-break{display:block!important;flex:0 0 100%!important;width:100%!important;height:0!important;margin:0!important;padding:0!important;border:0!important}
-  .m-dir-title{margin:2px auto 8px!important;color:#1B301E!important;font-weight:700!important}
-  #offers-m{margin-top:10px!important}
+  .direction-grid .m-dir-break{display:none!important}
+  .direction-grid button{flex:0 0 calc((100% - 10px)*.39)!important;width:auto!important;min-height:40px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;padding:5px 3px!important;border:1px solid #D6DFD9!important;border-radius:7px!important;background:#fff!important;overflow:visible!important}
+  .direction-grid button[data-direction="scrap"]{flex-basis:calc((100% - 10px)*.345)!important}
+  .direction-grid button[data-direction="pipe"]{flex-basis:calc((100% - 10px)*.265)!important}
+  .direction-grid button[data-direction="valve"],.direction-grid button[data-direction="cable"]{flex-basis:calc((100% - 5px)/2)!important}
+  .direction-grid .m-dir-ic{flex:0 0 23px!important;width:23px!important;height:23px!important;color:#246b2b!important}
+  .direction-grid .m-dir-ic svg{width:23px!important;height:23px!important;stroke-width:1.8!important}
+  .direction-grid strong{flex:0 0 auto!important;min-width:0!important;font-size:12px!important;font-weight:550!important;color:#101812!important;letter-spacing:-.01em!important;line-height:1.1!important;white-space:nowrap!important;overflow:visible!important}
+  .m-dir-title{margin:2px auto 8px!important;color:#162d1b!important;font-weight:700!important;font-size:21px!important;line-height:1.14!important}
+  #offers-m{margin-top:12px!important}
 
-  /* 06 Услуги + проверка — открытые контуры (без зелёных квадратов), тёмно-зелёный шеврон */
-  .m-srv{min-height:46px!important;padding:6px 12px!important;border-color:#D4DED7!important;border-radius:12px!important;gap:12px!important}
-  .m-srv-ic{background:none!important;flex:0 0 26px!important;width:26px!important;height:26px!important}
-  .m-srv-ic svg{width:24px!important;height:24px!important;stroke:#217334!important}
-  .m-srv-tx strong{font-size:16px!important;font-weight:650!important;color:#111713!important;line-height:1.15!important}
-  .m-srv-tx small{font-size:13px!important;color:#41494B!important;margin-top:0!important;line-height:1.2!important}
-  .m-srv-ar svg{stroke:#217334!important}
+  /* 06 Услуги — заливка градиентом #F2F7F3→#F6F9F5, сетка 29/1fr/16, заголовок 15/600, подпись 13/400 */
+  .m-srv{min-height:46px!important;padding:7px 10px!important;border:1px solid #D6DFD9!important;border-radius:7px!important;gap:9px!important;background:linear-gradient(100deg,#f2f7f3,#f6f9f5)!important}
+  .m-srv-ic{background:none!important;flex:0 0 29px!important;width:29px!important;height:29px!important}
+  .m-srv-ic svg{width:24px!important;height:24px!important;stroke:#246b2b!important}
+  .m-srv-tx strong{font-size:15px!important;font-weight:600!important;color:#101812!important;line-height:1.13!important;letter-spacing:-.016em!important}
+  .m-srv-tx small{font-size:13px!important;color:#46524a!important;margin-top:2px!important;line-height:1.22!important;font-weight:400!important}
+  .m-srv-ar svg{stroke:#246b2b!important}
 
-  /* 07 Тарифы — одна сетка колонок: цена/итог ВЛЕВО на одной вертикали во всех трёх строках */
-  .m-pricing-head h2{color:#1B301E!important;font-weight:720!important;font-size:23px!important}
-  .m-pricing-head p{color:#41494B!important;font-size:14px!important}
-  .m-tar{display:grid!important;grid-template-columns:20px 82px 1fr 66px;align-items:center;column-gap:8px;min-height:50px!important;padding:6px 12px!important;border-color:#D4DED7!important;border-radius:10px!important}
-  .m-tar-rd{flex:none!important}
-  .m-tar-term{flex:none!important;white-space:nowrap!important;font-size:15px!important;font-weight:650!important;color:#111713!important}
-  .m-tar-price{position:relative;display:flex!important;flex-wrap:wrap;align-items:baseline;justify-content:flex-start!important;gap:1px 3px!important;line-height:1.1!important;text-align:left!important;padding-left:10px;grid-column:3}
-  .m-tar-price b,.m-tar-price small{flex:0 0 auto}
-  .m-tar-price::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:1px;height:18px;background:#D4DED7}
-  .m-tar-price b{font-size:20px!important;font-weight:700!important;color:#111713!important;line-height:1.1!important}
-  .m-tar-price small{font-size:13px!important;font-weight:450!important;color:#505A56!important}
-  .m-tar-price em{grid-column:auto!important;justify-self:auto!important;flex-basis:100%;font-size:12px!important;font-weight:450!important;color:#505A56!important;line-height:1.15!important}
-  .m-tar-badge{position:static!important;grid-column:4;justify-self:start;margin:0!important;align-self:center;white-space:nowrap;background:#227331!important;font-size:10px!important;font-weight:650;padding:3px 7px!important;border-radius:999px}
-  .m-tar[aria-checked="true"]{border-color:#227331!important;background:#EDF5EC!important}
-  .m-tar[aria-checked="true"] .m-tar-rd{border-color:#227331!important;box-shadow:inset 0 0 0 4px #227331!important}
-  .m-reg{background:#227331!important;color:#fff!important;font-weight:680!important;min-height:46px;border-radius:8px}
+  /* 07 Тарифы — одна строка по эталону (.plan): [radio+срок | цена/мес | Итого | Выгоднее] */
+  .m-pricing-head h2{color:#162d1b!important;font-weight:700!important;font-size:21px!important}
+  .m-pricing-head p{color:#4e5753!important;font-size:14px!important}
+  .m-tariffs{display:grid!important;gap:4px!important}
+  .m-tar{display:grid!important;grid-template-columns:minmax(82px,1.18fr) minmax(79px,1fr) minmax(72px,.96fr) 58px!important;align-items:center!important;column-gap:5px!important;min-height:44px!important;padding:3px 7px!important;border:1px solid #D6DFD9!important;border-radius:7px!important;line-height:1.05!important;white-space:nowrap!important}
+  .m-tar-period{display:flex!important;align-items:center!important;gap:6px!important;font-size:13px!important;font-weight:600!important;color:#101812!important;border-right:1px solid #c7d1cb!important;min-height:17px!important}
+  .m-tar-rd{flex:0 0 15px!important;width:15px!important;height:15px!important;border:2px solid #b7c7bb!important;border-radius:50%!important}
+  .m-tar-term{font-size:13px!important;font-weight:600!important;color:#101812!important}
+  .m-tar-price{display:block!important;font-size:16px!important;font-weight:700!important;letter-spacing:-.04em!important;color:#101812!important;text-align:left!important;padding:0!important}
+  .m-tar-price::before{display:none!important}
+  .m-tar-price b{font-size:16px!important;font-weight:700!important;color:#101812!important}
+  .m-tar-price small{font-size:11.5px!important;font-weight:400!important;color:#46504c!important;letter-spacing:0!important}
+  .m-tar-sum{font-size:11.5px!important;font-weight:400!important;color:#46504c!important;letter-spacing:0!important}
+  .m-tar-badge{justify-self:end!important;grid-column:4!important;align-self:center!important;margin:0!important;background:#2c7538!important;color:#fff!important;font-size:10px!important;font-weight:650!important;letter-spacing:-.01em!important;padding:3px!important;border-radius:4px!important;white-space:nowrap!important}
+  .m-tar[aria-checked="true"]{border-color:#246d30!important;background:linear-gradient(95deg,#edf6ec,#f3f9f3)!important}
+  .m-tar[aria-checked="true"] .m-tar-rd{border-color:#246d30!important;box-shadow:inset 0 0 0 4px #246d30!important}
+  .m-reg{background:#287332!important;color:#fff!important;font-weight:650!important;min-height:44px;border-radius:6px;margin-top:8px!important}
 
   /* 08 Баннер природы (озеро) — только две короткие надписи белым */
   .resource-life .card-eyebrow{display:none!important}
   .resource-life .eco-full-m,.resource-life .eco-actions,.resource-life .eco-path,.resource-life .eco-foot{display:none!important}
-  .resource-life{min-height:98px!important;padding:18px!important;margin-bottom:16px!important}
-  .resource-life h2{color:#fff!important;font-size:clamp(20px,5.6vw,24px)!important;font-weight:700!important;margin:0 0 6px!important}
-  .eco-sub-m{display:block!important;color:#fff!important;font-size:14px!important;line-height:1.3;font-weight:400;margin:0;text-shadow:0 1px 4px rgba(0,0,0,.45)}
+  .resource-life{min-height:77px!important;padding:11px 13px!important;margin-bottom:8px!important}
+  .resource-life h2{color:#fff!important;font-size:19px!important;font-weight:700!important;letter-spacing:-.035em!important;margin:0 0 3px!important}
+  .eco-sub-m{display:block!important;color:#fff!important;font-size:12px!important;line-height:1.21;font-weight:400;margin:0;text-shadow:0 1px 4px rgba(0,0,0,.45)}
 
   /* 09 Четыре раскрытия — равные ряды, зелёные контурные значки, без квадратов;
      шеврон закрытых ВПРАВО (раскрытие → вниз), у «Проверки» (#trust) ВНИЗ → поворот */
-  [data-m-collapse]{margin:0 auto 8px!important;border-color:#D4DED7!important}
-  .m-collapse-header{min-height:50px!important;padding:10px!important;font-size:13.5px!important;font-weight:700!important;color:#1B301E!important}
-  .m-collapse-header .m-ch-ic{background:none!important;color:#1B7A34!important;flex:0 0 22px!important;width:22px!important;height:22px!important}
-  .m-collapse-header .m-ch-ic svg{width:22px!important;height:22px!important;stroke-width:2!important}
-  .m-collapse-header .m-ch-tx{font-size:13.5px!important;font-weight:700!important;color:#1B301E!important;line-height:1.15!important}
+  [data-m-collapse]{margin:0 auto 4px!important;border-color:#D6DFD9!important;border-radius:7px!important}
+  .m-collapse-header{min-height:38px!important;padding:4px 9px!important;font-size:14px!important;font-weight:600!important;color:#101812!important;gap:8px!important}
+  .m-collapse-header .m-ch-ic{background:none!important;color:#246b2b!important;flex:0 0 21px!important;width:21px!important;height:21px!important}
+  .m-collapse-header .m-ch-ic svg{width:21px!important;height:21px!important;stroke-width:1.8!important}
+  .m-collapse-header .m-ch-tx{font-size:14px!important;font-weight:600!important;color:#101812!important;line-height:1.15!important}
   .m-collapse-header .m-ch-ar{color:#4a5a4f!important}
   .m-collapse-header[aria-expanded="true"] .m-ch-ar{transform:rotate(90deg)}
   .m-collapse-header[aria-expanded="true"] .m-ch-ar--trust{transform:rotate(180deg)}
 
-  /* 10 Плашка продавца + подвал */
-  .reference-seller{background:#EEF5EF!important}
-  .reference-seller>div{padding:14px!important;display:flex;flex-direction:column}
-  .reference-seller h2.m-only{font-size:20px!important;font-weight:680!important;color:#1B301E!important;margin:0!important}
-  .reference-seller p.m-only{font-size:14px!important;font-weight:400!important;color:#41494B!important;margin:4px 0 0!important}
-  .m-sell-btn{margin-top:9px!important;background:#227331!important;color:#fff!important;font-weight:680!important;min-height:46px;border-radius:8px}
+  /* 10 Плашка продавца (текст слева, кнопка справа в одной строке) + подвал — по эталону */
+  .reference-seller{background:linear-gradient(95deg,#eff6ef,#e9f2eb)!important;border-radius:8px!important}
+  .reference-seller>div{display:grid!important;grid-template-columns:minmax(0,1fr) max-content!important;gap:8px!important;align-items:center!important;padding:9px 10px!important}
+  .reference-seller h2.m-only{grid-column:1!important;grid-row:1!important;font-size:15px!important;font-weight:700!important;color:#162d1b!important;margin:0!important;line-height:1.14!important}
+  .reference-seller p.m-only{grid-column:1!important;grid-row:2!important;font-size:12px!important;font-weight:400!important;color:#3f4b42!important;margin:3px 0 0!important;line-height:1.2!important}
+  .m-sell-btn{grid-column:2!important;grid-row:1/3!important;align-self:center!important;margin:0!important;background:#287332!important;color:#fff!important;font-weight:650!important;min-height:36px!important;border-radius:6px!important;font-size:11.5px!important;padding:5px 8px!important;white-space:nowrap!important;max-width:none!important}
   footer.reference-footer{align-items:stretch!important}
-  footer.reference-footer .footer-top{width:100%!important;flex-wrap:nowrap;align-items:center}
-  .footer-brand{display:flex!important;flex-direction:row!important;align-items:center!important;color:#1B301E!important;font-size:13px!important;font-weight:600!important;gap:8px!important;white-space:nowrap}
-  .footer-brand img{width:20px!important;height:20px!important;opacity:1!important}
-  .footer-links{gap:16px}
-  .footer-links a{font-size:13px!important;color:#227331!important}
-  .footer-note{font-size:11.5px!important;color:#505A56!important;line-height:1.5!important}
+  footer.reference-footer .footer-top{width:100%!important;flex-wrap:nowrap;align-items:center;padding-top:11px}
+  .footer-brand{display:flex!important;flex-direction:row!important;align-items:center!important;color:#192c1e!important;font-size:12px!important;font-weight:600!important;gap:7px!important;white-space:nowrap}
+  .footer-brand img{width:19px!important;height:20px!important;opacity:1!important}
+  .footer-links{gap:10px}
+  .footer-links a{font-size:11px!important;color:#4d5b51!important}
+  .footer-note{font-size:11px!important;color:#4d5b51!important;line-height:1.5!important}
 }
 
-/* green19b — очень узкий телефон (≤360): «Задвижки» целиком + тариф в одну высоту */
-@media(max-width:360px){
-  /* Направления на 360: кнопки по-прежнему по ширине текста, чуть компактнее поля/шрифт,
-     чтобы три кнопки ряда 2 умещались в один ряд на узком экране */
-  .direction-grid{gap:4px!important}
-  .direction-grid button{padding:0 5px!important;gap:4px!important}
-  .direction-grid strong{font-size:11.5px!important}
+/* green19b — узкий телефон: по эталону (≤375 знак 20/зазор 3; ≤359 тариф в 3 колонки) */
+@media(max-width:375px){
+  .direction-grid{gap:3px!important}
   .direction-grid .m-dir-ic,.direction-grid .m-dir-ic svg{width:20px!important;height:20px!important;flex-basis:20px!important}
-  /* Тариф на 360: «6 месяцев» в срок (без переноса) + сумма с 4 цифрами в цену */
-  .m-tar{grid-template-columns:18px 78px 1fr 60px!important;column-gap:6px!important}
-  .m-tar-price{padding-left:8px!important}
+  .direction-grid strong{font-size:11.5px!important}
+}
+@media(max-width:359px){
+  .m-tar{grid-template-columns:1fr 1fr auto!important}
+  .m-tar-sum{grid-column:2!important}
+  .m-tar-badge{grid-area:1/3/3!important}
 }
