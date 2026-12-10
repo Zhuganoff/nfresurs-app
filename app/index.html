@@ -1673,7 +1673,7 @@ header.app .app-name { font-weight:800; font-size:15px; line-height:1.08; letter
 header.app .app-sub { display:none; }
 @media (max-width:360px) { .brand .brand-name { font-size:13px; } }
 </style>
-<link rel="stylesheet" href="theme-copper.css?v=26">
+<link rel="stylesheet" href="theme-copper.css?v=27">
 </head>
 <body data-pane="tenders">
   <script>
@@ -2565,6 +2565,16 @@ function cleanTitle(t){return String(t==null?'':t).replace(/^Запрос пре
 // XSS-защита: данные тендеров скрейпятся с внешних площадок — не доверяем.
 function safeUrl(u){ u=String(u==null?'':u); return /^https?:\/\//i.test(u)?u.replace(/"/g,'%22'):'#'; }
 function fmtPrice(p){if(!p)return null;const m=p.match(/([\d\s.,]+)\s*(RUB|₽|руб)?/i);if(!m)return p;let n=parseFloat(m[1].replace(/\s/g,'').replace(',','.'));if(isNaN(n))return p;if(n===0)return null;return n.toLocaleString('ru-RU',{maximumFractionDigits:0})+' ₽';}
+// строгий форматтер рублёвой цены для значений-деталей (§5): только если значение
+// ЦЕЛИКОМ число+валюта (RUR/RUB/руб/₽) — тогда «2 946 944,87 ₽», точность сохраняем.
+// Свободный текст источника не трогаем (возвращаем null → отрисуется как есть).
+function fmtRub(v){var s=String(v==null?'':v).trim();
+  var m=s.match(/^(\d[\d  ]*)(?:[.,](\d{1,2}))?\s*(RUR|RUB|руб\.?|р\.|₽)$/i);
+  if(!m)return null;
+  var intp=m[1].replace(/[  ]/g,''),dec=m[2]||'';
+  var n=parseFloat(intp+(dec?'.'+dec:''));if(!isFinite(n)||n<=0)return null;
+  var opts=dec?{minimumFractionDigits:dec.length,maximumFractionDigits:dec.length}:{maximumFractionDigits:0};
+  return n.toLocaleString('ru-RU',opts)+' ₽';}
 function pDate(d){if(!d)return null;let m=d.match(/(\d{4})-(\d{2})-(\d{2})/);if(m)return new Date(+m[1],+m[2]-1,+m[3]);m=d.match(/(\d{2})\.(\d{2})\.(\d{4})/);if(m)return new Date(+m[3],+m[2]-1,+m[1]);return null;}
 function dlTime(d){var m=String(d||'').match(/(?:T|\s)(\d{2}):(\d{2})/);if(!m||m[1]==='00'&&m[2]==='00')return '';return ' в '+m[1]+':'+m[2]+' (МСК)';}
 // абсолютное время дедлайна (трактуем как МСК, UTC+3); без времени — конец дня 23:59
@@ -2635,17 +2645,49 @@ function card(t){
 let _modalT=null;
 function docName(u, i){ try{ var n=decodeURIComponent((u.split('?')[0].split('/').pop()||'')); return n||('Документ '+(i+1)); }catch(_){ return 'Документ '+(i+1); } }
 var _docsCache={};
+// тип вложения из расширения имени (без учёта регистра) → ярлык, цвет листа,
+// словесная подпись типа. Эталон Фаблу: PDF красный, DOC/DOCX синий, XLS зелёный,
+// архивы приглушённо-фиолетовые, остальное нейтральный лист (§4).
+function docType(name){
+  var m=String(name||'').match(/\.([a-z0-9]{1,6})\s*$/i);
+  var ext=m?m[1].toLowerCase():'';
+  var map={pdf:['PDF','#BD3733','Документ PDF'],doc:['DOC','#2357A9','Документ Word'],docx:['DOCX','#2357A9','Документ Word'],
+    rtf:['RTF','#2357A9','Документ Word'],xls:['XLS','#247245','Таблица Excel'],xlsx:['XLSX','#247245','Таблица Excel'],
+    csv:['CSV','#247245','Таблица'],zip:['ZIP','#6B4FA1','Архив'],rar:['RAR','#6B4FA1','Архив'],'7z':['7Z','#6B4FA1','Архив'],
+    jpg:['JPG','#6B7683','Изображение'],jpeg:['JPG','#6B7683','Изображение'],png:['PNG','#6B7683','Изображение']};
+  if(map[ext]) return {tag:map[ext][0],color:map[ext][1],word:map[ext][2]};
+  return {tag:ext?ext.toUpperCase().slice(0,4):'Файл',color:'#6B7683',word:'Файл'};
+}
+// размер только если реально пришёл (не выдумываем, §4)
+function docSize(d){
+  var b=(d&&(typeof d.size==='number'?d.size:(typeof d.bytes==='number'?d.bytes:null)));
+  if(b!=null&&b>0){ if(b>=1048576)return (b/1048576).toFixed(b>=10485760?0:1).replace('.',',')+' МБ'; if(b>=1024)return Math.round(b/1024)+' КБ'; return b+' Б'; }
+  return (d&&d.sizeh)?String(d.sizeh):'';
+}
 function renderDocs(t){
   var box=document.getElementById('modal-docs'); if(!box) return;
-  var ic='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>';
   var k=t.site+':'+t.number;
   var btnl=document.getElementById('modal-docs-btn-l'), zip=document.getElementById('modal-docs-dl');
+  function card(d){
+    var ty=docType(d.name), sz=docSize(d), meta=ty.tag+' · '+(sz||ty.word);
+    return '<button class="doc-btn" data-doc="'+d.n+'" title="'+escH(d.name)+'">'
+      +'<svg class="doc-file" style="color:'+ty.color+'" viewBox="0 0 34 40" aria-hidden="true">'
+      +'<path d="M6 1.5h15L29 10v26.5a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-33a2 2 0 0 1 2-2Z" fill="var(--surface)" stroke="currentColor" stroke-width="1.4"/>'
+      +'<path d="M21 1.5V10h8" fill="none" stroke="currentColor" stroke-width="1.4"/>'
+      +'<rect x="1" y="19" width="32" height="14" rx="3" fill="currentColor"/>'
+      +'<text x="17" y="29" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" font-weight="bold" fill="#fff">'+ty.tag+'</text></svg>'
+      +'<span class="doc-mid"><span class="doc-name">'+escH(d.name)+'</span><span class="doc-meta">'+escH(meta)+'</span></span>'
+      +'<span class="doc-status" aria-live="polite"></span>'
+      +'<svg class="doc-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-6-6 6 6 6-6M4 20h16"/></svg>'
+      +'</button>';
+  }
   function draw(docs){
-    if(!docs.length){ box.innerHTML='<span class="doc-note">Прямых файлов нет — документы на странице лота.</span>';
+    if(!docs.length){ var u=t.url?' <a href="'+escH(t.url)+'" target="_blank" rel="noopener" class="doc-note-link">Открыть страницу лота</a>':'';
+      box.innerHTML='<span class="doc-note">Прямых файлов нет — документы на странице лота.'+u+'</span>';
       if(btnl) btnl.textContent='Документы на площадке'; if(zip) zip.style.display='none'; return; }
     if(btnl) btnl.textContent='Документы · '+docs.length;
     if(zip) zip.style.display=(docs.length>1)?'':'none';
-    box.innerHTML=docs.map(function(d){ return '<button class="doc-btn" data-doc="'+d.n+'" title="'+escH(d.name)+'">'+ic+'<span>'+escH(d.name)+'</span></button>'; }).join('');
+    box.innerHTML=docs.map(card).join('');
   }
   if(_docsCache[k]){ draw(_docsCache[k]); return; }
   box.innerHTML='<span class="doc-note">Ищу документы лота…</span>';
@@ -2657,12 +2699,17 @@ function downloadDoc(t, n, btn){
   var docs=_docsCache[t.site+':'+t.number]||[]; var d=docs.filter(function(x){return x.n===n;})[0]; if(!d) return;
   var inTg=false; try{ inTg=!!(tg&&tg.initData); }catch(_){}
   if(inTg){ api('/api/tender/docs',{tender:t, channel:'tg'}).then(function(){ try{ tg.showAlert('Документы отправлены в чат с ботом.'); }catch(_){} }).catch(function(){ try{ tg.showAlert('Не удалось отправить — откройте страницу лота.'); }catch(_){} }); return; }
-  var u=d.name;
-  var old=btn.innerHTML; btn.disabled=true; btn.querySelector('span').textContent='Скачиваю…';
+  // статус пишем в выделенный .doc-status, НЕ затирая лист/имя/стрелку (§4);
+  // повторный запуск из той же строки заблокирован на время запроса.
+  if(btn && btn.dataset.busy) return;
+  var statusEl=btn?btn.querySelector('.doc-status'):null;
+  if(btn){ btn.dataset.busy='1'; btn.setAttribute('aria-busy','true'); }
+  if(statusEl) statusEl.textContent='Скачиваю…';
+  function restore(){ if(btn){ btn.dataset.busy=''; btn.removeAttribute('aria-busy'); } if(statusEl) statusEl.textContent=''; }
   fetch(API_BASE+'/api/tender/file',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:initData, session:SESS(), site:t.site, number:t.number, n:n})})
     .then(function(r){ if(!r.ok) return r.json().then(function(j){ throw new Error(j.error||('HTTP '+r.status)); }); return r.blob(); })
-    .then(function(blob){ var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=d.name||('Документ '+(n+1)); document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000); btn.disabled=false; btn.innerHTML=old; })
-    .catch(function(e){ btn.disabled=false; btn.innerHTML=old; alert('Не удалось скачать: '+e.message+'\nОткройте документ на странице лота.'); });
+    .then(function(blob){ var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=d.name||('Документ '+(n+1)); document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000); restore(); })
+    .catch(function(e){ restore(); alert('Не удалось скачать: '+e.message+'\nОткройте документ на странице лота.'); });
 }
 function nameFromDisposition(resp, fallback){
   var cd = resp.headers.get('Content-Disposition') || '';
@@ -2749,7 +2796,7 @@ var SHIP_RE=/отгруз|вывоз|погруз|самовывоз|поста�
 function renderDetails(t){
   var aEl=document.getElementById('modal-about'), sEl=document.getElementById('modal-ship'); if(!aEl||!sEl) return;
   var k=t.site+':'+t.number;
-  function rowHtml(k2,v2){ return '<div class="det-row"><div class="det-k">'+escH(String(k2))+'</div><div class="det-v">'+escH(String(v2)).replace(/\n/g,'<br>')+'</div></div>'; }
+  function rowHtml(k2,v2){ var vs=String(v2),rub=fmtRub(vs); var vhtml=rub?('<span title="'+escH(vs)+'">'+escH(rub)+'</span>'):escH(vs).replace(/\n/g,'<br>'); return '<div class="det-row"><div class="det-k">'+escH(String(k2))+'</div><div class="det-v">'+vhtml+'</div></div>'; }
   function toggleCard(el){ var card=el.closest('.modal-card'); if(card) card.style.display=el.innerHTML.trim()?'':'none'; }
   function draw(d){
     var party=(d&&d.party)||[], rows=(d&&d.rows)||[], text=(d&&d.text)||'';
@@ -2893,7 +2940,7 @@ function openTender(t){
     cell('Объём', t.volume||'Не указан') +
     cell('Место отгрузки', city||'Не указано') +
     cell('Приём заявок до', dlStrip(t.deadline));
-  function drow(k,v){ return v?'<div class="det-row"><div class="det-k">'+escH(k)+'</div><div class="det-v">'+escH(String(v)).replace(/\n/g,'<br>')+'</div></div>':''; }
+  function drow(k,v){ if(!v)return ''; var vs=String(v),rub=fmtRub(vs); var vhtml=rub?('<span title="'+escH(vs)+'">'+escH(rub)+'</span>'):escH(vs).replace(/\n/g,'<br>'); return '<div class="det-row"><div class="det-k">'+escH(k)+'</div><div class="det-v">'+vhtml+'</div></div>'; }
   var aboutBase = drow('Номер процедуры', t.number||'') + drow('Продавец и организатор', t.seller||'') + drow('Материал и категория', cat);
   var shipBase = drow('Область', regionOf(t)||'');
   var aEl=document.getElementById('modal-about'), sEl=document.getElementById('modal-ship');

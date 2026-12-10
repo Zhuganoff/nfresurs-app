@@ -632,3 +632,41 @@ html, body { touch-action: manipulation; }
   :root[data-theme="dark"] .card.tc .tc-deadline{ color:var(--accent) !important; }
   :root[data-theme="dark"] .card.tc .tc-deadline.urgent{ color:var(--urgent) !important; }
 }
+
+/* ======================================================================
+   ПРАВАЯ ПАНЕЛЬ ТЕНДЕРА ДО ЭТАЛОНА ФАБЛУ (пакет 2026-12-10, v27).
+   Светлая тема: чёрный основной текст #101315, нейтральные подписи #59636B
+   (глобальный --text НЕ трогаем). Карточки вложений вместо зелёной кнопки.
+   ====================================================================== */
+/* §3 Чёрный основной текст справа в СВЕТЛОЙ теме. data-theme при загрузке всегда
+   резолвится в light|dark (index стр.6), «как на устройстве» → один из них. */
+:root[data-theme="light"] #modal-title,
+:root[data-theme="light"] .modal-card-h,
+:root[data-theme="light"] .ms-v,
+:root[data-theme="light"] .modal-card .det-v,
+:root[data-theme="light"] .det-desc .det-v,
+:root[data-theme="light"] .doc-name{ color:#101315; }
+:root[data-theme="light"] .ms-k,
+:root[data-theme="light"] .modal-card .det-k,
+:root[data-theme="light"] .doc-meta{ color:#59636B; }
+
+/* §4 Карточки вложений: белая строка, три зоны в одну линию */
+.modal-docs{ display:flex; flex-direction:column; gap:4px; margin:0 16px 10px; }
+.modal-docs:empty{ display:none; }
+.doc-btn{ display:flex; align-items:center; gap:12px; width:100%; text-align:left;
+  min-height:54px; padding:8px 14px; border-radius:10px; border:1px solid #DBE0E2;
+  background:var(--surface); color:inherit; font:inherit; cursor:pointer;
+  transition:background-color .15s ease, border-color .15s ease; }
+.doc-btn:hover{ background:var(--surface-2); }
+.doc-btn:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+.doc-file{ width:34px; height:40px; flex:none; }
+.doc-mid{ flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.doc-name{ font-size:15px; line-height:20px; font-weight:650; overflow-wrap:anywhere; }
+.doc-meta{ font-size:13px; line-height:18px; color:var(--text-dim); }
+.doc-status{ flex:none; font-size:12px; color:var(--text-dim); white-space:nowrap; }
+.doc-status:empty{ display:none; }
+.doc-dl{ width:19px; height:19px; flex:none; stroke:var(--accent-deep); }
+.doc-btn[aria-busy="true"]{ cursor:progress; }
+.doc-btn[aria-busy="true"] .doc-dl{ opacity:.4; }
+.doc-note-link{ color:var(--accent-deep); text-decoration:underline; text-underline-offset:2px; white-space:nowrap; }
+:root[data-theme="dark"] .doc-btn{ border-color:var(--hair); }
