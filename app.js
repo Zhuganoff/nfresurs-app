@@ -47,21 +47,25 @@ search.addEventListener('input',render);
 document.querySelector('.segmented').addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();setMode(e.key==='Home'?'goods':e.key==='End'?'tenders':mode==='goods'?'tenders':'goods');document.querySelector(`[data-tab="${mode}"]`).focus()}});
 render();
 
+// §2 (green18): тарифные CTA запоминают выбранный срок (1/3/6) в localStorage
+// до перехода в регистрацию, чтобы приложение могло предвыбрать план.
+document.addEventListener('click',function(e){
+ var a=e.target.closest&&e.target.closest('a[data-plan]');
+ if(a){try{localStorage.setItem('planChoice',a.getAttribute('data-plan'));}catch(_){}}
+},true);
+
 // Gentle progressive enhancement: all content stays visible without animation support.
 const platformRows=[['ТЭК-Торг','B2B-Center','Сбербанк-АСТ','ЭТП ГПБ','OnlineContract','Bidzaar','isource Reserve','Фабрикант','ЗаказРФ'],['Tender.Pro','lot-online (РАД)','ЭТП РЭО','Интер РАО','Роснефть','Славнефть','АЛРОСА','Эн+','ГИС Торги']];
 const platformIcons={"ТЭК-Торг":"tektorg.png","B2B-Center":"b2b.png","Сбербанк-АСТ":"sberast.png","ЭТП ГПБ":"etpgpb.png","OnlineContract":"onlinecontract.png","Bidzaar":"bidzaar.png","isource Reserve":"isource.png","Фабрикант":"fabrikant.png","ЗаказРФ":"zakazrf.png","Tender.Pro":"tenderpro.png","lot-online (РАД)":"lotonline.png","ЭТП РЭО":"reo.png","Интер РАО":"interrao.png","Роснефть":"rosneft.png","Славнефть":"slavneft.png","АЛРОСА":"alrosa.png","Эн+":"enplus.svg"};
 const platformChip=name=>`<span class="platform-name"><span class="platform-icon ${name==='Эн+'?'enplus-icon':''}">${platformIcons[name]?`<img src="assets/platforms/${platformIcons[name]}" alt="" width="28" height="28">`:'<span class="platform-initials" title="Буквенное обозначение источника">ГТ</span>'}</span><span>${name}</span></span>`;
 // §3: на телефоне — одна компактная полоса со всем перечнем источников; на десктопе — две строки.
 const platformNarrow=window.matchMedia('(max-width:760px)').matches;
-if(platformNarrow){
- const chips=platformRows.flat().map(platformChip).join('');
- document.querySelector('#platform-rows').innerHTML=`<div class="platform-window m-one-row"><div class="platform-track row-0"><div class="platform-group">${chips}</div><div class="platform-group" aria-hidden="true">${chips}</div></div></div>`;
-}else{
- document.querySelector('#platform-rows').innerHTML=platformRows.map((row,index)=>{
-  const chips=row.map(platformChip).join('');
-  return `<div class="platform-window"><div class="platform-track row-${index}"><div class="platform-group">${chips}</div><div class="platform-group" aria-hidden="true">${chips}</div></div></div>`;
- }).join('');
-}
+// §3 (green18): один ряд со всеми источниками и на телефоне, и на десктопе —
+// обе прежние дорожки собраны в единый список (18 источников, дублей нет);
+// вторая группа aria-hidden — визуальная копия только для бесшовной анимации.
+const chipsAll=platformRows.flat().map(platformChip).join('');
+const oneRowClass=platformNarrow?'m-one-row':'d-one-row';
+document.querySelector('#platform-rows').innerHTML=`<div class="platform-window ${oneRowClass}"><div class="platform-track row-0"><div class="platform-group">${chipsAll}</div><div class="platform-group" aria-hidden="true">${chipsAll}</div></div></div>`;
 const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
 const motionToggle=document.querySelector('#motion-toggle');
 motionToggle.addEventListener('click',()=>{

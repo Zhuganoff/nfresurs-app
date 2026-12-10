@@ -294,20 +294,23 @@ html,body{touch-action:manipulation}          /* §6/§42: без случайн
 .rating-copy h2{font-size:clamp(22px,2.1vw,28px);font-weight:600;letter-spacing:-.025em;line-height:1.18;margin:0 0 10px;color:#293A2E}
 .rating-copy p{font-size:15px;line-height:1.6;color:#5f7468;margin:0 0 12px;max-width:48ch}
 .rating-copy .text-link{font-size:14px;color:#2e8050}
-.rating-meter{display:flex;align-items:center;gap:24px}
-.rating-meter .rating-gauge{width:150px;flex:0 0 150px}
-.rating-read{display:flex;flex-direction:column;gap:5px;align-items:flex-start}
-.rating-value{font-size:36px;font-weight:700;letter-spacing:-.03em;line-height:1;color:#28332b}
-.rating-value span{font-size:17px;font-weight:500;color:#7e9a8a}
-.rating-example-tag{font-size:11px;font-weight:650;color:#3f8a57;background:#E7F3EA;padding:2px 10px;border-radius:999px}
-.rating-src{font-size:12px;line-height:1.5;color:#6d8477;max-width:32ch}
+/* §1 (green18): число «4,8/5» по центру под стрелкой спидометра, «Пример оценки»
+   и источник/дата — ниже прибора (а не справа от шкалы). */
+.rating-meter{display:flex;flex-direction:column;align-items:center;gap:2px}
+.rating-meter .rating-gauge{width:164px;flex:0 0 auto}
+.rating-read{display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;margin-top:-44px}
+.rating-value{font-size:38px;font-weight:700;letter-spacing:-.03em;line-height:1;color:#28332b}
+.rating-value span{font-size:18px;font-weight:500;color:#7e9a8a}
+.rating-example-tag{font-size:11px;font-weight:650;color:#3f8a57;background:#E7F3EA;padding:2px 10px;border-radius:999px;margin-top:2px}
+.rating-src{font-size:12px;line-height:1.5;color:#6d8477;max-width:34ch;text-align:center}
 @media(max-width:900px){.external-reputation{grid-template-columns:1fr;gap:22px}}
 @media(max-width:760px){
   .external-reputation{grid-template-columns:1fr;gap:16px;margin-top:0;padding:2px 0 0;border:0;background:none;border-radius:0}
   .rating-copy h2{font-size:19px}
-  .rating-meter{flex-direction:row;align-items:center;gap:16px}
-  .rating-meter .rating-gauge{width:124px;flex-basis:124px}
-  .rating-value{font-size:30px}
+  .rating-meter{flex-direction:column;align-items:center;gap:2px}
+  .rating-meter .rating-gauge{width:150px;flex-basis:auto}
+  .rating-read{margin-top:-40px}
+  .rating-value{font-size:32px}
 }
 
 /* ——— Мобильное меню (бургер) ——— */
@@ -359,11 +362,11 @@ body.m-menu-open{overflow:hidden}
   .platforms{margin-top:22px!important;padding-bottom:8px!important}
   .service-story{padding-top:18px!important;padding-bottom:18px!important}
 
-  /* §9 Реферал — узкая горизонтальная полоса (~135) */
-  .ref-bar{margin:0 auto!important;padding:14px 20px!important}
+  /* §9 Реферал — узкая горизонтальная полоса (green18: ~100px, края по блоку природы) */
+  .ref-bar{margin:0 auto!important;padding:0!important}
   .ref-bar-in{display:flex;align-items:center;gap:22px;
     background:linear-gradient(160deg,#F0F6E9,#E6F4ED);border:1px solid #DDE6D7;
-    border-radius:20px;padding:20px 26px}
+    border-radius:20px;padding:14px 28px}
   .ref-bar-ic{flex:0 0 44px;width:44px;height:44px;color:#3D804C}
   .ref-bar-ic svg{width:44px;height:44px}
   .ref-bar-tx{flex:1;min-width:0}
@@ -504,4 +507,29 @@ body.m-menu-open{overflow:hidden}
   /* Подвал на мобиле компактнее */
   footer.reference-footer{padding-top:12px!important;padding-bottom:16px!important}
   .footer-note{font-size:10.5px!important}
+}
+
+/* ═══ green18 — приёмка Фаблу: площадки один ряд, подвал, отзывы, моб. зазор ═══ */
+@media(min-width:761px){
+  /* §3 Площадки — ОДИН ряд со всеми источниками (десктоп), цель 80–100px */
+  .platforms .platform-window.d-one-row{padding:4px 0}
+  .platforms .platform-window.d-one-row .platform-track{height:auto}
+  .platforms .platform-window.d-one-row .platform-name,
+  .platforms .platform-window.d-one-row .row-1 .platform-name{min-height:48px;padding:8px 15px;font-size:14px}
+  .platforms .platform-window.d-one-row .platform-icon{width:30px;height:30px}
+  .platforms .platform-window.d-one-row .platform-icon img{width:24px;height:24px}
+
+  /* §Подвал — бренд у левой оси, ссылки у правой (было: 338px по центру) */
+  footer.reference-footer{align-items:stretch}
+  footer.reference-footer .footer-top{width:100%}
+
+  /* §Отзывы — ужать промежутки (450→~400): над заголовком, над навигацией */
+  .reference-reviews{padding-top:42px!important;padding-bottom:44px!important}
+  .reference-reviews>h2{margin-bottom:16px!important}
+  .reference-reviews .review-controls{margin-top:12px}
+}
+@media(max-width:760px){
+  /* §Моб. зазор тарифы→озеро 70→~20px (уменьшить внешний отступ озера) */
+  #pricing.pricing-section{margin-bottom:12px!important}
+  #resource-life.resource-life,#resource-life{margin-top:8px!important}
 }
