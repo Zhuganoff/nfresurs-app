@@ -430,3 +430,32 @@ body.m-menu-open{overflow:hidden}
   #offers .entry-card{padding-top:20px!important;padding-bottom:20px!important}
   #offers .entry-intro{margin-bottom:12px!important}
 }
+
+/* Компактизация, добор 3 (2026-12-10, green15): отзывы/подвал/тарифы/продавец/
+   площадки до целевых высот ТЗ. Только десктоп. */
+@media(min-width:761px){
+  /* §10 Отзывы 583→~400: снять навязанные min-height (стрип 320 и тело 96 —
+     все 5 категорий умещаются естественно), ужать внешние поля */
+  #reviews{padding-top:24px!important;padding-bottom:24px!important}
+  #reviews .review-strip{min-height:0!important}
+  #reviews .review-body{min-height:0!important}
+  #reviews .review-switcher{margin-bottom:0!important}
+
+  /* §10 Подвал 135→~85: компактнее поля, примечание вторичной строкой */
+  footer.reference-footer{padding-top:14px!important;padding-bottom:16px!important;gap:10px!important}
+  .footer-note{font-size:11px!important;line-height:1.5!important}
+
+  /* §8 Тарифы 414→~375: ужать внутренние интервалы карточек */
+  #pricing .pricing-card{padding-top:20px!important;padding-bottom:20px!important}
+  #pricing .pricing-price{margin-bottom:12px!important}
+  #pricing .pricing-saving{margin-bottom:12px!important}
+
+  /* §10 Продавец 211→~185 */
+  .reference-seller>div{padding-top:18px!important;padding-bottom:18px!important}
+  .reference-seller h2{margin:0 0 8px!important}
+
+  /* §4 Площадки 146→~125: ряды ещё тоньше, минимальный зазор (оба ряда с разными
+     источниками сохранены; свод в один ряд потребовал бы правки app.js — вынес) */
+  #platform-rows{gap:4px!important}
+  #platform-rows .platform-track{height:38px!important}
+}
