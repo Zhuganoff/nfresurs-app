@@ -573,11 +573,11 @@ body.m-menu-open{overflow:hidden}
   /* 05 Пять направлений — кнопки ПО ШИРИНЕ ТЕКСТА (как в эталоне): крупный зелёный
      контурный знак + жирная чёрная подпись целиком; перенос 2+3 задаёт .m-dir-break.
      Контентная ширина = подпись никогда не обрезается, поэтому знак/шрифт полноразмерны. */
-  .direction-grid{display:flex!important;flex-wrap:wrap!important;gap:8px!important;justify-content:flex-start!important}
-  .direction-grid button{flex:0 0 auto!important;width:auto!important;display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;gap:9px!important;padding:11px 15px!important;min-height:52px!important;border:1px solid #D4DED7!important;border-radius:12px!important;background:#fff!important;overflow:visible!important}
-  .direction-grid .m-dir-ic{flex:0 0 25px!important;width:25px!important;height:25px!important;color:#1B7A34!important}
-  .direction-grid .m-dir-ic svg{width:25px!important;height:25px!important;stroke-width:2!important}
-  .direction-grid strong{flex:0 0 auto!important;min-width:0!important;font-size:14px!important;font-weight:700!important;color:#1B301E!important;letter-spacing:-.01em!important;line-height:1.1!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important}
+  .direction-grid{display:flex!important;flex-wrap:wrap!important;gap:6px!important;justify-content:flex-start!important}
+  .direction-grid button{flex:0 0 auto!important;width:auto!important;display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important;padding:0 8px!important;min-height:50px!important;border:1px solid #D4DED7!important;border-radius:11px!important;background:#fff!important;overflow:visible!important}
+  .direction-grid .m-dir-ic{flex:0 0 22px!important;width:22px!important;height:22px!important;color:#1B7A34!important}
+  .direction-grid .m-dir-ic svg{width:22px!important;height:22px!important;stroke-width:2!important}
+  .direction-grid strong{flex:0 0 auto!important;min-width:0!important;font-size:12px!important;font-weight:700!important;color:#1B301E!important;letter-spacing:-.01em!important;line-height:1.1!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important}
   .direction-grid .m-dir-break{display:block!important;flex:0 0 100%!important;width:100%!important;height:0!important;margin:0!important;padding:0!important;border:0!important}
   .m-dir-title{margin:2px auto 8px!important;color:#1B301E!important;font-weight:700!important}
   #offers-m{margin-top:10px!important}
@@ -644,9 +644,9 @@ body.m-menu-open{overflow:hidden}
 @media(max-width:360px){
   /* Направления на 360: кнопки по-прежнему по ширине текста, чуть компактнее поля/шрифт,
      чтобы три кнопки ряда 2 умещались в один ряд на узком экране */
-  .direction-grid button{padding:10px 11px!important;gap:7px!important}
-  .direction-grid strong{font-size:13px!important}
-  .direction-grid .m-dir-ic,.direction-grid .m-dir-ic svg{width:23px!important;height:23px!important;flex-basis:23px!important}
+  .direction-grid button{padding:0 6px!important;gap:6px!important}
+  .direction-grid strong{font-size:11px!important}
+  .direction-grid .m-dir-ic,.direction-grid .m-dir-ic svg{width:20px!important;height:20px!important;flex-basis:20px!important}
   /* Тариф на 360: «6 месяцев» в срок (без переноса) + сумма с 4 цифрами в цену */
   .m-tar{grid-template-columns:18px 78px 1fr 60px!important;column-gap:6px!important}
   .m-tar-price{padding-left:8px!important}
