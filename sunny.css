@@ -576,13 +576,13 @@ body.m-menu-open{overflow:hidden}
      Трубы(26.5%), низ Задвижки/Кабели по 50%; знак 23, подпись 12/550, контент по центру ячейки */
   .direction-grid{display:flex!important;flex-wrap:wrap!important;gap:5px!important;justify-content:flex-start!important}
   .direction-grid .m-dir-break{display:none!important}
-  .direction-grid button{flex:0 0 calc((100% - 10px)*.39)!important;width:auto!important;min-height:40px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;padding:5px 3px!important;border:1px solid #D6DFD9!important;border-radius:7px!important;background:#fff!important;overflow:visible!important}
-  .direction-grid button[data-direction="scrap"]{flex-basis:calc((100% - 10px)*.345)!important}
-  .direction-grid button[data-direction="pipe"]{flex-basis:calc((100% - 10px)*.265)!important}
+  .direction-grid button{flex:0 0 calc((100% - 10px)*.41)!important;width:auto!important;min-width:0!important;min-height:40px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:4px!important;padding:5px 3px!important;border:1px solid #D6DFD9!important;border-radius:7px!important;background:#fff!important;overflow:hidden!important}
+  .direction-grid button[data-direction="scrap"]{flex-basis:calc((100% - 10px)*.35)!important}
+  .direction-grid button[data-direction="pipe"]{flex-basis:calc((100% - 10px)*.24)!important}
   .direction-grid button[data-direction="valve"],.direction-grid button[data-direction="cable"]{flex-basis:calc((100% - 5px)/2)!important}
-  .direction-grid .m-dir-ic{flex:0 0 23px!important;width:23px!important;height:23px!important;color:#246b2b!important}
-  .direction-grid .m-dir-ic svg{width:23px!important;height:23px!important;stroke-width:1.8!important}
-  .direction-grid strong{flex:0 0 auto!important;min-width:0!important;font-size:12px!important;font-weight:550!important;color:#101812!important;letter-spacing:-.01em!important;line-height:1.1!important;white-space:nowrap!important;overflow:visible!important}
+  .direction-grid .m-dir-ic{flex:0 0 20px!important;width:20px!important;height:20px!important;color:#246b2b!important}
+  .direction-grid .m-dir-ic svg{width:20px!important;height:20px!important;stroke-width:1.8!important}
+  .direction-grid strong{flex:0 1 auto!important;min-width:0!important;font-size:clamp(10px,2.9vw,11.5px)!important;font-weight:550!important;color:#101812!important;letter-spacing:-.015em!important;line-height:1.1!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important}
   .m-dir-title{margin:2px auto 8px!important;color:#162d1b!important;font-weight:700!important;font-size:21px!important;line-height:1.14!important}
   #offers-m{margin-top:12px!important}
 
@@ -647,9 +647,7 @@ body.m-menu-open{overflow:hidden}
 
 /* green19b — узкий телефон: по эталону (≤375 знак 20/зазор 3; ≤359 тариф в 3 колонки) */
 @media(max-width:375px){
-  .direction-grid{gap:3px!important}
-  .direction-grid .m-dir-ic,.direction-grid .m-dir-ic svg{width:20px!important;height:20px!important;flex-basis:20px!important}
-  .direction-grid strong{font-size:11.5px!important}
+  .direction-grid{gap:4px!important}
 }
 @media(max-width:359px){
   .m-tar{grid-template-columns:1fr 1fr auto!important}
