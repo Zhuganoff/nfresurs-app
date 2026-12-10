@@ -2707,7 +2707,7 @@ function downloadDoc(t, n, btn){
   if(statusEl) statusEl.textContent='Скачиваю…';
   function restore(){ if(btn){ btn.dataset.busy=''; btn.removeAttribute('aria-busy'); } if(statusEl) statusEl.textContent=''; }
   fetch(API_BASE+'/api/tender/file',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:initData, session:SESS(), site:t.site, number:t.number, n:n})})
-    .then(function(r){ if(!r.ok) return r.json().then(function(j){ throw new Error(j.error||('HTTP '+r.status)); }); return r.blob(); })
+    .then(function(r){ if(!r.ok) return r.text().then(function(tx){ var msg; try{ msg=JSON.parse(tx).error; }catch(_){} throw new Error(msg||('сервер вернул ошибку '+r.status)); }); return r.blob(); })
     .then(function(blob){ var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=d.name||('Документ '+(n+1)); document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000); restore(); })
     .catch(function(e){ restore(); alert('Не удалось скачать: '+e.message+'\nОткройте документ на странице лота.'); });
 }
@@ -2732,7 +2732,7 @@ function fetchLotFile(t, n){
     headers: {'Content-Type': 'application/json'},
     body: JSON.stringify({initData: initData, session: SESS(), site: t.site, number: t.number, n: n})
   }).then(function(r){
-    if (!r.ok) return r.json().then(function(j){ throw new Error((j && j.error) || ('HTTP ' + r.status)); });
+    if (!r.ok) return r.text().then(function(tx){ var msg; try{ msg=JSON.parse(tx).error; }catch(_){} throw new Error(msg || ('сервер вернул ошибку ' + r.status)); });
     return r.blob().then(function(blob){ return {blob: blob, name: nameFromDisposition(r, '')}; });
   });
 }
