@@ -578,10 +578,10 @@ body.m-menu-open{overflow:hidden}
   .direction-grid .m-dir-ic svg{width:22px!important;height:22px!important}
   .direction-grid strong{font-size:12px!important;font-weight:600!important;color:#111713!important}
   /* ряд 2 (3 кнопки) — знак чуть меньше + узкие поля, чтобы «Задвижки» помещались целиком */
-  .direction-grid button:nth-child(n+4){gap:3px!important;padding:0 2px!important}
-  .direction-grid button:nth-child(n+4) .m-dir-ic{flex:0 0 19px!important;width:19px!important;height:19px!important}
-  .direction-grid button:nth-child(n+4) .m-dir-ic svg{width:19px!important;height:19px!important}
-  .direction-grid button:nth-child(n+4) strong{font-size:11.5px!important}
+  .direction-grid button:nth-child(n+4){gap:2px!important;padding:0 2px!important}
+  .direction-grid button:nth-child(n+4) .m-dir-ic{flex:0 0 18px!important;width:18px!important;height:18px!important}
+  .direction-grid button:nth-child(n+4) .m-dir-ic svg{width:18px!important;height:18px!important}
+  .direction-grid button:nth-child(n+4) strong{font-size:11px!important}
   .m-dir-title{margin:2px auto 4px!important;color:#1B301E!important;font-weight:700!important}
   #offers-m{margin-top:10px!important}
 
@@ -596,7 +596,7 @@ body.m-menu-open{overflow:hidden}
   /* 07 Тарифы — одна сетка колонок: цена/итог ВЛЕВО на одной вертикали во всех трёх строках */
   .m-pricing-head h2{color:#1B301E!important;font-weight:720!important;font-size:23px!important}
   .m-pricing-head p{color:#41494B!important;font-size:14px!important}
-  .m-tar{display:grid!important;grid-template-columns:20px 78px 1fr 50px;align-items:center;column-gap:8px;min-height:50px!important;padding:6px 12px!important;border-color:#D4DED7!important;border-radius:10px!important}
+  .m-tar{display:grid!important;grid-template-columns:20px 72px 1fr 58px;align-items:center;column-gap:8px;min-height:50px!important;padding:6px 12px!important;border-color:#D4DED7!important;border-radius:10px!important}
   .m-tar-rd{flex:none!important}
   .m-tar-term{flex:none!important;font-size:15px!important;font-weight:650!important;color:#111713!important}
   .m-tar-price{position:relative;display:flex!important;flex-wrap:wrap;align-items:baseline;justify-content:flex-start!important;gap:1px 3px!important;line-height:1.1!important;text-align:left!important;padding-left:10px;grid-column:3}
@@ -605,7 +605,7 @@ body.m-menu-open{overflow:hidden}
   .m-tar-price b{font-size:20px!important;font-weight:700!important;color:#111713!important;line-height:1.1!important}
   .m-tar-price small{font-size:13px!important;font-weight:450!important;color:#505A56!important}
   .m-tar-price em{grid-column:auto!important;justify-self:auto!important;flex-basis:100%;font-size:12px!important;font-weight:450!important;color:#505A56!important;line-height:1.15!important}
-  .m-tar-badge{position:static!important;grid-column:4;justify-self:start;margin:0!important;align-self:center;background:#227331!important;font-size:10.5px!important;padding:3px 8px!important;border-radius:999px}
+  .m-tar-badge{position:static!important;grid-column:4;justify-self:start;margin:0!important;align-self:center;white-space:nowrap;background:#227331!important;font-size:10px!important;font-weight:650;padding:3px 7px!important;border-radius:999px}
   .m-tar[aria-checked="true"]{border-color:#227331!important;background:#EDF5EC!important}
   .m-tar[aria-checked="true"] .m-tar-rd{border-color:#227331!important;box-shadow:inset 0 0 0 4px #227331!important}
   .m-reg{background:#227331!important;color:#fff!important;font-weight:680!important;min-height:46px;border-radius:8px}
@@ -648,7 +648,9 @@ body.m-menu-open{overflow:hidden}
   .direction-grid button:nth-child(n+4){gap:2px!important;padding:0 1px!important}
   .direction-grid button:nth-child(n+4) .m-dir-ic,.direction-grid button:nth-child(n+4) .m-dir-ic svg{flex:0 0 17px!important;width:17px!important;height:17px!important}
   .direction-grid button:nth-child(n+4) strong{font-size:11px!important}
-  .m-tar{grid-template-columns:18px 72px 1fr 46px!important;column-gap:6px!important}
+  .m-tar{grid-template-columns:18px 66px 1fr 56px!important;column-gap:6px!important}
   .m-tar-price{padding-left:8px!important}
   .direction-grid button:nth-child(-n+2) strong{font-size:11.5px!important}
+  .direction-grid button:nth-child(n+4) strong{font-size:10.5px!important}
+  .direction-grid button:nth-child(n+4) .m-dir-ic,.direction-grid button:nth-child(n+4) .m-dir-ic svg{flex:0 0 17px!important;width:17px!important;height:17px!important}
 }
