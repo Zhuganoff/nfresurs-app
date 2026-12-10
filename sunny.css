@@ -578,10 +578,10 @@ body.m-menu-open{overflow:hidden}
   .direction-grid .m-dir-ic svg{width:24px!important;height:24px!important}
   .direction-grid strong{font-size:13px!important;font-weight:600!important;color:#111713!important}
   /* ряд 2 (3 кнопки) — знак чуть меньше + узкие поля, чтобы «Задвижки» помещались целиком */
-  .direction-grid button:nth-child(n+4){gap:4px!important;padding:0 4px!important}
-  .direction-grid button:nth-child(n+4) .m-dir-ic{flex:0 0 22px!important;width:22px!important;height:22px!important}
-  .direction-grid button:nth-child(n+4) .m-dir-ic svg{width:22px!important;height:22px!important}
-  .direction-grid button:nth-child(n+4) strong{font-size:12px!important}
+  .direction-grid button:nth-child(n+4){gap:3px!important;padding:0 2px!important}
+  .direction-grid button:nth-child(n+4) .m-dir-ic{flex:0 0 19px!important;width:19px!important;height:19px!important}
+  .direction-grid button:nth-child(n+4) .m-dir-ic svg{width:19px!important;height:19px!important}
+  .direction-grid button:nth-child(n+4) strong{font-size:11.5px!important}
   .m-dir-title{margin:2px auto 4px!important;color:#1B301E!important;font-weight:700!important}
   #offers-m{margin-top:10px!important}
 
@@ -644,9 +644,9 @@ body.m-menu-open{overflow:hidden}
 
 /* green19b — очень узкий телефон (≤360): «Задвижки» целиком + тариф в одну высоту */
 @media(max-width:360px){
-  .direction-grid button:nth-child(n+4){gap:3px!important;padding:0 3px!important}
-  .direction-grid button:nth-child(n+4) .m-dir-ic,.direction-grid button:nth-child(n+4) .m-dir-ic svg{flex:0 0 20px!important;width:20px!important;height:20px!important}
-  .direction-grid button:nth-child(n+4) strong{font-size:11.5px!important}
+  .direction-grid button:nth-child(n+4){gap:2px!important;padding:0 1px!important}
+  .direction-grid button:nth-child(n+4) .m-dir-ic,.direction-grid button:nth-child(n+4) .m-dir-ic svg{flex:0 0 17px!important;width:17px!important;height:17px!important}
+  .direction-grid button:nth-child(n+4) strong{font-size:11px!important}
   .m-tar{grid-template-columns:18px 78px 1fr 50px!important;column-gap:8px!important}
   .m-tar-price{padding-left:10px!important}
 }
