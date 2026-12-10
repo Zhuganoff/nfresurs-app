@@ -644,8 +644,9 @@ body.m-menu-open{overflow:hidden}
 @media(max-width:360px){
   /* Направления на 360: кнопки по-прежнему по ширине текста, чуть компактнее поля/шрифт,
      чтобы три кнопки ряда 2 умещались в один ряд на узком экране */
-  .direction-grid button{padding:0 6px!important;gap:6px!important}
-  .direction-grid strong{font-size:11px!important}
+  .direction-grid{gap:4px!important}
+  .direction-grid button{padding:0 5px!important;gap:4px!important}
+  .direction-grid strong{font-size:11.5px!important}
   .direction-grid .m-dir-ic,.direction-grid .m-dir-ic svg{width:20px!important;height:20px!important;flex-basis:20px!important}
   /* Тариф на 360: «6 месяцев» в срок (без переноса) + сумма с 4 цифрами в цену */
   .m-tar{grid-template-columns:18px 78px 1fr 60px!important;column-gap:6px!important}
