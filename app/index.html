@@ -4429,7 +4429,7 @@ function openTg(u){ u=String(u).replace(/^@/,''); var url='https://t.me/'+encode
    переписаться проще, чем звонить. Телефон — крупная жирная строка и ссылка
    tel:, чтобы с телефона звонок шёл в одно касание. */
 function adContact(a){
-  var ник = (a.username || '').replace(/^@/, '');
+  var ник = '';
   var текст = (a.contact || '').trim();
   if(!ник && текст){
     var m = текст.match(/(?:@|t\.me\/)([a-zA-Z0-9_]{4,32})/);
@@ -4631,10 +4631,12 @@ function adPaint(items, empty){
   adBindPrivatePhotos(box);
 }
 
+/* Имя без личных данных: сервер отдаёт непрозрачный номер, а не ник или телефон. */
+function adSellerName(key){ return key ? 'Продавец ' + String(key).slice(0, 6).toUpperCase() : 'Продавец'; }
 function sellerCard(s){
   var cats = Object.keys(s.cats).map(function(c){ return AD_LABEL[c] || c; }).join(', ');
   var ini = ((s.name || '?').replace(/^@/, '').charAt(0) || '?').toUpperCase();
-  return '<article class="seller-card" data-seller="' + escH(s.name) + '">'
+  return '<article class="seller-card" data-seller="' + escH(s.key) + '">'
     + '<div class="sc-ava">' + escH(ini) + '</div>'
     + '<div class="sc-body"><div class="sc-name">' + escH(s.name) + '</div>'
     + '<div class="sc-meta">' + s.n + ' ' + plural(s.n, 'товар', 'товара', 'товаров')
@@ -4647,8 +4649,8 @@ function adPaintSellers(){
   adDropBlobs(box);
   var map = {};
   ADS.forEach(function(a){
-    var key = a.username || a.contact || '—';
-    if (!map[key]) map[key] = { name: key, n: 0, cats: {} };
+    var key = a.seller || '';
+    if (!map[key]) map[key] = { key: key, name: adSellerName(key), n: 0, cats: {} };
     map[key].n++;
     if (a.category) map[key].cats[a.category] = 1;
   });
@@ -4682,8 +4684,8 @@ function renderAds(){
   adFillRegions(ADREGS);
   var items = ADS;
   if (ADSELLER) {
-    items = ADS.filter(function(a){ return (a.username || a.contact || '') === ADSELLER; });
-    if (bar) { bar.hidden = false; bar.innerHTML = 'Продавец: <b>' + escH(ADSELLER) + '</b>'
+    items = ADS.filter(function(a){ return (a.seller || '') === ADSELLER; });
+    if (bar) { bar.hidden = false; bar.innerHTML = 'Продавец: <b>' + escH(adSellerName(ADSELLER)) + '</b>'
       + '<button type="button" id="ad-seller-clear">Показать всех</button>'; }
   } else if (bar) { bar.hidden = true; }
   adPaint(items, ADSELLER
